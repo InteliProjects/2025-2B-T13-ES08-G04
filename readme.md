@@ -1,38 +1,36 @@
 <Table>
   <tr>
-    <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td>
+    <td><a href= "https://www.metro.sp.gov.br/"><img src="documentos/img/logo-metrosp.png" alt="Centro Paula Souza" border="0" width="40%"><td>
     <td>
-      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
+      <a href= "https://www.inteli.edu.br/"><img src="documentos/img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
     </td>
   </tr>
 </table>
 
 # Nome do Projeto: <nome do projeto>
 
-## Nome do Grupo: <nome do grupo>
+## Nome do Grupo: Tucuruvi
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/aluno1/">Aluno 1</a>
-- <a href="https://www.linkedin.com/in/aluno2/">Aluno 2</a>
-- <a href="https://www.linkedin.com/in/aluno3/">Aluno 3</a>
-- <a href="https://www.linkedin.com/in/aluno4">Aluno 4</a>
-- <a href="https://www.linkedin.com/in/aluno5">Aluno 5</a>
-- <a href="https://www.linkedin.com/in/aluno6">Aluno 6</a>
-- <a href="https://www.linkedin.com/in/aluno7">Aluno 7</a>
-- <a href="https://www.linkedin.com/in/aluno7">Aluno 8</a>
-
+- <a href="https://www.linkedin.com/in/karine-victoria/">Karine Paixão</a>
+- <a href="https://www.linkedin.com/in/marlos-do-carmo-guedes-366987250/">Marlos Guedes</a>
+- <a href="https://www.linkedin.com/in/natalycunha/">Nataly Cunha</a>
+- <a href="linkedin.com/in/otavio-vasc/">Otávio Vasconcelos</a>
+- <a href="https://www.linkedin.com/in/rafaelbarbosa-dev/">Rafael Barbosa</a>
+- <a href="https://www.linkedin.com/in/rafael-furtado-victor-dos-santos/">Rafael Furtado</a>
+- <a href="https://www.linkedin.com/in/renan-reis1907/">Renan Reis</a>
 
 ## Professores:
 ### Orientador(a) 
 - <a href="https://www.linkedin.com/in/vanunes/">Vanessa Nunes</a>
 ### Instrutores
-- <a href="https://www.linkedin.com/in/professor1/">Computação - Reginaldo</a>
-- <a href="https://www.linkedin.com/in/professor1/">Computação - Ovídio</a>
-- <a href="https://www.linkedin.com/in/professor1/">Matemática e Física - Cristina</a>
-- <a href="https://www.linkedin.com/in/professor1/">Negócios - Pedro</a>
-- <a href="https://www.linkedin.com/in/professor1/">Design - Francisco</a> 
-- <a href="https://www.linkedin.com/in/professor1/">Liderança - Filipe Gonçalves</a>
+- <a href="https://www.linkedin.com/in/reginaldoarakaki/">Computação - Reginaldo Arakaki</a>
+- <a href="https://www.linkedin.com/in/ovidio-netto/">Computação - Ovídio Netto</a>
+- <a href="https://www.linkedin.com/in/cristinagramani">Matemática e Física - Cristina Gramani</a>
+- <a href="https://www.linkedin.com/in/pedroteberga/">Negócios - Pedro Teberga</a>
+- <a href="https://www.linkedin.com/in/francisco-escobar/">Design - Francisco Escobar</a> 
+- <a href="https://www.linkedin.com/in/filipe-gon%C3%A7alves-08a55015b/">Liderança - Filipe Gonçalves</a>
 
 ## 📝 Descrição
 
@@ -40,23 +38,19 @@
 
 ## 📝 LINKS
 
-<a href="/documentos/manual-instalacao.md">Link para o Manual de Instruções</a> que explica como montar, conectar e utilizar o protótipo.
-
-<a href="/documentos/index.md">Link para a documentação geral</a> do projeto.
+<a href="/documentos/Index.md">Link para a documentação geral</a> do projeto.
 
 ## 📁 Estrutura de pastas
 
 |--> documentos<br>
-  &emsp;| --> outros <br>
-  &emsp;| documento<br>
-  &emsp;| documento<br>
-|--> imagens<br>
+  &emsp;| --> img <br>
+  &emsp;| arquitetura_final.md<br>
+  &emsp;| GestaoConfiguracao.md<br>
+  &emsp;| GestaoProjeto.md<br>
+  &emsp;| GuiaPadroesDesenvolvimento.md<br>
+  &emsp;| Index.md<br>
+  &emsp;| Projeto.md<br>
 |--> src<br>
-  &emsp;|--> dir<br>
-  &emsp;|--> dir<br>
-  &emsp;|--> dir<br>
-  &emsp;|--> dir<br>
-  &emsp;|--> dir<br>
   &emsp;|--> dir<br>
 | readme.md<br>
 
@@ -67,7 +61,7 @@ Dentre os arquivos presentes na raiz do projeto, definem-se:
 
 - <b>documentos</b>: aqui estarão todos os documentos do projeto. Há também uma pasta denominada <b>outros</b> onde podem estar presentes documentos complementares à documentação principal.
 
-- <b>imagens</b>: imagens relacionadas ao projeto como um todo (por exemplo imagens do sistema, do grupo, logotipos e afins).
+- <b>ims</b>: imagens relacionadas ao projeto como um todo (por exemplo imagens do sistema, do grupo, logotipos e afins).
 
 - <b>src</b>: nesta pasta encontra-se todo o código fonte do sistema (circuito e eventuais sistemas complementares).
 
@@ -82,9 +76,10 @@ Em seguida siga as instruções presentes em nosso <a href="/documentos/manual-i
 
 ## 🗃 Histórico de lançamentos
 
-* 0.1.0 - DD/MM/2024
-    * Artefato
-    * Artefato
+* 0.1.0 - 24/10/2024
+    * [sprint 1] Arquitetura do Sistema Atual
+    * [sprint 1] Arquitetura do Sistema Novo
+    * [sprint 1] Visão Modelo Comportamental
 * 0.2.0 - DD/MM/2024
     * Artefato
     * Artefato
@@ -100,4 +95,4 @@ Em seguida siga as instruções presentes em nosso <a href="/documentos/manual-i
 
 ## 📋 Licença/License
 
-<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/ENDEREÇOGRUPO>"><nome do projeto></a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/ENDEREÇOGRUPO">INTELI, <aluno1>, <aluno2>, <aluno3>, <aluno4>, <aluno5>, <aluno6></a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"></a></p>
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T13-ES08-G04">Nome do projeto</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/">Tucuruvi</a>, <a href="https://www.linkedin.com/in/karine-victoria/">Karine Paixão</a>, <a href="https://www.linkedin.com/in/marlos-do-carmo-guedes-366987250/">Marlos Guedes</a>, <a href="https://www.linkedin.com/in/natalycunha/">Nataly Cunha</a>, <a href="https://www.linkedin.com/in/otavio-vasc/">Otávio Vasconcelos</a>, <a href="https://www.linkedin.com/in/rafaelbarbosa-dev/">Rafael Barbosa</a>, <a href="https://www.linkedin.com/in/rafael-furtado-victor-dos-santos/">Rafael Furtado</a>, <a href="https://www.linkedin.com/in/renan-reis1907/">Renan Reis</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
