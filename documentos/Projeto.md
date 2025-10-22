@@ -47,14 +47,44 @@ _(Apresente o objetivo geral e os objetivos específicos do projeto.)_
 _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando seus pontos fortes e oportunidades de melhoria.)_
 
 ### Business Drivers e Finalidade Baseada em Dados
-- **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
-- **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
-- **Processos de negócio e fluxos críticos suportados:**  
-  _(Descreva os fluxos de negócio suportados e o papel do sistema nesses fluxos. Inclua diagramas, fluxogramas ou tabelas se necessário.)_
-- **Volumes operacionais:**  
-  _(Informe dados quantitativos como número de usuários, transações, registros, incidentes ou falhas relevantes.)_
-- **Estratégias de crescimento:**  
-  _(Explique planos ou estratégias de evolução do sistema frente aos desafios identificados.)_
+
+#### Contexto da aplicação computacional
+
+&emsp;O Metrô de São Paulo, uma das maiores operadoras de transporte urbano da América Latina, tem vivenciado uma transformação corporativa marcada pela busca por eficiência operacional, inovação tecnológica e sustentabilidade. Dentro do escopo do Plano de Negócios 2025, a companhia estabeleceu como metas estratégicas o fortalecimento da governança de dados, a modernização da gestão de portfólios e a transformação digital dos processos de planejamento e execução de projetos.
+
+&emsp;Nesse contexto, o programa de Remodelação da Arquitetura dos Serviços de Gestão de Projetos (PMO *Digital*) surge como uma iniciativa estruturante. Seu objetivo é avaliar, propor e validar novas versões arquiteturais que aprimorem a forma como os dados e informações de projetos são integrados, governados e disponibilizados aos gestores, reduzindo significativamente o esforço manual e cognitivo nas etapas de consolidação de mapas de benefícios, planejamento de escopo e acompanhamento de resultados.
+
+&emsp;O projeto tem escopo arquitetural, ou seja, visa refinar modelos conceituais e padrões de interoperabilidade entre ferramentas já existentes — como *SharePoint*, *Miro* e *Power Automate* — e novas camadas de inteligência artificial, sem realizar desenvolvimento funcional. Trata-se de uma iniciativa voltada à otimização da arquitetura tecnológica e de informação que sustenta o PMO central e os portfólios subordinados.
+
+#### Direcionadores estratégicos (*Business Drivers*)
+
+&emsp;Os principais business drivers identificados refletem tanto as diretrizes do Plano de Negócios 2025 do Metrô quanto as necessidades levantadas junto aos profissionais envolvidos no PMO corporativo:
+
+- Governança de dados e integração de portfólios: centralizar e estruturar informações de diversos sistemas e repositórios, criando um modelo único de dados corporativos para o PMO. Isso reduz redundâncias e melhora a rastreabilidade das informações entre áreas estratégicas.
+- Eficiência operacional e redução de esforço cognitivo: automatizar ou simplificar a extração de dados do *Miro* e de planilhas compartilhadas, reduzindo o tempo necessário para preenchimento e análise dos mapas de benefícios e relatórios de portfólio.
+- Melhoria na cadência de entregas e relatórios estratégicos: aprimorar o fluxo de coleta, validação e consolidação de indicadores de desempenho dos projetos (tanto técnicos quanto de benefícios estratégicos), subsidiando relatórios semestrais e anuais mais confiáveis.
+- Governança corporativa e transparência: proporcionar rastreabilidade completa sobre o ciclo de vida dos projetos — desde o escopo até a mensuração dos benefícios entregues — fortalecendo o compliance e a responsabilidade das áreas gestoras.
+- Inovação e prontidão para inteligência artificial: estruturar a arquitetura de forma a permitir, futuramente, o uso de IA generativa para recuperação de cenários anuais, simulação de portfólios e apoio à tomada de decisão, de maneira conversacional (via *chatbot* interno).
+- Interoperabilidade e padronização tecnológica: garantir que os sistemas existentes (*SharePoint*, *Power Automate* e bancos internos do PMO) compartilhem um modelo de dados coerente e documentado, facilitando integrações futuras com soluções de *Business Intelligence* (BI) e análise preditiva.
+
+#### Valor estratégico e impacto organizacional
+
+&emsp;O projeto está alinhado às metas de eficiência e inovação do Metrô de São Paulo, que incluem melhoria da produtividade, inovação com foco em eficiência e ganho de escala, e aperfeiçoamento da governança corporativa. Ao criar uma arquitetura mais coerente e interoperável, a iniciativa apoia diretamente:
+
+- A transformação digital do PMO, ao introduzir práticas de modelagem de dados e camadas de automação estratégica.  
+- A gestão do conhecimento, uma vez que a nova arquitetura permitirá armazenar e consultar, de forma automatizada, o histórico de portfólios e seus resultados.  
+- A inovação organizacional, ao empregar princípios de IA conversacional e de integração de dados corporativos para gerar novos insights sobre desempenho e benefícios estratégicos.  
+- O reposicionamento do Metrô-SP como referência nacional em engenharia de transporte inteligente, digital e sustentável, em linha com sua trajetória recente de adoção de modelagem *BIM*, tecnologia 5G e integração digital da rede operacional.
+
+#### Indicadores esperados
+
+&emsp;Ainda que sem execução prática, o sucesso das propostas arquiteturais poderá ser medido por melhorias como:
+
+- Redução do esforço cognitivo médio na elaboração e atualização dos mapas de benefícios.  
+- Redução do tempo de preparação dos relatórios anuais e semestrais de portfólio.  
+- Aumento da disponibilidade e integridade dos dados nos sistemas do PMO.  
+- Criação de estrutura de dados compatível com futuras aplicações de IA e *BI*.
+
 
 ---
 
