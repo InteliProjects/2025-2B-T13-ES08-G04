@@ -218,11 +218,47 @@ Os RNFs a seguir são definidos para endereçar diretamente essas vulnerabilidad
 ---
 
 ## 4.2 Justificativas e Melhorias Esperadas
-_(Apresente a argumentação técnica e de negócio para os RNFs selecionados, evidenciando os ganhos projetados para o novo sistema.)_
 
-- **Controle de riscos e mitigação:** _(Explique como o novo sistema corrige os problemas identificados no atual.)_  
-- **Melhorias em usabilidade e experiência:** _(Descreva ganhos esperados de eficiência e confiabilidade.)_  
-- **Indicadores e evidências de melhoria:** _(Liste métricas que poderão comprovar os resultados esperados.)_
+
+1) Seleção dos RNFs críticos
+- RNF01 — Segurança (Confidencialidade / Integridade): proteger dados sensíveis dentro do tenant homologado do Metrô e eliminar vazamento para serviços externos.
+- RNF02 — Rastreabilidade e Não Repúdio (Auditabilidade / Confiabilidade): garantir logs imutáveis para prestação de contas, investigação e conformidade.
+- RNF04 — Interoperabilidade (APIs seguras): permitir integração com Power BI e automação de relatórios, reduzindo trabalho manual.
+(Observação: RNF03 — Portabilidade será tratado como requisito de arquitetura/abstração, suportando a migração de fontes sem alterar o core.)
+
+A. Controle de riscos e mitigação
+- RNF01 (Segurança)
+  - Medidas: processamento de IA restrito ao tenant homologado; egress filtering; TLS mTLS; managed keys (KMS/Key Vault); revisão de fornecedores; IDS/IPS e monitoramento de tráfego.
+  - Como corrige o AS‑IS: elimina encaminhamento de dados para APIs públicas e reduz exposição derivada de soluções ad‑hoc (planilhas/serviços externos).
+- RNF02 (Auditabilidade)
+  - Medidas: log centralizado com política append‑only (WORM/ledger), retenção e controles RBAC; integração com SIEM para correlação e alertas.
+  - Como corrige o AS‑IS: substitui registros manuais e dispersos por trilhas auditáveis e inalteráveis, permitindo reconstrução de eventos e não‑repúdio.
+- RNF04 (Interoperabilidade)
+  - Medidas: contratos de API (OpenAPI), autenticação OAuth2/managed identity, rate limiting, transformação via Anti‑Corruption Layer e pipeline de normalização de dados.
+  - Como corrige o AS‑IS: remove silos (Miro/Excel) com endpoints padronizados que suportam consumo automático por BI e ferramentas de relatório.
+
+B. Melhorias em usabilidade e experiência (ganhos esperados)
+- Redução do esforço manual: workflows automatizados (ETL/API) substituem tarefas repetitivas — menos entrada manual em planilhas e Miro, menor chance de erro humano.
+- Acesso unificado e auto‑serviço: dashboards e APIs seguras permitem que gestores consultem indicadores sem intervenção do time técnico.
+- Confiança nos dados: validações, políticas de integridade e logs imutáveis aumentam a credibilidade dos relatórios usados em decisões estratégicas.
+- Prontidão para IA conversacional: dados estruturados e acessíveis via APIs seguras permitem integrar agentes internos de IA sem comprometer confidencialidade.
+
+C. Indicadores e evidências de melhoria (métricas sugeridas)
+- Esforço manual: redução de horas/homem na elaboração/atualização de mapas de benefícios — meta: -60% (medir horas/mês pré e pós implantação).
+- Tempo de preparação de relatórios: redução média por ciclo semestral/anual — meta: -50 a -70% (medir tempo médio por relatório).
+- Disponibilidade de API: SLA objetivo 99.9% (monitoramento via uptime checks).
+- Integridade / divergências: redução de inconsistências detectadas entre fontes — meta: -80% (contagem de divergências/periodo).
+- Cobertura de auditoria: 100% das interações críticas registradas com [usuário, timestamp, ação]; testes de imutabilidade (tentativa de UPDATE/DELETE negada).
+- MTTR de incidentes de dados: redução de tempo médio para detecção/resolução — meta: -50% (medir via SIEM/ITSM).
+- Preparação para IA: percentagem de dados essenciais estruturados e acessíveis por API — meta: >90%.
+
+D. Validação e testes
+- Testes de penetração e revisão de fornecedores para RNF01.
+- Execução de casos de auditoria e tentativas controladas de alteração para validar RNF02.
+- Conexão do Power BI a endpoints de teste, execução de consultas e validação de autenticação/latência para RNF04.
+- Medições antes/depois documentadas (baseline e follow‑up) para todas as métricas listadas.
+
+Síntese: a priorização de RNF01, RNF02 e RNF04 responde diretamente aos business drivers (governança de dados, eficiência operacional, interoperabilidade e preparação para IA), controla os riscos identificados no AS‑IS e gera indicadores mensuráveis que comprovam ganhos em usabilidade, confiabilidade e velocidade de entrega de informação.
 
 ---
 
