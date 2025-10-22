@@ -85,6 +85,43 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 - Aumento da disponibilidade e integridade dos dados nos sistemas do PMO.  
 - Criação de estrutura de dados compatível com futuras aplicações de IA e *BI*.
 
+#### Processo de Negócio e Fluxos Críticos Suportados pelo Sistema
+
+&emsp;O sistema atual do Metrô-SP para gestão de portfólios e projetos é composto por diversas ferramentas (SharePoint, Lists, Power Automate, Power BI, Miro, PowerPoint e Word). Abaixo segue uma tabela contendo as descrições dos processos, ferramentas utilizadas e vulnerabilidades:
+
+| **Etapa**                                 | **Descrição do Processo**                                                           | **Ferramentas Utilizadas**            | **Pontos Críticos / Vulnerabilidades**                                                            |
+| ----------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **1. Definição do Portfólio e Projetos**  | Coleta de iniciativas, análise estratégica e aprovação da diretoria.                | Miro, Excel, reuniões presenciais     | Processo manual e dependente de reuniões; ausência de integração com base de dados histórica.     |
+| **2. Criação de Projetos (TAP)**          | Cada líder cria manualmente o Termo de Abertura do Projeto no SharePoint.           | SharePoint, Microsoft Lists           | Cadastro manual de informações e permissões; alto risco de erro humano e inconsistência de dados. |
+| **3. Atribuição de Permissões**           | O acesso é concedido manualmente via Power Automate e grupos do SharePoint.         | SharePoint, Power Automate            | Processo demorado e sujeito a falhas; dificuldade de controle de acessos por nível hierárquico.   |
+| **4. Monitoramento Mensal**               | Líderes atualizam status, avanços e riscos. Dados são reunidos em reuniões mensais. | Microsoft Lists, Excel, PowerPoint    | Entrada manual de dados; falta de leitura automática de cronogramas; atraso e retrabalho.         |
+| **5. Consolidação e Relatórios**          | Geração de relatórios mensais e anuais.                                             | Power BI, PowerPoint, Word            | Extração manual de informações; ausência de padronização e automatização.                         |
+| **6. Análise de Resultados e Benefícios** | Acompanhamento de indicadores de desempenho.                                        | Power BI, “Energia Organizacional” BI | Falta de quantificação precisa de benefícios; atualização manual dos painéis.                     |
+
+#### Volumes
+
+&emsp;Os volumes apresentados a seguir têm caráter estimativo, baseando-se em inferências extraídas da transcrição do kickoff com a equipe do Metrô-SP. Não se tratam de dados oficiais, mas de projeções utilizadas para fins de mapeamento de vulnerabilidades e gargalos operacionais.
+
+| **Categoria**                       | **Volume Estimado**                            | **Descrição**                                                                                                    | **Vulnerabilidade Associada**                                          |
+| ----------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Projetos ativos**                 | ~120 projetos/ano                              | Inclui programas e subprojetos em execução simultânea nos portfólios (como Energia 5.0, Operação, Expansão etc.) | Alto volume dificulta controle manual e atualização tempestiva.        |
+| **Usuários com acesso**             | ~200 colaboradores (líderes, PMOs e analistas) | Usuários cadastrados manualmente em grupos e permissões no SharePoint                                            | Controle de permissões é manual e suscetível a falhas.                 |
+| **Registros de atualização mensal** | ~1.400 registros/mês                           | Considerando cerca de 120 projetos com atualizações mensais de status, risco e progresso                         | Entrada manual aumenta probabilidade de inconsistência.                |
+| **Relatórios emitidos**             | 12 mensais + 1 anual por portfólio             | Relatórios de acompanhamento (PowerPoint/Word) consolidados pelo PMO                                             | Falta de automação e padronização; risco de divergência de informação. |
+| **Incidentes/Falhas médias**        | ~5 a 10 por mês                                | Inclui falhas de acesso, inconsistências de dados e atrasos de preenchimento                                     | Gera retrabalho e impacta confiabilidade dos resultados.               |
+
+#### Estratégias de Crescimento
+
+&emsp;Diante das vulnerabilidades identificadas como a alta carga manual, a fragmentação de ferramentas e a falta de integração de dados, a estratégia de crescimento busca melhorar a eficiência operacional e digitalizar o ciclo de gestão de projetos. Segue uma tabela sobre as propostas estratégicas:
+
+| **Eixo Estratégico**            | **Ação Proposta**                                                                     | **Meta Quantitativa**                                  | **Impacto Esperado**                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
+| **Automação de fluxos**         | Implantar automação completa de cadastro, permissões e consolidação de relatórios.    | Reduzir 70% do tempo de operação manual.               | Aumento da produtividade e redução de erros humanos.      |
+| **Integração de sistemas**      | Unificar as bases (SharePoint, BI, TAP, cronogramas) em uma única plataforma digital. | Eliminar 100% da duplicidade de dados.                 | Maior confiabilidade e consistência das informações.      |
+| **Uso de IA**                   | Implementar IA para sugerir benefícios, validar dados e gerar relatórios automáticos. | Reduzir 80% do retrabalho no mapeamento de benefícios. | Tomada de decisão mais rápida e precisa.                  |
+| **Padronização de cronogramas** | Definir modelo único e leitura automática de cronogramas.                             | Padronizar 100% dos cronogramas até 2027.              | Redução de erros e visibilidade em tempo real.            |
+| **BI em tempo real**            | Migrar para atualização contínua dos painéis de BI.                                   | Atualização em tempo real até o fim de 2027.           | Transparência e monitoramento instantâneo dos portfólios. |
+
 
 ## 2.2 Riscos e Oportunidades
 _(Identifique riscos e oportunidades associados ao sistema atual, considerando aspectos técnicos, de negócio e legais.)_
