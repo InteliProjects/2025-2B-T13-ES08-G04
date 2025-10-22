@@ -50,11 +50,11 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 
 #### Contexto da aplicação computacional
 
-&emsp;O Metrô de São Paulo, uma das maiores operadoras de transporte urbano da América Latina, tem vivenciado uma transformação corporativa marcada pela busca por eficiência operacional, inovação tecnológica e sustentabilidade. Dentro do escopo do Plano de Negócios 2025, a companhia estabeleceu como metas estratégicas o fortalecimento da governança de dados, a modernização da gestão de portfólios e a transformação digital dos processos de planejamento e execução de projetos.
+&emsp;A Companhia do Metropolitano de São Paulo (Metrô de São Paulo) é uma das maiores operadoras de transporte urbano da América Latina, suportando um número diário de 5 milhões de passageiros. A companhia tem vivenciado uma transformação corporativa marcada pela busca por eficiência operacional, inovação tecnológica e sustentabilidade. Dentro do escopo do Plano de Negócios 2025, a companhia estabeleceu como metas estratégicas o fortalecimento da governança de dados, a modernização da gestão de portfólios e a transformação digital dos processos de planejamento e execução de projetos (Metrô, 2025).
 
-&emsp;Nesse contexto, o programa de Remodelação da Arquitetura dos Serviços de Gestão de Projetos (PMO *Digital*) surge como uma iniciativa estruturante. Seu objetivo é avaliar, propor e validar novas versões arquiteturais que aprimorem a forma como os dados e informações de projetos são integrados, governados e disponibilizados aos gestores, reduzindo significativamente o esforço manual e cognitivo nas etapas de consolidação de mapas de benefícios, planejamento de escopo e acompanhamento de resultados.
+&emsp;A modelagem de arquiteturas de sistemas serve como instrumento estratégico para melhorar processos e definir interfaces entre setores e serviços. Ao mapear componentes, fluxos de dados, responsabilidades e pontos de integração, a arquitetura evidencia gargalos, sobreposições e necessidades de padronização, possibilitando automações, redução de retrabalho e maior coerência na circulação da informação entre áreas. Essa perspectiva arquitetural também facilita o alinhamento de stakeholders, a governança de dados e a evolução controlada dos serviços, oferecendo uma base técnica para aprimorar decisões operacionais e de gestão. Com isso, a presente solução deste projeto se trata de uma proposta arquitetural de uma solução de PMO digital, para gestão. Este projeto arquitetural pretende avaliar, propor e validar novas alternativas arquiteturais com o objetivo de aprimorar como os dados e as informações de projetos são integrados, governados e disponibilizados aos gestores. Visa reduzir de forma significativa o esforço manual e cognitivo nas atividades críticas — como a consolidação de mapas de benefícios, o planejamento de escopo e o acompanhamento de resultados — por meio de soluções que promovam maior automação, consistência e transparência na gestão dos projetos.
 
-&emsp;O projeto tem escopo arquitetural, ou seja, visa refinar modelos conceituais e padrões de interoperabilidade entre ferramentas já existentes — como *SharePoint*, *Miro* e *Power Automate* — e novas camadas de inteligência artificial, sem realizar desenvolvimento funcional. Trata-se de uma iniciativa voltada à otimização da arquitetura tecnológica e de informação que sustenta o PMO central e os portfólios subordinados.
+&emsp;Para isso, visa refinar modelos conceituais e padrões de interoperabilidade entre ferramentas já existentes — como *SharePoint*, *Miro* e *Power Automate* — e novas camadas de inteligência artificial, sem realizar desenvolvimento funcional. Trata-se de uma iniciativa voltada à otimização da arquitetura tecnológica e de informação que sustenta o PMO central e os portfólios subordinados.
 
 #### Direcionadores estratégicos (*Business Drivers*)
 
@@ -74,7 +74,7 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 - A transformação digital do PMO, ao introduzir práticas de modelagem de dados e camadas de automação estratégica.  
 - A gestão do conhecimento, uma vez que a nova arquitetura permitirá armazenar e consultar, de forma automatizada, o histórico de portfólios e seus resultados.  
 - A inovação organizacional, ao empregar princípios de IA conversacional e de integração de dados corporativos para gerar novos insights sobre desempenho e benefícios estratégicos.  
-- O reposicionamento do Metrô-SP como referência nacional em engenharia de transporte inteligente, digital e sustentável, em linha com sua trajetória recente de adoção de modelagem *BIM*, tecnologia 5G e integração digital da rede operacional.
+- O reposicionamento do Metrô-SP como referência nacional em engenharia de transporte inteligente, digital e sustentável.
 
 #### Indicadores esperados
 
@@ -85,8 +85,6 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 - Aumento da disponibilidade e integridade dos dados nos sistemas do PMO.  
 - Criação de estrutura de dados compatível com futuras aplicações de IA e *BI*.
 
-
----
 
 ## 2.2 Riscos e Oportunidades
 _(Identifique riscos e oportunidades associados ao sistema atual, considerando aspectos técnicos, de negócio e legais.)_
@@ -253,5 +251,5 @@ _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
 # Referências
-_conteúdo_
 
+**COMPANHIA DO METROPOLITANO DE SÃO PAULO – METRÔ**. Estratégias de longo prazo e plano de negócios 2025. São Paulo: Metrô, 2025. Disponível em: https://transparencia.metrosp.com.br/dataset/plano-de-neg%C3%B3cios-objetivos-e-metas/resource/8ce2f528-d779-4f03-91c1-3b83a394b818. Acesso em: 21 out. 2025.
