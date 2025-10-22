@@ -48,6 +48,15 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 
 ### Business Drivers e Finalidade Baseada em Dados
 
+- **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
+- **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
+- **Processos de negócio e fluxos críticos suportados:**
+  _(Descreva os fluxos de negócio suportados e o papel do sistema nesses fluxos. Inclua diagramas, fluxogramas ou tabelas se necessário.)_
+- **Volumes operacionais:**
+  _(Informe dados quantitativos como número de usuários, transações, registros, incidentes ou falhas relevantes.)_
+- **Estratégias de crescimento:**
+  _(Explique planos ou estratégias de evolução do sistema frente aos desafios identificados.)_
+
 #### Contexto da aplicação computacional
 
 &emsp;A Companhia do Metropolitano de São Paulo (Metrô de São Paulo) é uma das maiores operadoras de transporte urbano da América Latina, suportando um número diário de 5 milhões de passageiros. A companhia tem vivenciado uma transformação corporativa marcada pela busca por eficiência operacional, inovação tecnológica e sustentabilidade. Dentro do escopo do Plano de Negócios 2025, a companhia estabeleceu como metas estratégicas o fortalecimento da governança de dados, a modernização da gestão de portfólios e a transformação digital dos processos de planejamento e execução de projetos (Metrô, 2025).
@@ -144,20 +153,86 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 ---
 
 ## 3.1 Estrutura Estática do Modelo
-_(Apresente os elementos e parâmetros da simulação, evidenciando como o modelo representa o comportamento do sistema atual.)_
+O modelo proposto visa centralizar, padronizar e qualificar as informações atualmente dispersas entre Miro e SharePoint, construindo uma base unificada e inteligente de dados corporativos. Essa estrutura possibilita rastreabilidade completa das informações, interoperabilidade entre áreas e uso de inteligência artificial (IA) para análise e orquestração de processos internos, aproveitando a integração nativa com o ecossistema Microsoft e o Copilot.
 
-- **Elementos do sistema envolvidos nos RNFs selecionados:**  
-  _(Liste os componentes, módulos, serviços ou processos do sistema que serão considerados na simulação, e associe-os aos RNFs analisados.)_
+### Elementos do sistema envolvidos nos RNFs selecionados
 
-- **Estrutura e conexões entre os elementos:**  
-  _(Descreva as relações entre os componentes simulados e justifique a escolha dos parâmetros de simulação. Pode incluir diagramas, fluxos de dados, filas, threads e elementos paralelos de processamento.)_
+1. Camada de Apresentação (Frontend Web e Painel Administrativo)
+   - Interface web para visualização, cadastro e acompanhamento de informações consolidadas.
+   - Desenvolvida em React/Next.js, consumindo APIs REST e eventos em tempo real.
+   - Integração direta com Microsoft Teams e Copilot para extração de insights e automação de tarefas.
+   - Foco nos RNFs: rastreabilidade, usabilidade e desempenho.
+
+2. Camada de Aplicação (Serviços Backend)
+   - Responsável pela lógica de negócio, validação e padronização dos dados recebidos de diferentes fontes.
+   - Serviços principais:
+     - Gestão de Projetos e Consultorias: estrutura o ciclo de vida dos projetos e seus entregáveis.
+     - Controle de Documentos: vincula, versiona e rastreia arquivos integrados ao SharePoint.
+     - Histórico e Auditoria: mantém logs detalhados de alterações e aprovações.
+     - Integração com Miro e SharePoint: coleta dados e converte em entidades estruturadas.
+     - Serviço de IA: utiliza modelos de linguagem (LLM) para sumarizar informações, sugerir melhorias e gerar relatórios automatizados.
+   - Foco nos RNFs: consistência, interoperabilidade e segurança.
+
+3. Camada de Persistência (Banco de Dados Centralizado)
+   - Base única (PostgreSQL) com modelo de dados normalizado e versionamento lógico.
+   - Estrutura voltada à rastreabilidade, incluindo histórico de alterações, usuários responsáveis e timestamps.
+   - Dados armazenados de forma a permitir análise semântica por IA e Copilot.
+   - Foco nos RNFs: integridade, auditabilidade e qualidade de dados.
+
+4. Camada de Integração (APIs e Pipelines)
+   - Responsável pela orquestração de dados entre sistemas legados e o repositório central.
+   - Inclui conectores com Miro, SharePoint, Microsoft 365 e Power BI.
+   - Pipelines de ETL e transformação aplicam padronização semântica para uniformizar taxonomias e metadados.
+   - Foco nos RNFs: interoperabilidade, automação e confiabilidade.
+
+5. Camada de Inteligência Artificial e Copilot
+   - A IA atua como camada de orquestração e apoio à decisão, interpretando dados centralizados e propondo ações ou insights.
+   - Funcionalidades:
+     - Geração de relatórios executivos automatizados.
+     - Sumarização de atas e planos de consultoria.
+     - Identificação de padrões e oportunidades de melhoria nos processos.
+     - Integração com Microsoft Copilot, permitindo interação direta via Teams, Outlook e SharePoint.
+   - Foco nos RNFs: inovação, suporte à decisão e eficiência operacional.
+
+6. Camada de Monitoramento e Observabilidade
+   - Coleta métricas, logs e indicadores de performance e qualidade de dados.
+   - Integração com dashboards no Power BI e alertas inteligentes via Teams.
+   - Foco nos RNFs: confiabilidade, transparência e rastreabilidade.
+
+### Estrutura e conexões entre os elementos
+
+O sistema adota uma arquitetura modular em camadas, baseada em princípios de desacoplamento e integração contínua.
+
+1. Fluxo de Dados Principal:
+   - O usuário interage com o frontend, que envia requisições ao backend.
+   - O backend valida, padroniza e registra os dados no banco centralizado.
+   - O serviço de integração atualiza informações no Miro e SharePoint, mantendo espelhamento bidirecional.
+   - A camada de IA consome os dados atualizados e fornece análises e recomendações.
+
+2. Processamento Paralelo e Filas:
+   - Operações intensivas (importação, sincronização, análise de IA) são tratadas de forma assíncrona por filas de mensagens (RabbitMQ/Redis Streams).
+   - Essa abordagem garante desempenho e escalabilidade.
+
+3. Mecanismo de Versionamento e Auditoria:
+   - Cada modificação em entidades críticas (projetos, entregáveis, documentos) gera uma nova versão com rastreabilidade completa.
+   - Logs e históricos são acessíveis via dashboards e consultas Copilot.
+
+4. Parâmetros de Simulação:
+   - Intervalo de sincronização com sistemas externos: 15 a 30 minutos.
+   - Volume estimado de transações simultâneas: 200 a 500.
+   - Tempo máximo de propagação interna: inferior a 3 segundos.
+   - Latência esperada de resposta Copilot: <2 segundos após indexação.
+
+### Justificativa Técnica
+
+A arquitetura proposta combina centralização e automação inteligente. A padronização dos dados é o núcleo do modelo, permitindo interoperabilidade entre sistemas e exploração avançada por IA. A integração com o ecossistema Microsoft garante que o Copilot possa consumir os dados padronizados e orquestrar tarefas de consultoria, reduzindo retrabalho e aumentando a rastreabilidade das decisões. O uso de filas, versionamento e monitoramento distribuído assegura desempenho, escalabilidade e integridade operacional. Essa estrutura reflete uma base sólida para evolução futura em direção a uma organização data-driven e suportada por IA.
 
 ---
 
 ## 3.2 Modelagem Comportamental e Simulação dos RNFs
 _(Descreva os cenários de simulação definidos, os dados utilizados, as execuções realizadas e os resultados obtidos.)_
 
-- **Cenários de simulação:** _(Liste os cenários e parâmetros simulados.)_  
+- **Cenários de simulação:** _(Liste os cenários e parâmetros simulados.)_
 - **Dados e evidências:** _(Apresente os registros de simulação e as métricas observadas.)_
 
 ---
@@ -169,7 +244,7 @@ _(Apresente uma análise integrada dos resultados obtidos nas simulações, dest
 
 # 4. Arquitetura do Sistema Novo – Especificação de Requisitos
 
-Esta seção descreve a **evolução do sistema** a partir da análise do estado atual, detalhando os **requisitos funcionais e não funcionais** (com base nas normas ISO/IEC 25010 e ISO/IEC 10746).  
+Esta seção descreve a **evolução do sistema** a partir da análise do estado atual, detalhando os **requisitos funcionais e não funcionais** (com base nas normas ISO/IEC 25010 e ISO/IEC 10746).
 O objetivo é evidenciar as melhorias esperadas no sistema novo, considerando **usabilidade, desempenho, segurança, confiabilidade e tolerância a falhas**.
 
 ---
@@ -269,7 +344,7 @@ _(Sintetize os requisitos funcionais e não funcionais que nortearão o projeto 
 
 # 5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)
 
-Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
+Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.
 O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
 
 ---
