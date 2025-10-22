@@ -138,10 +138,45 @@ O objetivo é evidenciar as melhorias esperadas no sistema novo, considerando **
 ---
 
 ## 4.1 Requisitos Não Funcionais do Sistema Novo
-_(Mapeie os requisitos não funcionais priorizados para orientar o desenvolvimento do novo sistema.)_
 
-- **Requisitos vulneráveis no sistema atual:** _(Liste e descreva sucintamente os RNFs com fragilidades observadas.)_  
-- **Seleção dos RNFs críticos (2 a 4):** _(Justifique a escolha dos RNFs que terão foco no projeto, relacionando-os às estratégias do negócio e aos riscos identificados.)_
+Os Requisitos Não Funcionais (RNFs) descrevem as propriedades e restrições que determinam como o sistema deve operar, em vez de o que ele deve fazer. Eles são essenciais para garantir que a arquitetura final atenda aos padrões de qualidade, desempenho, segurança e evolução exigidos pelo Metrô-SP.
+
+Neste projeto, a definição dos RNFs foi baseada na norma **ISO/IEC 25010**, que estabelece características para a qualidade de software, sendo as mais críticas para este projeto:
+
+- **Segurança (Confidencialidade, Integridade):** Proteção contra acesso não autorizado a dados.
+- **Confiabilidade (Disponibilidade, Tolerância a Falhas):** Capacidade de manter o desempenho e a correção das informações.
+- **Eficiência (Desempenho):** Relação entre desempenho e recursos utilizados.
+- **Manutenibilidade (Modularidade, Modificabilidade):** Facilidade de modificação para corrigir, melhorar ou adaptar o sistema.
+- **Portabilidade (Adaptabilidade):** Capacidade de ser adaptado a diferentes plataformas ou ambientes.
+- **Compatibilidade (Interoperabilidade):** Capacidade de trocar informações com outros sistemas.
+
+### Análise de Vulnerabilidades do Sistema Atual (AS-IS)
+
+A análise do problema e das ferramentas atuais (AS-IS) revela vulnerabilidades não funcionais que impedem a evolução desejada e justificam a nova arquitetura:
+
+**Eficiência (Baixa Automação) - Vulnerabilidade de Processo:**  
+O sistema atual é vulnerável a gargalos operacionais devido à dependência de ações manuais e ao uso de ferramentas de escritório (Word, Excel, PowerPoint) para consolidar informações críticas (partidas, balanços, encerramento) e isso consome tempo estratégico da equipe do PMO.
+
+**Confiabilidade (Baixa Precisão) - Vulnerabilidade de Dados:**  
+A integridade dos dados é comprometida pela necessidade de verificação manual e pelo risco de erros humanos na entrada e consolidação de dados, afetando a confiabilidade dos relatórios para a tomada de decisão da diretoria.
+
+**Compatibilidade (Baixa Integrabilidade) - Vulnerabilidade Estrutural:**  
+A arquitetura atual é impraticável para a automação inteligente, pois os dados estão em silos e formatos não estruturados (ex: MIRO, arquivos Office). Falta uma fonte de dados única, confiável e consultável para um futuro agente de IA operar.
+
+Os RNFs a seguir são definidos para endereçar diretamente essas vulnerabilidades e garantir que a nova arquitetura (TO-BE) atenda aos pilares de segurança, evolução e integração exigidos pelo Metrô.
+
+<div align="center">
+<sup>Quadro 4.1.1 - Requisitos Não Funcionais</sup>
+
+| RNF | Requisito Não Funcional | Pré-condição | Procedimento de Teste | Resultado Esperado | Pós-condição | Aspecto de Qualidade (ISO 25010) |
+|-----|------------------------|--------------|----------------------|-------------------|--------------|----------------------------------|
+| **RNF01** | **(Confidencialidade)** O sistema deve garantir que 100% dos dados de projeto sensíveis sejam processados por serviços de IA que operem exclusivamente dentro do ambiente (tenant) homologado pelo Metrô, sem compartilhamento com serviços externos não aprovados. | Ambiente de teste configurado e ferramenta de monitoramento de tráfego de rede instalada. | 1. Executar consultas que exijam processamento de dados sensíveis.<br>2. Monitorar todo o tráfego de rede de saída do servidor da aplicação durante os testes. | O monitoramento de rede valida que nenhuma chamada de API ou pacote de dados é enviado para endpoints externos não homologados (ex: APIs públicas de IA). | Relatório de monitoramento de rede documentado. | Segurança (Confidencialidade) |
+| **RNF02** | **(Rastreabilidade e Não Repúdio)** 100% das interações (consultas de usuário, geração de relatórios, sugestões de melhoria) devem ser registradas em um log de auditoria imutável, garantindo o não repúdio. | Sistema de log de auditoria centralizado e configurado, com permissões de acesso restritas (sem permissão de escrita/deleção). | 1. Executar 5 tipos de interações diferentes com a IA.<br>2. Acessar o sistema de log e verificar os registros.<br>3. Tentar executar um comando de alteração (UPDATE/DELETE) no log. | 1. Todas as 5 interações são registradas com [usuário/agente, carimbo de tempo, ação].<br>2. O sistema de banco de dados impede a alteração ou deleção dos registros (prova de imutabilidade). | Logs de auditoria validados e documentados. | Confiabilidade (Auditabilidade) |
+| **RNF03** | **(Portabilidade e Flexibilidade)** Deve ser capaz de operar sem alteração de seu código-fonte principal (core) quando a plataforma de dados de origem for substituída (ex: de SharePoint para Project Premium), conforme premissa. | Arquitetura com camada de abstração (ex: Anti-Corruption Layer) implementada. Duas fontes de dados (A: SharePoint, B: Project) com dados de mock disponíveis. | 1. Apontar para a Fonte de Dados A e executar um teste de "Geração de Relatório de Status".<br>2. Apontar para a Fonte de Dados B e executar o mesmo teste. | O chatbot gera o relatório com sucesso em ambos os testes, validando que a camada de abstração funciona e o core do sistema é agnóstico à fonte de dados. | Relatório de teste de portabilidade documentado. | Portabilidade (Adaptabilidade), Manutenibilidade |
+| **RNF04** | **(Interoperabilidade e Integração)** O sistema deve expor os dados de portfólio e as análises (ex: "Nota de Qualidade do Projeto") através de APIs seguras (ex: RESTAPI) para integração com ferramentas externas como o Power BI. | Pelo menos um endpoint da API desenvolvido e implantado no ambiente de teste com autenticação. | 1. Tentar acessar o endpoint sem um token de autenticação válido.<br>2. Acessar o endpoint com um token válido.<br>3. Conectar o Power BI ao endpoint. | 1. Acesso é negado (Erro 401/403).<br>2. Acesso é concedido e dados são retornados.<br>3. Power BI consome os dados da API com sucesso. | Endpoint de API validado e funcional. | Compatibilidade (Interoperabilidade) |
+
+<sub>Fonte: Elaborado pelos autores (2025).</sub>
+</div>
 
 ---
 
