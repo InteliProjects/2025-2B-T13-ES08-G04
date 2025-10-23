@@ -310,11 +310,6 @@ Esses resultados evidenciam ganhos significativos em relação ao sistema atual,
 
 ---
 
-## 3.3 Consolidação dos Resultados da Simulação
-_(Apresente uma análise integrada dos resultados obtidos nas simulações, destacando os principais achados e implicações para a arquitetura do sistema.)_
-
----
-
 # 4. Arquitetura do Sistema Novo – Especificação de Requisitos
 
 Esta seção descreve a **evolução do sistema** a partir da análise do estado atual, detalhando os **requisitos funcionais e não funcionais** (com base nas normas ISO/IEC 25010 e ISO/IEC 10746).
