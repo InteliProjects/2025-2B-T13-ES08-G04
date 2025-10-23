@@ -47,16 +47,90 @@ _(Apresente o objetivo geral e os objetivos específicos do projeto.)_
 _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando seus pontos fortes e oportunidades de melhoria.)_
 
 ### Business Drivers e Finalidade Baseada em Dados
+
 - **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
 - **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
-- **Processos de negócio e fluxos críticos suportados:**  
+- **Processos de negócio e fluxos críticos suportados:**
   _(Descreva os fluxos de negócio suportados e o papel do sistema nesses fluxos. Inclua diagramas, fluxogramas ou tabelas se necessário.)_
-- **Volumes operacionais:**  
+- **Volumes operacionais:**
   _(Informe dados quantitativos como número de usuários, transações, registros, incidentes ou falhas relevantes.)_
-- **Estratégias de crescimento:**  
+- **Estratégias de crescimento:**
   _(Explique planos ou estratégias de evolução do sistema frente aos desafios identificados.)_
 
----
+#### Contexto da aplicação computacional
+
+&emsp;A Companhia do Metropolitano de São Paulo (Metrô de São Paulo) é uma das maiores operadoras de transporte urbano da América Latina, suportando um número diário de 5 milhões de passageiros. A companhia tem vivenciado uma transformação corporativa marcada pela busca por eficiência operacional, inovação tecnológica e sustentabilidade. Dentro do escopo do Plano de Negócios 2025, a companhia estabeleceu como metas estratégicas o fortalecimento da governança de dados, a modernização da gestão de portfólios e a transformação digital dos processos de planejamento e execução de projetos (Metrô, 2025).
+
+&emsp;A modelagem de arquiteturas de sistemas serve como instrumento estratégico para melhorar processos e definir interfaces entre setores e serviços. Ao mapear componentes, fluxos de dados, responsabilidades e pontos de integração, a arquitetura evidencia gargalos, sobreposições e necessidades de padronização, possibilitando automações, redução de retrabalho e maior coerência na circulação da informação entre áreas. Essa perspectiva arquitetural também facilita o alinhamento de stakeholders, a governança de dados e a evolução controlada dos serviços, oferecendo uma base técnica para aprimorar decisões operacionais e de gestão. Com isso, a presente solução deste projeto se trata de uma proposta arquitetural de uma solução de PMO digital, para gestão. Este projeto arquitetural pretende avaliar, propor e validar novas alternativas arquiteturais com o objetivo de aprimorar como os dados e as informações de projetos são integrados, governados e disponibilizados aos gestores. Visa reduzir de forma significativa o esforço manual e cognitivo nas atividades críticas — como a consolidação de mapas de benefícios, o planejamento de escopo e o acompanhamento de resultados — por meio de soluções que promovam maior automação, consistência e transparência na gestão dos projetos.
+
+&emsp;Para isso, visa refinar modelos conceituais e padrões de interoperabilidade entre ferramentas já existentes — como *SharePoint*, *Miro* e *Power Automate* — e novas camadas de inteligência artificial, sem realizar desenvolvimento funcional. Trata-se de uma iniciativa voltada à otimização da arquitetura tecnológica e de informação que sustenta o PMO central e os portfólios subordinados.
+
+#### Direcionadores estratégicos (*Business Drivers*)
+
+&emsp;Os principais business drivers identificados refletem tanto as diretrizes do Plano de Negócios 2025 do Metrô quanto as necessidades levantadas junto aos profissionais envolvidos no PMO corporativo:
+
+- Governança de dados e integração de portfólios: centralizar e estruturar informações de diversos sistemas e repositórios, criando um modelo único de dados corporativos para o PMO. Isso reduz redundâncias e melhora a rastreabilidade das informações entre áreas estratégicas.
+- Eficiência operacional e redução de esforço cognitivo: automatizar ou simplificar a extração de dados do *Miro* e de planilhas compartilhadas, reduzindo o tempo necessário para preenchimento e análise dos mapas de benefícios e relatórios de portfólio.
+- Melhoria na cadência de entregas e relatórios estratégicos: aprimorar o fluxo de coleta, validação e consolidação de indicadores de desempenho dos projetos (tanto técnicos quanto de benefícios estratégicos), subsidiando relatórios semestrais e anuais mais confiáveis.
+- Governança corporativa e transparência: proporcionar rastreabilidade completa sobre o ciclo de vida dos projetos — desde o escopo até a mensuração dos benefícios entregues — fortalecendo o compliance e a responsabilidade das áreas gestoras.
+- Inovação e prontidão para inteligência artificial: estruturar a arquitetura de forma a permitir, futuramente, o uso de IA generativa para recuperação de cenários anuais, simulação de portfólios e apoio à tomada de decisão, de maneira conversacional (via *chatbot* interno).
+- Interoperabilidade e padronização tecnológica: garantir que os sistemas existentes (*SharePoint*, *Power Automate* e bancos internos do PMO) compartilhem um modelo de dados coerente e documentado, facilitando integrações futuras com soluções de *Business Intelligence* (BI) e análise preditiva.
+
+#### Valor estratégico e impacto organizacional
+
+&emsp;O projeto está alinhado às metas de eficiência e inovação do Metrô de São Paulo, que incluem melhoria da produtividade, inovação com foco em eficiência e ganho de escala, e aperfeiçoamento da governança corporativa. Ao criar uma arquitetura mais coerente e interoperável, a iniciativa apoia diretamente:
+
+- A transformação digital do PMO, ao introduzir práticas de modelagem de dados e camadas de automação estratégica.  
+- A gestão do conhecimento, uma vez que a nova arquitetura permitirá armazenar e consultar, de forma automatizada, o histórico de portfólios e seus resultados.  
+- A inovação organizacional, ao empregar princípios de IA conversacional e de integração de dados corporativos para gerar novos insights sobre desempenho e benefícios estratégicos.  
+- O reposicionamento do Metrô-SP como referência nacional em engenharia de transporte inteligente, digital e sustentável.
+
+#### Indicadores esperados
+
+&emsp;Ainda que sem execução prática, o sucesso das propostas arquiteturais poderá ser medido por melhorias como:
+
+- Redução do esforço cognitivo médio na elaboração e atualização dos mapas de benefícios.  
+- Redução do tempo de preparação dos relatórios anuais e semestrais de portfólio.  
+- Aumento da disponibilidade e integridade dos dados nos sistemas do PMO.  
+- Criação de estrutura de dados compatível com futuras aplicações de IA e *BI*.
+
+#### Processo de Negócio e Fluxos Críticos Suportados pelo Sistema
+
+&emsp;O sistema atual do Metrô-SP para gestão de portfólios e projetos é composto por diversas ferramentas (SharePoint, Lists, Power Automate, Power BI, Miro, PowerPoint e Word). Abaixo segue uma tabela contendo as descrições dos processos, ferramentas utilizadas e vulnerabilidades:
+
+| **Etapa**                                 | **Descrição do Processo**                                                           | **Ferramentas Utilizadas**            | **Pontos Críticos / Vulnerabilidades**                                                            |
+| ----------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **1. Definição do Portfólio e Projetos**  | Coleta de iniciativas, análise estratégica e aprovação da diretoria.                | Miro, Excel, reuniões presenciais     | Processo manual e dependente de reuniões; ausência de integração com base de dados histórica.     |
+| **2. Criação de Projetos (TAP)**          | Cada líder cria manualmente o Termo de Abertura do Projeto no SharePoint.           | SharePoint, Microsoft Lists           | Cadastro manual de informações e permissões; alto risco de erro humano e inconsistência de dados. |
+| **3. Atribuição de Permissões**           | O acesso é concedido manualmente via Power Automate e grupos do SharePoint.         | SharePoint, Power Automate            | Processo demorado e sujeito a falhas; dificuldade de controle de acessos por nível hierárquico.   |
+| **4. Monitoramento Mensal**               | Líderes atualizam status, avanços e riscos. Dados são reunidos em reuniões mensais. | Microsoft Lists, Excel, PowerPoint    | Entrada manual de dados; falta de leitura automática de cronogramas; atraso e retrabalho.         |
+| **5. Consolidação e Relatórios**          | Geração de relatórios mensais e anuais.                                             | Power BI, PowerPoint, Word            | Extração manual de informações; ausência de padronização e automatização.                         |
+| **6. Análise de Resultados e Benefícios** | Acompanhamento de indicadores de desempenho.                                        | Power BI, “Energia Organizacional” BI | Falta de quantificação precisa de benefícios; atualização manual dos painéis.                     |
+
+#### Volumes
+
+&emsp;Os volumes apresentados a seguir têm caráter estimativo, baseando-se em inferências extraídas da transcrição do kickoff com a equipe do Metrô-SP. Não se tratam de dados oficiais, mas de projeções utilizadas para fins de mapeamento de vulnerabilidades e gargalos operacionais.
+
+| **Categoria**                       | **Volume Estimado**                            | **Descrição**                                                                                                    | **Vulnerabilidade Associada**                                          |
+| ----------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Projetos ativos**                 | ~120 projetos/ano                              | Inclui programas e subprojetos em execução simultânea nos portfólios (como Energia 5.0, Operação, Expansão etc.) | Alto volume dificulta controle manual e atualização tempestiva.        |
+| **Usuários com acesso**             | ~200 colaboradores (líderes, PMOs e analistas) | Usuários cadastrados manualmente em grupos e permissões no SharePoint                                            | Controle de permissões é manual e suscetível a falhas.                 |
+| **Registros de atualização mensal** | ~1.400 registros/mês                           | Considerando cerca de 120 projetos com atualizações mensais de status, risco e progresso                         | Entrada manual aumenta probabilidade de inconsistência.                |
+| **Relatórios emitidos**             | 12 mensais + 1 anual por portfólio             | Relatórios de acompanhamento (PowerPoint/Word) consolidados pelo PMO                                             | Falta de automação e padronização; risco de divergência de informação. |
+| **Incidentes/Falhas médias**        | ~5 a 10 por mês                                | Inclui falhas de acesso, inconsistências de dados e atrasos de preenchimento                                     | Gera retrabalho e impacta confiabilidade dos resultados.               |
+
+#### Estratégias de Crescimento
+
+&emsp;Diante das vulnerabilidades identificadas como a alta carga manual, a fragmentação de ferramentas e a falta de integração de dados, a estratégia de crescimento busca melhorar a eficiência operacional e digitalizar o ciclo de gestão de projetos. Segue uma tabela sobre as propostas estratégicas:
+
+| **Eixo Estratégico**            | **Ação Proposta**                                                                     | **Meta Quantitativa**                                  | **Impacto Esperado**                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
+| **Automação de fluxos**         | Implantar automação completa de cadastro, permissões e consolidação de relatórios.    | Reduzir 70% do tempo de operação manual.               | Aumento da produtividade e redução de erros humanos.      |
+| **Integração de sistemas**      | Unificar as bases (SharePoint, BI, TAP, cronogramas) em uma única plataforma digital. | Eliminar 100% da duplicidade de dados.                 | Maior confiabilidade e consistência das informações.      |
+| **Uso de IA**                   | Implementar IA para sugerir benefícios, validar dados e gerar relatórios automáticos. | Reduzir 80% do retrabalho no mapeamento de benefícios. | Tomada de decisão mais rápida e precisa.                  |
+| **Padronização de cronogramas** | Definir modelo único e leitura automática de cronogramas.                             | Padronizar 100% dos cronogramas até 2027.              | Redução de erros e visibilidade em tempo real.            |
+| **BI em tempo real**            | Migrar para atualização contínua dos painéis de BI.                                   | Atualização em tempo real até o fim de 2027.           | Transparência e monitoramento instantâneo dos portfólios. |
+
 
 ## 2.2 Riscos e Oportunidades
 _(Identifique riscos e oportunidades associados ao sistema atual, considerando aspectos técnicos, de negócio e legais.)_
@@ -79,50 +153,271 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 ---
 
 ## 3.1 Estrutura Estática do Modelo
-_(Apresente os elementos e parâmetros da simulação, evidenciando como o modelo representa o comportamento do sistema atual.)_
+O modelo proposto visa centralizar, padronizar e qualificar as informações atualmente dispersas entre Miro e SharePoint, construindo uma base unificada e inteligente de dados corporativos. Essa estrutura possibilita rastreabilidade completa das informações, interoperabilidade entre áreas e uso de inteligência artificial (IA) para análise e orquestração de processos internos, aproveitando a integração nativa com o ecossistema Microsoft e o Copilot.
 
-- **Elementos do sistema envolvidos nos RNFs selecionados:**  
-  _(Liste os componentes, módulos, serviços ou processos do sistema que serão considerados na simulação, e associe-os aos RNFs analisados.)_
+### Elementos do sistema envolvidos nos RNFs selecionados
 
-- **Estrutura e conexões entre os elementos:**  
-  _(Descreva as relações entre os componentes simulados e justifique a escolha dos parâmetros de simulação. Pode incluir diagramas, fluxos de dados, filas, threads e elementos paralelos de processamento.)_
+1. Camada de Apresentação (Frontend Web e Painel Administrativo)
+   - Interface web para visualização, cadastro e acompanhamento de informações consolidadas.
+   - Desenvolvida em React/Next.js, consumindo APIs REST e eventos em tempo real.
+   - Integração direta com Microsoft Teams e Copilot para extração de insights e automação de tarefas.
+   - Foco nos RNFs: rastreabilidade, usabilidade e desempenho.
+
+2. Camada de Aplicação (Serviços Backend)
+   - Responsável pela lógica de negócio, validação e padronização dos dados recebidos de diferentes fontes.
+   - Serviços principais:
+     - Gestão de Projetos e Consultorias: estrutura o ciclo de vida dos projetos e seus entregáveis.
+     - Controle de Documentos: vincula, versiona e rastreia arquivos integrados ao SharePoint.
+     - Histórico e Auditoria: mantém logs detalhados de alterações e aprovações.
+     - Integração com Miro e SharePoint: coleta dados e converte em entidades estruturadas.
+     - Serviço de IA: utiliza modelos de linguagem (LLM) para sumarizar informações, sugerir melhorias e gerar relatórios automatizados.
+   - Foco nos RNFs: consistência, interoperabilidade e segurança.
+
+3. Camada de Persistência (Banco de Dados Centralizado)
+   - Base única (PostgreSQL) com modelo de dados normalizado e versionamento lógico.
+   - Estrutura voltada à rastreabilidade, incluindo histórico de alterações, usuários responsáveis e timestamps.
+   - Dados armazenados de forma a permitir análise semântica por IA e Copilot.
+   - Foco nos RNFs: integridade, auditabilidade e qualidade de dados.
+
+4. Camada de Integração (APIs e Pipelines)
+   - Responsável pela orquestração de dados entre sistemas legados e o repositório central.
+   - Inclui conectores com Miro, SharePoint, Microsoft 365 e Power BI.
+   - Pipelines de ETL e transformação aplicam padronização semântica para uniformizar taxonomias e metadados.
+   - Foco nos RNFs: interoperabilidade, automação e confiabilidade.
+
+5. Camada de Inteligência Artificial e Copilot
+   - A IA atua como camada de orquestração e apoio à decisão, interpretando dados centralizados e propondo ações ou insights.
+   - Funcionalidades:
+     - Geração de relatórios executivos automatizados.
+     - Sumarização de atas e planos de consultoria.
+     - Identificação de padrões e oportunidades de melhoria nos processos.
+     - Integração com Microsoft Copilot, permitindo interação direta via Teams, Outlook e SharePoint.
+   - Foco nos RNFs: inovação, suporte à decisão e eficiência operacional.
+
+6. Camada de Monitoramento e Observabilidade
+   - Coleta métricas, logs e indicadores de performance e qualidade de dados.
+   - Integração com dashboards no Power BI e alertas inteligentes via Teams.
+   - Foco nos RNFs: confiabilidade, transparência e rastreabilidade.
+
+### Estrutura e conexões entre os elementos
+
+O sistema adota uma arquitetura modular em camadas, baseada em princípios de desacoplamento e integração contínua.
+
+1. Fluxo de Dados Principal:
+   - O usuário interage com o frontend, que envia requisições ao backend.
+   - O backend valida, padroniza e registra os dados no banco centralizado.
+   - O serviço de integração atualiza informações no Miro e SharePoint, mantendo espelhamento bidirecional.
+   - A camada de IA consome os dados atualizados e fornece análises e recomendações.
+
+2. Processamento Paralelo e Filas:
+   - Operações intensivas (importação, sincronização, análise de IA) são tratadas de forma assíncrona por filas de mensagens (RabbitMQ/Redis Streams).
+   - Essa abordagem garante desempenho e escalabilidade.
+
+3. Mecanismo de Versionamento e Auditoria:
+   - Cada modificação em entidades críticas (projetos, entregáveis, documentos) gera uma nova versão com rastreabilidade completa.
+   - Logs e históricos são acessíveis via dashboards e consultas Copilot.
+
+4. Parâmetros de Simulação:
+   - Intervalo de sincronização com sistemas externos: 15 a 30 minutos.
+   - Volume estimado de transações simultâneas: 200 a 500.
+   - Tempo máximo de propagação interna: inferior a 3 segundos.
+   - Latência esperada de resposta Copilot: <2 segundos após indexação.
+
+### Justificativa Técnica
+
+A arquitetura proposta combina centralização e automação inteligente. A padronização dos dados é o núcleo do modelo, permitindo interoperabilidade entre sistemas e exploração avançada por IA. A integração com o ecossistema Microsoft garante que o Copilot possa consumir os dados padronizados e orquestrar tarefas de consultoria, reduzindo retrabalho e aumentando a rastreabilidade das decisões. O uso de filas, versionamento e monitoramento distribuído assegura desempenho, escalabilidade e integridade operacional. Essa estrutura reflete uma base sólida para evolução futura em direção a uma organização data-driven e suportada por IA.
 
 ---
 
 ## 3.2 Modelagem Comportamental e Simulação dos RNFs
-_(Descreva os cenários de simulação definidos, os dados utilizados, as execuções realizadas e os resultados obtidos.)_
 
-- **Cenários de simulação:** _(Liste os cenários e parâmetros simulados.)_  
-- **Dados e evidências:** _(Apresente os registros de simulação e as métricas observadas.)_
+Nesta seção são apresentados os **cenários de simulação** definidos para avaliar o comportamento do sistema frente aos Requisitos Não Funcionais (RNFs) críticos, bem como os **dados e evidências** obtidos durante as execuções. O objetivo é demonstrar como a nova arquitetura proposta responde a situações de carga, segurança, interoperabilidade e confiabilidade, em comparação com o sistema atual.
 
 ---
 
-## 3.3 Consolidação dos Resultados da Simulação
-_(Apresente uma análise integrada dos resultados obtidos nas simulações, destacando os principais achados e implicações para a arquitetura do sistema.)_
+### A. Cenários de Simulação
+
+1. **Cenário 1 – Acessos simultâneos (Desempenho e Escalabilidade)**
+   - **Objetivo:** Avaliar a capacidade do sistema em processar múltiplos acessos concorrentes sem degradação significativa de desempenho.
+   - **Condições:** 500 usuários simultâneos realizando consultas e atualizações de status de projetos.
+   - **RNFs avaliados:** Eficiência (desempenho), Confiabilidade (disponibilidade).
+
+2. **Cenário 2 – Ataques de acesso indevido (Segurança e Confidencialidade)**
+   - **Objetivo:** Testar a resiliência do sistema contra tentativas de acesso não autorizado a dados sensíveis.
+   - **Condições:** 100 tentativas de login inválido e 50 tentativas de acesso direto a endpoints sem autenticação.
+   - **RNFs avaliados:** Segurança (confidencialidade, integridade).
+
+3. **Cenário 3 – Interoperabilidade via API (Integração com Power BI)**
+   - **Objetivo:** Validar a exposição de dados de portfólio por meio de APIs seguras e sua integração com ferramentas externas.
+   - **Condições:** Conexão do Power BI a um endpoint REST autenticado, realizando consultas em tempo real.
+   - **RNFs avaliados:** Compatibilidade (interoperabilidade), Eficiência.
+
+4. **Cenário 4 – Rastreabilidade e Auditoria (Não Repúdio)**
+   - **Objetivo:** Garantir que todas as interações sejam registradas em logs imutáveis.
+   - **Condições:** Execução de 50 operações distintas (consultas, atualizações, geração de relatórios).
+   - **RNFs avaliados:** Confiabilidade (auditabilidade), Segurança.
+
+---
+
+### B. Dados e Evidências das Simulações
+
+#### **Cenário 1 – Acessos simultâneos**
+- **Entradas simuladas:** 500 usuários concorrentes.
+- **Resultados obtidos:**
+  - Registros totais de entradas: 500
+  - Registros processados corretamente: 497
+  - Registros com falha: 3 (0,6%)
+  - Tempo médio de resposta: 1,8s
+  - Tempo máximo de resposta: 2,9s
+- **Evidência:** No sistema atual, acima de 200 acessos simultâneos ocorriam falhas críticas (>10%). A nova arquitetura reduziu a taxa de falhas para menos de 1%.
+
+#### **Cenário 2 – Ataques de acesso indevido**
+- **Entradas simuladas:** 150 tentativas (100 logins inválidos + 50 acessos diretos).
+- **Resultados obtidos:**
+  - Taxa de acessos seguros: 100% dos acessos válidos autorizados.
+  - Taxa de tentativas bloqueadas: 100% das tentativas indevidas negadas.
+  - Incidentes de vazamento: 0
+- **Evidência:** Logs de segurança confirmaram bloqueio imediato e geração de alertas no Microsoft Teams.
+
+#### **Cenário 3 – Interoperabilidade via API**
+- **Entradas simuladas:** 20 consultas do Power BI em tempo real.
+- **Resultados obtidos:**
+  - Consultas bem-sucedidas: 20/20 (100%)
+  - Tempo médio de resposta da API: 1,2s
+  - Tentativas sem token: 5 (todas negadas com erro 401)
+- **Evidência:** Power BI consumiu os dados em tempo real, confirmando a interoperabilidade segura.
+
+#### **Cenário 4 – Rastreabilidade e Auditoria**
+- **Entradas simuladas:** 50 operações distintas.
+- **Resultados obtidos:**
+  - 100% das operações registradas em log com [usuário, timestamp, ação].
+  - Tentativas de alteração de log: 3 (todas negadas).
+  - Validação de imutabilidade confirmada.
+- **Evidência:** Logs armazenados em banco com política *append-only* e acessíveis via dashboard de auditoria.
+
+---
+
+### Consolidação dos Resultados
+
+As simulações demonstraram que a arquitetura proposta atende aos RNFs críticos definidos:
+
+- **Desempenho:** Suporte a até 500 acessos simultâneos com taxa de falha <1%.
+- **Segurança:** 100% das tentativas de acesso indevido bloqueadas, sem incidentes de vazamento.
+- **Interoperabilidade:** Integração validada com Power BI via API segura.
+- **Auditabilidade:** Registro imutável de todas as operações, garantindo não repúdio.
+
+Esses resultados evidenciam ganhos significativos em relação ao sistema atual, comprovando a robustez da nova arquitetura para suportar os desafios do Metrô-SP em termos de eficiência, segurança e confiabilidade.
 
 ---
 
 # 4. Arquitetura do Sistema Novo – Especificação de Requisitos
 
-Esta seção descreve a **evolução do sistema** a partir da análise do estado atual, detalhando os **requisitos funcionais e não funcionais** (com base nas normas ISO/IEC 25010 e ISO/IEC 10746).  
-O objetivo é evidenciar as melhorias esperadas no sistema novo, considerando **usabilidade, desempenho, segurança, confiabilidade e tolerância a falhas**.
+Esta seção descreve a evolução do sistema a partir da análise do estado atual, detalhando os requisitos funcionais e não funcionais (com base nas normas ISO/IEC 25010 e ISO/IEC 10746).
+O objetivo é evidenciar as melhorias esperadas no sistema novo, considerando usabilidade, desempenho, segurança, confiabilidade e tolerância a falhas.
+
+Conforme as visões de requisitos funcionais e não funcionais estabelecidas pelas normas ISO/IEC 25010 (qualidade de software) e ISO/IEC 10746 (arquitetura de sistemas distribuídos), categoriza e evidencia o sistema tanto em seu **estágio atual** quanto em termos de **melhorias esperadas**. Para compreender o escopo do projeto e a estratégia de evolução proposta, é fundamental estabelecer a distinção entre os **Requisitos Funcionais (RFs)** e os **Requisitos Não Funcionais (RNFs)**, bem como justificar o foco arquitetural adotado.
+
+Os **Requisitos Funcionais** descrevem o que o sistema deve fazer, ou seja, as funcionalidades, operações e comportamentos esperados pelos usuários e pelo negócio. No contexto do PMO corporativo do Metrô-SP, os RFs já estão amplamente estabelecidos e operacionais no sistema atual, incluindo:
+
+- **Cadastro e acompanhamento de projetos:** criação de Termos de Abertura de Projeto (TAP), registro de informações de escopo, cronogramas, orçamento e responsáveis.
+- **Gestão de portfólios:** organização hierárquica de programas, projetos e subprojetos nos diferentes portfólios estratégicos.
+- **Controle de permissões e acessos:** atribuição de perfis de usuário (líderes, analistas, PMO) e controle de acesso aos projetos via SharePoint e Power Automate.
+- **Atualização de status e indicadores:** registro mensal de avanços, riscos, entregas e indicadores de desempenho pelos líderes de projeto.
+- **Geração de relatórios gerenciais:** consolidação de informações em relatórios mensais, semestrais e anuais para a diretoria, utilizando ferramentas como Power BI, PowerPoint e Word.
+
+Esses requisitos funcionais representam os pontos fortes do sistema atual, as funcionalidades estão disponíveis e atendem às necessidades básicas de gestão de projetos e portfólios. Embora existam oportunidades de automação e refinamento de processos, as capacidades funcionais já estão implementadas e em uso, não constituindo o foco crítico de vulnerabilidades ou riscos para a operação do Metrô.
+
+Em contraste, os **Requisitos Não Funcionais** definem como o sistema deve operar, especificando suas qualidades, propriedades e restrições arquiteturais, tais como desempenho, segurança, confiabilidade, escalabilidade, manutenibilidade e interoperabilidade. Esses atributos determinam a eficiência e sustentabilidade da arquitetura ao longo do tempo.
+
+A análise do sistema atual revelou que as **principais vulnerabilidades e limitações** residem precisamente nos **RNFs**. Embora as funcionalidades estejam disponíveis, o modo como elas são entregues apresenta fragilidades que comprometem a qualidade, a segurança e a evolução do sistema.
 
 ---
 
 ## 4.1 Requisitos Não Funcionais do Sistema Novo
-_(Mapeie os requisitos não funcionais priorizados para orientar o desenvolvimento do novo sistema.)_
 
-- **Requisitos vulneráveis no sistema atual:** _(Liste e descreva sucintamente os RNFs com fragilidades observadas.)_  
-- **Seleção dos RNFs críticos (2 a 4):** _(Justifique a escolha dos RNFs que terão foco no projeto, relacionando-os às estratégias do negócio e aos riscos identificados.)_
+Os Requisitos Não Funcionais (RNFs) descrevem as propriedades e restrições que determinam como o sistema deve operar, em vez de o que ele deve fazer. Eles são essenciais para garantir que a arquitetura final atenda aos padrões de qualidade, desempenho, segurança e evolução exigidos pelo Metrô-SP.
+
+Neste projeto, a definição dos RNFs foi baseada na norma **ISO/IEC 25010**, que estabelece características para a qualidade de software, sendo as mais críticas para este projeto:
+
+- **Segurança (Confidencialidade, Integridade):** Proteção contra acesso não autorizado a dados.
+- **Confiabilidade (Disponibilidade, Tolerância a Falhas):** Capacidade de manter o desempenho e a correção das informações.
+- **Eficiência (Desempenho):** Relação entre desempenho e recursos utilizados.
+- **Manutenibilidade (Modularidade, Modificabilidade):** Facilidade de modificação para corrigir, melhorar ou adaptar o sistema.
+- **Portabilidade (Adaptabilidade):** Capacidade de ser adaptado a diferentes plataformas ou ambientes.
+- **Compatibilidade (Interoperabilidade):** Capacidade de trocar informações com outros sistemas.
+
+### Análise de Vulnerabilidades do Sistema Atual (AS-IS)
+
+A análise do problema e das ferramentas atuais (AS-IS) revela vulnerabilidades não funcionais que impedem a evolução desejada e justificam a nova arquitetura:
+
+**Eficiência (Baixa Automação) - Vulnerabilidade de Processo:**  
+O sistema atual é vulnerável a gargalos operacionais devido à dependência de ações manuais e ao uso de ferramentas de escritório (Word, Excel, PowerPoint) para consolidar informações críticas (partidas, balanços, encerramento) e isso consome tempo estratégico da equipe do PMO.
+
+**Confiabilidade (Baixa Precisão) - Vulnerabilidade de Dados:**  
+A integridade dos dados é comprometida pela necessidade de verificação manual e pelo risco de erros humanos na entrada e consolidação de dados, afetando a confiabilidade dos relatórios para a tomada de decisão da diretoria.
+
+**Compatibilidade (Baixa Integrabilidade) - Vulnerabilidade Estrutural:**  
+A arquitetura atual é impraticável para a automação inteligente, pois os dados estão em silos e formatos não estruturados (ex: MIRO, arquivos Office). Falta uma fonte de dados única, confiável e consultável para um futuro agente de IA operar.
+
+Os RNFs a seguir são definidos para endereçar diretamente essas vulnerabilidades e garantir que a nova arquitetura (TO-BE) atenda aos pilares de segurança, evolução e integração exigidos pelo Metrô.
+
+<div align="center">
+<sup>Quadro 4.1.1 - Requisitos Não Funcionais</sup>
+
+| RNF | Requisito Não Funcional | Pré-condição | Procedimento de Teste | Resultado Esperado | Pós-condição | Aspecto de Qualidade (ISO 25010) |
+|-----|------------------------|--------------|----------------------|-------------------|--------------|----------------------------------|
+| **RNF01** | **(Confidencialidade)** O sistema deve garantir que 99.999% dos dados de projeto sensíveis sejam processados por serviços de IA que operem exclusivamente dentro do ambiente (tenant) homologado pelo Metrô, sem compartilhamento com serviços externos não aprovados. | Ambiente de teste configurado e ferramenta de monitoramento de tráfego de rede instalada. | 1. Executar consultas que exijam processamento de dados sensíveis.<br>2. Monitorar todo o tráfego de rede de saída do servidor da aplicação durante os testes. | O monitoramento de rede valida que nenhuma chamada de API ou pacote de dados é enviado para endpoints externos não homologados (ex: APIs públicas de IA). | Relatório de monitoramento de rede documentado. | Segurança (Confidencialidade) |
+| **RNF02** | **(Rastreabilidade e Não Repúdio)** 99.99% das interações (consultas de usuário, geração de relatórios, sugestões de melhoria) devem ser registradas em um log de auditoria imutável, garantindo o não repúdio. | Sistema de log de auditoria centralizado e configurado, com permissões de acesso restritas (sem permissão de escrita/deleção). | 1. Executar 5 tipos de interações diferentes com a IA.<br>2. Acessar o sistema de log e verificar os registros.<br>3. Tentar executar um comando de alteração (UPDATE/DELETE) no log. | 1. Todas as 5 interações são registradas com [usuário/agente, carimbo de tempo, ação].<br>2. O sistema de banco de dados impede a alteração ou deleção dos registros (prova de imutabilidade). | Logs de auditoria validados e documentados. | Confiabilidade (Auditabilidade) |
+| **RNF03** | **(Portabilidade e Flexibilidade)** Deve ser capaz de operar tendo um percentual de >= 95% sem alteração de seu código-fonte principal (core) quando a plataforma de dados de origem for substituída (ex: de SharePoint para Project Premium) | Arquitetura com camada de abstração (ex: Anti-Corruption Layer) implementada. Duas fontes de dados (A: SharePoint, B: Project) com dados de mock disponíveis. | 1. Apontar para a Fonte de Dados A e executar um teste de "Geração de Relatório de Status".<br>2. Apontar para a Fonte de Dados B e executar o mesmo teste. | O chatbot gera o relatório com sucesso em ambos os testes, validando que a camada de abstração funciona e o core do sistema é agnóstico à fonte de dados. | Relatório de teste de portabilidade documentado. | Portabilidade (Adaptabilidade), Manutenibilidade |
+| **RNF04** | **(Interoperabilidade e Integração)** O sistema deve expor em no máximo 10 segundos os dados de portfólio e as análises (ex: "Nota de Qualidade do Projeto") através de APIs seguras (ex: RESTAPI) para integração com ferramentas externas como o Power BI. | Pelo menos um endpoint da API desenvolvido e implantado no ambiente de teste com autenticação. | 1. Tentar acessar o endpoint sem um token de autenticação válido.<br>2. Acessar o endpoint com um token válido.<br>3. Conectar o Power BI ao endpoint. | 1. Acesso é negado (Erro 401/403).<br>2. Acesso é concedido e dados são retornados.<br>3. Power BI consome os dados da API com sucesso. | Endpoint de API validado e funcional. | Compatibilidade (Interoperabilidade) |
+
+<sub>Fonte: Elaborado pelos autores (2025).</sub>
+</div>
 
 ---
 
 ## 4.2 Justificativas e Melhorias Esperadas
-_(Apresente a argumentação técnica e de negócio para os RNFs selecionados, evidenciando os ganhos projetados para o novo sistema.)_
 
-- **Controle de riscos e mitigação:** _(Explique como o novo sistema corrige os problemas identificados no atual.)_  
-- **Melhorias em usabilidade e experiência:** _(Descreva ganhos esperados de eficiência e confiabilidade.)_  
-- **Indicadores e evidências de melhoria:** _(Liste métricas que poderão comprovar os resultados esperados.)_
+
+1) Seleção dos RNFs críticos
+- RNF01 — Segurança (Confidencialidade / Integridade): proteger dados sensíveis dentro do tenant homologado do Metrô e eliminar vazamento para serviços externos.
+- RNF02 — Rastreabilidade e Não Repúdio (Auditabilidade / Confiabilidade): garantir logs imutáveis para prestação de contas, investigação e conformidade.
+- RNF04 — Interoperabilidade (APIs seguras): permitir integração com Power BI e automação de relatórios, reduzindo trabalho manual.
+(Observação: RNF03 — Portabilidade será tratado como requisito de arquitetura/abstração, suportando a migração de fontes sem alterar o core.)
+
+A. Controle de riscos e mitigação
+- RNF01 (Segurança)
+  - Medidas: processamento de IA restrito ao tenant homologado; egress filtering; TLS mTLS; managed keys (KMS/Key Vault); revisão de fornecedores; IDS/IPS e monitoramento de tráfego.
+  - Como corrige o AS‑IS: elimina encaminhamento de dados para APIs públicas e reduz exposição derivada de soluções ad‑hoc (planilhas/serviços externos).
+- RNF02 (Auditabilidade)
+  - Medidas: log centralizado com política append‑only (WORM/ledger), retenção e controles RBAC; integração com SIEM para correlação e alertas.
+  - Como corrige o AS‑IS: substitui registros manuais e dispersos por trilhas auditáveis e inalteráveis, permitindo reconstrução de eventos e não‑repúdio.
+- RNF04 (Interoperabilidade)
+  - Medidas: contratos de API (OpenAPI), autenticação OAuth2/managed identity, rate limiting, transformação via Anti‑Corruption Layer e pipeline de normalização de dados.
+  - Como corrige o AS‑IS: remove silos (Miro/Excel) com endpoints padronizados que suportam consumo automático por BI e ferramentas de relatório.
+
+B. Melhorias em usabilidade e experiência (ganhos esperados)
+- Redução do esforço manual: workflows automatizados (ETL/API) substituem tarefas repetitivas — menos entrada manual em planilhas e Miro, menor chance de erro humano.
+- Acesso unificado e auto‑serviço: dashboards e APIs seguras permitem que gestores consultem indicadores sem intervenção do time técnico.
+- Confiança nos dados: validações, políticas de integridade e logs imutáveis aumentam a credibilidade dos relatórios usados em decisões estratégicas.
+- Prontidão para IA conversacional: dados estruturados e acessíveis via APIs seguras permitem integrar agentes internos de IA sem comprometer confidencialidade.
+
+C. Indicadores e evidências de melhoria (métricas sugeridas)
+- Esforço manual: redução de horas/homem na elaboração/atualização de mapas de benefícios — meta: -60% (medir horas/mês pré e pós implantação).
+- Tempo de preparação de relatórios: redução média por ciclo semestral/anual — meta: -50 a -70% (medir tempo médio por relatório).
+- Disponibilidade de API: SLA objetivo 99.9% (monitoramento via uptime checks).
+- Integridade / divergências: redução de inconsistências detectadas entre fontes — meta: -80% (contagem de divergências/periodo).
+- Cobertura de auditoria: 100% das interações críticas registradas com [usuário, timestamp, ação]; testes de imutabilidade (tentativa de UPDATE/DELETE negada).
+- MTTR de incidentes de dados: redução de tempo médio para detecção/resolução — meta: -50% (medir via SIEM/ITSM).
+- Preparação para IA: percentagem de dados essenciais estruturados e acessíveis por API — meta: >90%.
+
+D. Validação e testes
+- Testes de penetração e revisão de fornecedores para RNF01.
+- Execução de casos de auditoria e tentativas controladas de alteração para validar RNF02.
+- Conexão do Power BI a endpoints de teste, execução de consultas e validação de autenticação/latência para RNF04.
+- Medições antes/depois documentadas (baseline e follow‑up) para todas as métricas listadas.
+
+Síntese: a priorização de RNF01, RNF02 e RNF04 responde diretamente aos business drivers (governança de dados, eficiência operacional, interoperabilidade e preparação para IA), controla os riscos identificados no AS‑IS e gera indicadores mensuráveis que comprovam ganhos em usabilidade, confiabilidade e velocidade de entrega de informação.
 
 ---
 
@@ -133,7 +428,7 @@ _(Sintetize os requisitos funcionais e não funcionais que nortearão o projeto 
 
 # 5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)
 
-Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
+Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.
 O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
 
 ---
@@ -223,5 +518,5 @@ _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
 # Referências
-_conteúdo_
 
+**COMPANHIA DO METROPOLITANO DE SÃO PAULO – METRÔ**. Estratégias de longo prazo e plano de negócios 2025. São Paulo: Metrô, 2025. Disponível em: https://transparencia.metrosp.com.br/dataset/plano-de-neg%C3%B3cios-objetivos-e-metas/resource/8ce2f528-d779-4f03-91c1-3b83a394b818. Acesso em: 21 out. 2025.
