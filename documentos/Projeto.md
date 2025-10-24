@@ -22,7 +22,57 @@
 - <a href="https://www.linkedin.com/in/renan-reis1907/">Renan Reis</a>
 
 # Sumário
-Incluir Sumário
+
+- [1. Introdução](#1-introdução)
+  - [1.1 Termos e Abreviações](#11-termos-e-abreviações)
+  - [1.2 Contexto e Motivação](#12-contexto-e-motivação)
+  - [1.3 Objetivo](#13-objetivo)
+- [2. Descrição do Sistema Atual](#2-descrição-do-sistema-atual)
+  - [2.1 Visão Geral e Contexto de Negócio](#21-visão-geral-e-contexto-de-negócio)
+    - [Business Drivers e Finalidade Baseada em Dados](#business-drivers-e-finalidade-baseada-em-dados)
+    - [Contexto da aplicação computacional](#contexto-da-aplicação-computacional)
+    - [Direcionadores estratégicos (*Business Drivers*)](#direcionadores-estratégicos-business-drivers)
+    - [Valor estratégico e impacto organizacional](#valor-estratégico-e-impacto-organizacional)
+    - [Indicadores esperados](#indicadores-esperados)
+    - [Processo de Negócio e Fluxos Críticos Suportados pelo Sistema](#processo-de-negócio-e-fluxos-críticos-suportados-pelo-sistema)
+    - [Volumes](#volumes)
+    - [Estratégias de Crescimento](#estratégias-de-crescimento)
+  - [2.2 Riscos e Oportunidades](#22-riscos-e-oportunidades)
+    - [Matriz de Riscos](#matriz-de-riscos)
+    - [Riscos ligados ao sistema](#riscos-ligados-ao-sistema)
+    - [Oportunidades de melhoria dos SLAs](#oportunidades-de-melhoria-dos-slas)
+- [3. Visão de Modelo Comportamental (Simulação do Sistema Atual)](#3-visão-de-modelo-comportamental-simulação-do-sistema-atual)
+  - [3.1 Estrutura Estática do Modelo](#31-estrutura-estática-do-modelo)
+    - [Elementos do sistema envolvidos nos RNFs selecionados](#elementos-do-sistema-envolvidos-nos-rnfs-selecionados)
+    - [Estrutura e conexões entre os elementos](#estrutura-e-conexões-entre-os-elementos)
+    - [Justificativa Técnica](#justificativa-técnica)
+  - [3.2 Modelagem Comportamental e Simulação dos RNFs](#32-modelagem-comportamental-e-simulação-dos-rnfs)
+    - [A. Cenários de Simulação](#a-cenários-de-simulação)
+    - [B. Dados e Evidências das Simulações](#b-dados-e-evidências-das-simulações)
+    - [Consolidação dos Resultados](#consolidação-dos-resultados)
+- [4. Arquitetura do Sistema Novo – Especificação de Requisitos](#4-arquitetura-do-sistema-novo--especificação-de-requisitos)
+  - [4.1 Requisitos Não Funcionais do Sistema Novo](#41-requisitos-não-funcionais-do-sistema-novo)
+    - [Análise de Vulnerabilidades do Sistema Atual (AS-IS)](#análise-de-vulnerabilidades-do-sistema-atual-as-is)
+  - [4.2 Justificativas e Melhorias Esperadas](#42-justificativas-e-melhorias-esperadas)
+  - [4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetura](#43-consolidação-dos-requisitos-e-diretrizes-para-a-nova-arquitetura)
+- [5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)](#5-avaliação-dos-mecanismos-utilizados-no-sistema-atual-diagnóstico-atam)
+  - [5.1 Revisão do Mapa de RNFs e Vulnerabilidades](#51-revisão-do-mapa-de-rnfs-e-vulnerabilidades)
+  - [5.2 Táticas Arquiteturais e Componentes Adotados](#52-táticas-arquiteturais-e-componentes-adotados)
+  - [5.3 Análise de Causas e Impactos](#53-análise-de-causas-e-impactos)
+- [6. Especificação da Solução Técnica do Sistema Novo](#6-especificação-da-solução-técnica-do-sistema-novo)
+  - [6.1 Revisão do Mapa de RNFs do Sistema Novo](#61-revisão-do-mapa-de-rnfs-do-sistema-novo)
+  - [6.2 Táticas Arquiteturais e Componentes Adotados](#62-táticas-arquiteturais-e-componentes-adotados)
+  - [6.3 Justificativas Arquiteturais e Racional das Decisões](#63-justificativas-arquiteturais-e-racional-das-decisões)
+  - [6.4 Consolidação Técnica da Solução](#64-consolidação-técnica-da-solução)
+- [7. Simulação do Sistema Novo](#7-simulação-do-sistema-novo)
+- [8. Implementação dos Mecanismos Arquiteturais](#8-implementação-dos-mecanismos-arquiteturais)
+  - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
+- [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
+- [10. Ajustes na Implementação](#10-ajustes-na-implementação)
+- [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
+- [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
+- [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
+- [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
 
@@ -143,7 +193,7 @@ a falha humana na inserção de dados, a inconsistência entre cronogramas e rel
 
 <div align="center">
 <p><sup>Figura X - Matriz de Riscos: Probabilidade x Impacto</sup></p>
-<img src="img/Matriz de Risco Tucuruvi.png" alt="Matriz de Riscos - Probabilidade x Impacto">
+<img src="../documentos/img/matriz_risco.png" alt="Matriz de Riscos - Probabilidade x Impacto">
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
 
@@ -675,11 +725,6 @@ _(Descreva como as medições estruturais e comportamentais comprovam o aprimora
 
 # 13. Tradeoffs Arquiteturais
 _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto sobre os requisitos não funcionais e o negócio.)_
-
----
-
-# 14. [A construir]
-_(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
 # Referências
 
