@@ -2,7 +2,7 @@
   <tr>
     <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Metro SP" width="40%" border="0"></td>
     <td>
-      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
+      <a href= "https://www.inteli.edu.br/"><img src="documentos/img/logo-inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
     </td>
   </tr>
 </table>
@@ -26,13 +26,10 @@
 
 
 # 1. Introdução
-_conteúdo_
 
 ## 1.1 Objetivo do Documento
 
-Este documento apresenta estabelecer padrões de codificação e práticas de desenvolvimento para garantir a qualidade e a consistência do código.
-
-Nota: Explicar a importância de seguir padrões de desenvolvimento para facilitar a manutenção, melhorar a legibilidade e promover a colaboração.
+Este documento apresenta os padrões de codificação e práticas de desenvolvimento para garantir a qualidade e a consistência do código. A adoção da padronização facilita a manutenção futura, além de facilitar a legibilidade do código de uma maneira geral.
 
 # 2. Padrões de Codificação
 _conteúdo_
@@ -89,7 +86,6 @@ _conteúdo_
   - Configure uma rota, como /api-docs, para que a documentação gerada pelo Swagger seja facilmente acessível aos desenvolvedores e stakeholders.
 
 # 3. Padrões de Projeto
-_conteúdo_
 
 ## 3.1 Design Patterns
 
@@ -124,15 +120,13 @@ _conteúdo_
 
 - Revisão de Código: Todos os commits devem ser revisados por pelo menos um outro desenvolvedor.
 
-- Sugestão: Utilizar ESLint para análise estática de código JavaScript/TypeScript.
-
+- Sugestão: Sugestão: Utilizar Copilot para análise de código.
 # 5. Ferramentas e Tecnologias
 
 ## 5.1 Ferramentas de Desenvolvimento
 
 - Editor de Código: Utilize Visual Studio Code como editor padrão.
 
-- Plugins recomendados: ESLint, Prettier, GitLens.
 
 ## 5.2 Tecnologias e Frameworks
 
