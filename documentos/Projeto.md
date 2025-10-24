@@ -31,31 +31,57 @@ Incluir Sumário
 # 1. Introdução
 
 ## 1.1 Termos e Abreviações
-_(Liste e defina siglas, termos técnicos e nomenclaturas utilizadas no projeto.)_
 
-## 1.2 Contexto e Motivação
-_(Descreva o contexto do parceiro, o problema identificado e a motivação para o desenvolvimento da solução.)_
+- **PMO** — Project Management Office; Escritório de Gestão de Projetos responsável por governança, padrões e acompanhamento de portfólios.
+- **TAP** — Termo de Abertura do Projeto; documento inicial que formaliza escopo, objetivos e responsáveis do projeto.
+- **RF / RFs** — Requisito(s) Funcional(is); descrição(ões) do que o sistema deve fazer.
+- **RNF / RNFs** — Requisito(s) Não Funcional(is); atributos de qualidade como desempenho, segurança e confiabilidade.
+- **AS‑IS** — Estado atual do sistema ou processo.
+- **TO‑BE** — Estado futuro desejado (proposta/target architecture).
+- **IA** — Inteligência Artificial; técnicas e modelos para automação, análise e geração de conteúdo.
+- **LLM** — Large Language Model; modelo de linguagem de grande porte usado para sumarizações e geração de texto.
+- **BI** — Business Intelligence; conjunto de ferramentas e práticas para análise e visualização de dados.
+- **SLA** — Service Level Agreement; acordo de nível de serviço com métricas e metas de disponibilidade/performance.
+- **MTTR** — Mean Time To Recovery; tempo médio de recuperação após falha.
+- **RPO** — Recovery Point Objective; máxima perda aceitável de dados em termos de tempo.
+- **KMS** — Key Management Service; serviço de gestão de chaves criptográficas (ex.: Azure Key Vault).
+- **IDS / IPS** — Intrusion Detection System / Intrusion Prevention System; detecção e prevenção de intrusões de segurança.
+- **RBAC** — Role‑Based Access Control; controle de acesso baseado em papéis/perfis.
+- **SIEM** — Security Information and Event Management; correlação, análise e armazenamento de logs de segurança.
+- **OAuth 2.0** — protocolo de autorização para APIs e serviços protegidos.
+- **API / REST API** — Application Programming Interface; API REST é um estilo de interface HTTP para integração entre sistemas.
+- **WORM** — Write Once Read Many; mecanismo de armazenamento imutável/append‑only para evidências auditáveis.
+- **ETL** — Extract, Transform, Load; processos de extração, transformação e carga de dados para centralização.
+- **Anti‑Corruption Layer (ACL)** — camada de abstração que isola o core do sistema de mudanças em fontes externas.
+- **Copilot (Microsoft Copilot)** — assistente de IA integrado ao ecossistema Microsoft para suporte conversacional e geração de insights.
+- **SharePoint / Power Automate / Power BI / Miro** — ferramentas usadas no fluxo atual: repositório documental, automação de fluxos, painel analítico e colaboração visual, respectivamente.
+- **PostgreSQL** — sistema gerenciador de banco de dados relacional adotado como camada de persistência central.
+- **API Rate Limiting** — controle de taxa de requisições em APIs para garantir estabilidade e proteção.
+- **Disponibilidade (uptime)** — percentual de tempo em que o serviço permanece acessível e operacional.
+- **Não‑repúdio** — garantia de que uma ação/registro não pode ser negada pelo seu autor (vinculada a logs imutáveis).
+- **MTI / Métricas Operacionais** — indicadores usados para medir desempenho, esforço e qualidade (ex.: tempo de geração de relatório, redução de esforço manual).
+
+## 1.2 Contexto do Megócio e Motivação
+
+A Companhia do Metropolitano de São Paulo (Metrô‑SP) possui um PMO corporativo maduro que gerencia portfólios e projetos em grande escala, porém depende de processos manuais e de ferramentas em silos (SharePoint, Miro, planilhas) que aumentam esforço operacional, risco de inconsistência e retrabalho. Há oportunidade clara para evoluir essa base com mecanismos de automação e agentes de IA que reduzam tarefas repetitivas, melhorem a qualidade dos dados e apoiem a tomada de decisão. Antes de qualquer implementação funcional, é necessário avaliar a “saúde” arquitetural do ambiente, identificar lacunas tecnológicas e propor uma arquitetura segura, auditável e escalável que permita a integração controlada de agentes de IA sem comprometer confidencialidade, conformidade e rastreabilidade.
 
 ## 1.3 Objetivo
-_(Apresente o objetivo geral e os objetivos específicos do projeto.)_
+Objetivo geral:
+- Especificar uma arquitetura de referência para um Agente de IA aplicado ao portfólio de projetos do Metrô‑SP, garantindo integridade, disponibilidade, confidencialidade e rastreabilidade dos dados, além de suportar integração escalável com ferramentas existentes.
 
----
+Objetivos específicos:
+- Mapear o estado atual (AS‑IS) e identificar gaps tecnológicos e de processo.
+- Definir requisitos não funcionais críticos (segurança, auditabilidade, desempenho, interoperabilidade).
+- Projetar camadas de integração (APIs, Anti‑Corruption Layer), persistência e controls de acesso compatíveis com compliance.
+- Propor mecanismos de processamento de IA que operem dentro do tenant homologado e políticas de egress filtering.
+- Estabelecer SLAs, métricas e planos de validação (simulação e testes) para comprovar aderência aos RNFs.
+- Entregar artefatos arquiteturais (diagramas, especificações de API e roteiro de implementação) para subsidiar fases de execução futuras.
 
 # 2. Descrição do Sistema Atual
 
 ## 2.1 Visão Geral e Contexto de Negócio
-_(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando seus pontos fortes e oportunidades de melhoria.)_
 
 ### Business Drivers e Finalidade Baseada em Dados
-
-- **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
-- **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
-- **Processos de negócio e fluxos críticos suportados:**
-  _(Descreva os fluxos de negócio suportados e o papel do sistema nesses fluxos. Inclua diagramas, fluxogramas ou tabelas se necessário.)_
-- **Volumes operacionais:**
-  _(Informe dados quantitativos como número de usuários, transações, registros, incidentes ou falhas relevantes.)_
-- **Estratégias de crescimento:**
-  _(Explique planos ou estratégias de evolução do sistema frente aos desafios identificados.)_
 
 #### Contexto da aplicação computacional
 
