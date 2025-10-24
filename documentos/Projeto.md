@@ -133,13 +133,48 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 
 
 ## 2.2 Riscos e Oportunidades
-_(Identifique riscos e oportunidades associados ao sistema atual, considerando aspectos técnicos, de negócio e legais.)_
+&emsp;O sistema atual apresenta vulnerabilidades decorrentes da dependência de processos manuais, falta de integração entre ferramentas e baixa rastreabilidade das informações.
+Entre os principais riscos identificados estão:
+a falha humana na inserção de dados, a inconsistência entre cronogramas e relatórios, a dificuldade de rastreabilidade das informações, os atrasos nas atualizações mensais de projetos e o acesso indevido ou erro em permissões.
+
+&emsp;Por outro lado, há oportunidades claras de melhoria, destacando-se a centralização de dados em um único sistema, a automação e integração total da plataforma, a redução de custos operacionais via automação, o uso de IA para relatórios automáticos e a padronização de cronogramas e relatórios, que podem aumentar significativamente a produtividade e a precisão das informações, além de reduzir retrabalhos e riscos de erro humano.
 
 ### Matriz de Riscos
-_(Insira aqui uma tabela com probabilidade × impacto dos riscos identificados.)_
+
+<div align="center">
+<p><sup>Figura X - Matriz de Riscos: Probabilidade x Impacto</sup></p>
+<img src="img/Matriz de Risco Tucuruvi.png" alt="Matriz de Riscos - Probabilidade x Impacto">
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
+&emsp;Segue abaixo a mesma tabela porém em markdown para uma possível melhor visualização:
+
+| **Tipo**         | **Risco / Oportunidade**                       | **Probabilidade** | **Impacto** | **Classificação** |
+| ---------------- | ---------------------------------------------- | ----------------- | ----------- | ----------------- |
+| **Risco**       | Falha humana na inserção de dados              | 70%               | Muito Alto  | **Crítico**       |
+| **Risco**       | Inconsistência entre cronogramas e relatórios  | 50%               | Alto        | **Alto**          |
+| **Risco**       | Dificuldade de rastreabilidade das informações | 90%               | Muito Alto  | **Crítico**       |
+| **Risco**       | Atrasos nas atualizações mensais de projetos   | 30%               | Moderado    | **Médio**         |
+| **Risco**       | Acesso indevido ou erro em permissões          | 10%               | Alto        | **Moderado**      |
+| **Oportunidade** | Centralização de dados em um único sistema     | 90%               | Alto        | **Estratégica**   |
+| **Oportunidade** | Automação e integração total da plataforma     | 70%               | Muito Alto  | **Estratégica**   |
+| **Oportunidade** | Redução de custos operacionais via automação   | 70%               | Alto        | **Financeira**    |
+| **Oportunidade** | Uso de IA para relatórios automáticos          | 70%               | Moderado    | **Inovação**      |
+| **Oportunidade** | Padronização de cronogramas e relatórios       | 50%               | Moderado    | **Operacional**   |
+
+
 
 ### Riscos ligados ao sistema
-_(Liste vulnerabilidades técnicas, de negócio ou de conformidade legal observadas no sistema.)_
+&emsp;Segue abaixo a tabela com os riscos encontrados e os respectivos planos de ação:
+
+| **Categoria**          | **Descrição do Risco**                         | **Consequência Potencial**                            | **Ação de Mitigação Proposta**                              |
+| ---------------------- | ---------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------- |
+| **Técnico**            | Falha humana na inserção de dados manuais      | Inconsistências e retrabalho em relatórios            | Automação do cadastro e validação via IA                    |
+| **Operacional**        | Inconsistência entre cronogramas e relatórios  | Falta de confiabilidade e dificuldade de consolidação | Padronizar formatos e integrar leitura automática           |
+| **Governança / Dados** | Dificuldade de rastreabilidade das informações | Falhas de auditoria e perda de histórico              | Implementar trilhas de auditoria digital e logs automáticos |
+| **Negócio**            | Atrasos nas atualizações mensais de projetos   | Defasagem nas decisões e nos indicadores              | Criar alertas automáticos e BI com atualização contínua     |
+| **Segurança / Acesso** | Acesso indevido ou erro em permissões          | Exposição indevida de dados sensíveis                 | Automatizar e hierarquizar o controle de acessos            |
+
 
 ### Oportunidades de melhoria dos SLAs
 _(Descreva possibilidades de aprimorar níveis de serviço, incluindo segurança, disponibilidade, desempenho e tolerância a falhas.)_
