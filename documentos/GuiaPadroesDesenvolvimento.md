@@ -23,23 +23,35 @@
 
 # Sumário
 
+- [1. Introdução](#1-introdução)
+  - [1.1 Objetivo do Documento](#11-objetivo-do-documento)
+- [2. Padrões de Codificação](#2-padrões-de-codificação)
+  - [2.1 Naming Conventions](#21-naming-conventions)
+  - [2.2 Formatação de Código](#22-formatação-de-código)
+  - [2.3 Comentários e Documentação](#23-comentários-e-documentação)
+- [3. Padrões de Projeto](#3-padrões-de-projeto)
+  - [3.1 Design Patterns](#31-design-patterns)
+  - [3.2 Arquitetura de Software](#32-arquitetura-de-software)
+- [4. Práticas de Desenvolvimento](#4-práticas-de-desenvolvimento)
+  - [4.1 Testes Automatizados](#41-testes-automatizados)
+  - [4.2 Controle de Qualidade](#42-controle-de-qualidade)
+- [5. Ferramentas e Tecnologias](#5-ferramentas-e-tecnologias)
+  - [5.1 Ferramentas de Desenvolvimento](#51-ferramentas-de-desenvolvimento)
+  - [5.2 Tecnologias e Frameworks](#52-tecnologias-e-frameworks)
 
 
 # 1. Introdução
-
 ## 1.1 Objetivo do Documento
 
-Este documento apresenta os padrões de codificação e práticas de desenvolvimento para garantir a qualidade e a consistência do código. A adoção da padronização facilita a manutenção futura, além de facilitar a legibilidade do código de uma maneira geral.
+&emsp; Este documento apresenta os padrões de codificação e práticas de desenvolvimento para garantir a qualidade e a consistência do código. A adoção da padronização vai facilitar a manutenção futura, além de facilitar a legibilidade do código.
 
 # 2. Padrões de Codificação
-_conteúdo_
-
 ## 2.1 Naming Conventions
 
 - Variáveis e Funções: Utilize camelCase
   - Exemplos:
-    - ```let userName = "John";``` 
-    - ```function calculateTotal() { ... } 
+    - `let userName = "John";`
+    - `function calculateTotal() { ... }`
 
 - Classes e Interfaces: Utilize PascalCase
   - Exemplos:
@@ -86,11 +98,9 @@ _conteúdo_
   - Configure uma rota, como /api-docs, para que a documentação gerada pelo Swagger seja facilmente acessível aos desenvolvedores e stakeholders.
 
 # 3. Padrões de Projeto
-
 ## 3.1 Design Patterns
 
-_Opcionalmente, o grupo pode definir um ou mais design patterns para serem adotados, como forma de exercitarem tipos de solução para problemas/situações recorrentes_
-_Sugestão de leitura: https://refactoring.guru/_
+Em processo de definição pela Equipe
 
 ## 3.2 Arquitetura de Software
 
@@ -98,8 +108,6 @@ _Sugestão de leitura: https://refactoring.guru/_
   - Exemplo: Em uma aplicação Angular, utilize serviços para lógica de negócios, componentes para a interface e controladores para gerenciar a interação.
 
 # 4. Práticas de Desenvolvimento
-_conteúdo_
-
 ## 4.1 Testes Automatizados
 
 - Testes Unitários: Utilize Jest para criar testes unitários
@@ -120,17 +128,13 @@ _conteúdo_
 
 - Revisão de Código: Todos os commits devem ser revisados por pelo menos um outro desenvolvedor.
 
-- Sugestão: Sugestão: Utilizar Copilot para análise de código.
-# 5. Ferramentas e Tecnologias
+- Sugestão: Utilizar Copilot para análise de código JavaScript/TypeScript.
 
+# 5. Ferramentas e Tecnologias
 ## 5.1 Ferramentas de Desenvolvimento
 
 - Editor de Código: Utilize Visual Studio Code como editor padrão.
 
-
 ## 5.2 Tecnologias e Frameworks
 
-- Backend: Utilize Node.js com TypeScript.
-
-- Frontend: Utilize Angular com TypeScript.
-
+Em processo de definição pela Equipe
