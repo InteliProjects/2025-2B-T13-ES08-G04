@@ -39,14 +39,62 @@
   - [4.3 Lições Aprendidas](#43-lições-aprendidas)
 
 # 1. Introdução
-_conteúdo_
-**Nota:** Insira informações sobreobjetivo do documento
+&emsp; Este documento tem como objetivo registrar e analisar o processo de desenvolvimento ao longo das cinco sprints do projeto, detalhando a evolução da equipe, os desafios enfrentados e os resultados obtidos.
+
+&emsp; Aqui são apresentadas as avaliações de desempenho do grupo, os riscos identificados, as medidas de mitigação aplicadas e, por fim, uma análise post mortem com os principais sucessos, oportunidades de melhoria e lições aprendidasota:** Insira informações sobreobjetivo do documento
 
 # 2. Avaliação das Sprints
-_conteúdo_
+
+| Percepção/Aspecto | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Tipo |
+|:-----------------------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:----------:|
+| **Comunicação** | 8 | | | | | Percepção da Equipe |
+| **Gestão de Cards** | 6 | | | | | Percepção da Equipe |
+| **Correção de PR** | 8| | | | | Percepção da Equipe |
+| **Engajamento** |7 | | | | | Percepção da Equipe |
+| **Qualidade das entregas** | 9| | | | | Percepção da Equipe |
+| **Aprendizado** | 4 | | | | | Percepção da Equipe |
+| **Atrasos no projeto?** | Não| | | | | Gestão do Projeto |
+| **Retrabalhos no projeto?** | Não | | | | | Gestão do Projeto |
+| **Escopo das tasks bem fragmentado?**| Sim | | | | | Gestão do Projeto |
+| **Projeto entregue na data correta?**| Sim | | | | | Gestão do Projeto |
+
+&emsp; A tabela serve como um acompanhamento contínuo para todo o módulo, sendo atualizada a cada sprint para monitorar a evolução tanto da equipe quanto do projeto. A estrutura foi pensada para fornecer uma visão do progresso ao longo das cinco sprints que compõem o módulo, permitindo identificar tendências, pontos de melhoria e evoluções.
+
+### Estrutura de Avaliação
+
+**Percepção da Equipe - Avaliação Qualitativa**
+
+&emsp; A primeira parte da tabela foca na avaliação qualitativa do desempenho da equipe, com seis indicadores principais, as metricas são coletadas durante as retros do grupo, onde, coletivamente é combinando um valor sobre cada indicador:
+
+- **Comunicação:** Avalia como a equipe se comunica internamente e com stakeholders, considerando aspectos como clareza nas daily meetings, transparência sobre blockers, qualidade da documentação e eficácia da comunicação assíncrona através de ferramentas como Slack ou Teams.
+
+- **Gestão de Cards:** Examina como as tasks são gerenciadas no trello do projeto, verificando se há movimentação adequada entre os estágios (To Do → Doing → Done) e se são utilizados corretamente labels, estimativas e prioridades.
+
+- **Correção de PR** Analisa a qualidade e agilidade na revisão de código, incluindo a realização de reviews construtivas e detalhadas, tempo de resposta para revisões, rápida resolução de comentários e seguimento de padrões de código estabelecidos.
+
+- **Engajamento** Mede o comprometimento e proatividade da equipe, observando participação ativa nas reuniões, iniciativa para ajudar colegas, busca por soluções e manutenção da energia e motivação do time.
+
+- **Qualidade das entregas** Avalia a excelência técnica do que foi produzido, considerando código limpo e bem testado, funcionalidades sem bugs críticos, documentação adequada e atendimento completo aos requisitos estabelecidos.
+   
+- **Aprendizado** Monitora a evolução técnica e profissional da equipe, verificando a aplicação de novos conceitos, melhoria nas skills técnicas, compartilhamento de conhecimento e visibilidade da curva de aprendizado.
+
+**Gestão do Projeto - Métricas Objetivas**
+
+&emsp; A segunda parte da tabela concentra-se em métricas objetivas de gestão do projeto:
+
+- **Atrasos no projeto?** Verifica o cumprimento dos prazos estabelecidos através da comparação entre datas planejadas e datas reais de entrega.
+
+- **Retrabalhos no projeto?** Avalia a eficiência na execução das tasks pela quantidade de atividades que precisaram ser refeitas.
+
+- **Escopo das tasks bem fragmentado?** Examina a qualidade do planejamento e breakdown, verificando se as tasks possuem tamanho adequado (idealmente de 1-3 dias).
+
+- **Projeto entregue na data correta?** Mede o sucesso na entrega do incremento planejado para cada sprint.
 
 ## 2.1 Sprint 1
-_conteúdo_
+
+&emsp;A primeira sprint representou o ciclo inicial de desenvolvimento do grupo. O projeto foi entregue com sucesso, sem atrasos ou retrabalhos, e com qualidade técnica elevada (nota 9). Entretanto, o índice de aprendizado coletivo ficou abaixo do esperado (nota 4), uma vez que as tarefas foram alocadas preferencialmente em áreas de familiaridade individual para assegurar eficiência.
+
+&emsp;Por outro lado, a equipe apresentou bom nível de comunicação (8), engajamento (7) e um processo de revisão consistente (8). A gestão de cards (6) foi identificada como um aspecto a ser aprimorado nas próximas sprints, devido à demora na disponibilização do Trello, ferramenta utilizada para essa finalidade. De modo geral, optou-se por uma execução segura em detrimento da curva de aprendizado, trade-off considerado adequado para um primeiro ciclo de trabalho.
 
 ## 2.2 Sprint 2
 _conteúdo_
