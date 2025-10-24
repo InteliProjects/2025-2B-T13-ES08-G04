@@ -133,16 +133,180 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 
 
 ## 2.2 Riscos e Oportunidades
-_(Identifique riscos e oportunidades associados ao sistema atual, considerando aspectos técnicos, de negócio e legais.)_
+&emsp;O sistema atual apresenta vulnerabilidades decorrentes da dependência de processos manuais, falta de integração entre ferramentas e baixa rastreabilidade das informações.
+Entre os principais riscos identificados estão:
+a falha humana na inserção de dados, a inconsistência entre cronogramas e relatórios, a dificuldade de rastreabilidade das informações, os atrasos nas atualizações mensais de projetos e o acesso indevido ou erro em permissões.
+
+&emsp;Por outro lado, há oportunidades claras de melhoria, destacando-se a centralização de dados em um único sistema, a automação e integração total da plataforma, a redução de custos operacionais via automação, o uso de IA para relatórios automáticos e a padronização de cronogramas e relatórios, que podem aumentar significativamente a produtividade e a precisão das informações, além de reduzir retrabalhos e riscos de erro humano.
 
 ### Matriz de Riscos
-_(Insira aqui uma tabela com probabilidade × impacto dos riscos identificados.)_
+
+<div align="center">
+<p><sup>Figura X - Matriz de Riscos: Probabilidade x Impacto</sup></p>
+<img src="img/Matriz de Risco Tucuruvi.png" alt="Matriz de Riscos - Probabilidade x Impacto">
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
+&emsp;Segue abaixo a mesma tabela porém em markdown para uma possível melhor visualização:
+
+| **Tipo**         | **Risco / Oportunidade**                       | **Probabilidade** | **Impacto** | **Classificação** |
+| ---------------- | ---------------------------------------------- | ----------------- | ----------- | ----------------- |
+| **Risco**       | Falha humana na inserção de dados              | 70%               | Muito Alto  | **Crítico**       |
+| **Risco**       | Inconsistência entre cronogramas e relatórios  | 50%               | Alto        | **Alto**          |
+| **Risco**       | Dificuldade de rastreabilidade das informações | 90%               | Muito Alto  | **Crítico**       |
+| **Risco**       | Atrasos nas atualizações mensais de projetos   | 30%               | Moderado    | **Médio**         |
+| **Risco**       | Acesso indevido ou erro em permissões          | 10%               | Alto        | **Moderado**      |
+| **Oportunidade** | Centralização de dados em um único sistema     | 90%               | Alto        | **Estratégica**   |
+| **Oportunidade** | Automação e integração total da plataforma     | 70%               | Muito Alto  | **Estratégica**   |
+| **Oportunidade** | Redução de custos operacionais via automação   | 70%               | Alto        | **Financeira**    |
+| **Oportunidade** | Uso de IA para relatórios automáticos          | 70%               | Moderado    | **Inovação**      |
+| **Oportunidade** | Padronização de cronogramas e relatórios       | 50%               | Moderado    | **Operacional**   |
+
+
 
 ### Riscos ligados ao sistema
-_(Liste vulnerabilidades técnicas, de negócio ou de conformidade legal observadas no sistema.)_
+&emsp;Segue abaixo a tabela com os riscos encontrados e os respectivos planos de ação:
+
+| **Categoria**          | **Descrição do Risco**                         | **Consequência Potencial**                            | **Ação de Mitigação Proposta**                              |
+| ---------------------- | ---------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------- |
+| **Técnico**            | Falha humana na inserção de dados manuais      | Inconsistências e retrabalho em relatórios            | Automação do cadastro e validação via IA                    |
+| **Operacional**        | Inconsistência entre cronogramas e relatórios  | Falta de confiabilidade e dificuldade de consolidação | Padronizar formatos e integrar leitura automática           |
+| **Governança / Dados** | Dificuldade de rastreabilidade das informações | Falhas de auditoria e perda de histórico              | Implementar trilhas de auditoria digital e logs automáticos |
+| **Negócio**            | Atrasos nas atualizações mensais de projetos   | Defasagem nas decisões e nos indicadores              | Criar alertas automáticos e BI com atualização contínua     |
+| **Segurança / Acesso** | Acesso indevido ou erro em permissões          | Exposição indevida de dados sensíveis                 | Automatizar e hierarquizar o controle de acessos            |
+
 
 ### Oportunidades de melhoria dos SLAs
-_(Descreva possibilidades de aprimorar níveis de serviço, incluindo segurança, disponibilidade, desempenho e tolerância a falhas.)_
+
+&emsp;Com base nas vulnerabilidades identificadas e nas oportunidades estratégicas mapeadas, a nova arquitetura propõe melhorias significativas nos Service Level Agreements (SLAs) do sistema de gestão de portfólio do Metrô-SP. Os SLAs aprimorados visam garantir maior qualidade de serviço, alinhando-se aos requisitos não funcionais críticos e aos objetivos estratégicos da organização.
+
+#### Segurança e Controle de Acesso
+
+**SLA Atual:**
+- Controle de permissões manual via Power Automate
+- Tempo médio de concessão de acesso: 24-48 horas
+- Taxa de erro em permissões: ~5-10% (estimado)
+- Auditoria de acessos: manual e sob demanda
+
+**SLA Proposto:**
+- Controle de permissões automatizado e hierárquico baseado em roles
+- Tempo médio de concessão de acesso: < 5 minutos (automático)
+- Taxa de erro em permissões: < 0,1%
+- Auditoria de acessos: 100% rastreável em tempo real com logs imutáveis
+- Bloqueio automático de tentativas de acesso indevido: 100%
+- Alertas de segurança via Microsoft Teams: tempo de resposta < 30 segundos
+
+**Impacto Esperado:**  
+Redução de 95% no tempo de gestão de permissões e eliminação de exposição indevida de dados sensíveis.
+
+---
+
+#### Disponibilidade e Confiabilidade
+
+**SLA Atual:**
+- Disponibilidade do sistema: ~95% (considerando dependências de SharePoint e serviços manuais)
+- Tempo médio de recuperação (MTTR): 2-4 horas
+- Backup de dados: semanal (SharePoint nativo)
+- Perda de dados aceitável (RPO): até 7 dias
+
+**SLA Proposto:**
+- Disponibilidade do sistema: 99,5% (uptime anual)
+- Tempo médio de recuperação (MTTR): < 15 minutos
+- Backup de dados: diário com replicação em tempo real
+- Perda de dados aceitável (RPO): < 1 hora
+- Redundância de serviços críticos: arquitetura multi-zona (Azure)
+- Monitoramento proativo: 100% dos serviços com alertas automáticos
+
+**Impacto Esperado:**  
+Aumento de 4,5% na disponibilidade do sistema, garantindo continuidade operacional e reduzindo tempo de inatividade.
+
+---
+
+#### Desempenho e Escalabilidade
+
+**SLA Atual:**
+- Tempo médio de resposta: 3-5 segundos (com picos de até 15s)
+- Capacidade de usuários simultâneos: até 200 (com degradação acima disso)
+- Tempo de geração de relatórios mensais: 4-6 horas (manual)
+- Tempo de consolidação de portfólio: 2-3 dias úteis
+
+**SLA Proposto:**
+- Tempo médio de resposta: < 2 segundos
+- Capacidade de usuários simultâneos: até 500 (sem degradação)
+- Tempo de geração de relatórios mensais: < 5 minutos (automatizado)
+- Tempo de consolidação de portfólio: tempo real (atualização contínua)
+- Latência de APIs: < 500ms para 95% das requisições
+- Processamento de IA (Copilot): < 2 segundos para consultas simples
+
+**Impacto Esperado:**  
+Redução de 60% no tempo de resposta e aumento de 150% na capacidade de processamento simultâneo.
+
+---
+
+#### Integridade e Qualidade de Dados
+
+**SLA Atual:**
+- Taxa de consistência de dados: ~85-90% (devido a entrada manual)
+- Tempo de detecção de inconsistências: 7-30 dias (em revisões manuais)
+- Rastreabilidade de alterações: parcial (logs dispersos)
+- Validação de dados: manual e reativa
+
+**SLA Proposto:**
+- Taxa de consistência de dados: > 99%
+- Tempo de detecção de inconsistências: < 1 minuto (validação automática)
+- Rastreabilidade de alterações: 100% com versionamento completo
+- Validação de dados: automática e proativa via IA
+- Auditoria de dados: 100% das transações registradas com [usuário, timestamp, ação]
+- Detecção de anomalias: alertas automáticos em < 5 minutos
+
+**Impacto Esperado:**  
+Aumento de 10-15% na qualidade dos dados e redução de 90% no tempo de identificação de inconsistências.
+
+---
+
+#### Interoperabilidade e Integração
+
+**SLA Atual:**
+- Integração entre sistemas: manual via exportação/importação
+- Tempo de sincronização de dados: 24-48 horas
+- Taxa de falha em integrações: ~5-10%
+- Suporte a APIs: limitado (SharePoint REST API básica)
+
+**SLA Proposto:**
+- Integração entre sistemas: automática e bidirecional
+- Tempo de sincronização de dados: 15-30 minutos (tempo real para dados críticos)
+- Taxa de falha em integrações: < 0,5%
+- Suporte a APIs: REST completo com autenticação OAuth 2.0
+- Compatibilidade: 100% com Power BI, SharePoint, Teams e Copilot
+- Documentação de APIs: 100% com exemplos e SDK
+
+**Impacto Esperado:**  
+Redução de 95% no tempo de integração e aumento de 90% na confiabilidade das trocas de dados entre sistemas.
+
+---
+
+#### Suporte e Manutenibilidade
+
+**SLA Atual:**
+- Tempo de resposta para incidentes críticos: 4-8 horas
+- Tempo de implementação de correções: 1-2 semanas
+- Documentação técnica: parcial e desatualizada
+- Treinamento de usuários: sob demanda (presencial)
+
+**SLA Proposto:**
+- Tempo de resposta para incidentes críticos: < 1 hora
+- Tempo de implementação de correções: < 24 horas (para bugs críticos)
+- Documentação técnica: 100% atualizada e versionada
+- Treinamento de usuários: contínuo via plataforma online e Copilot integrado
+- Suporte via IA: 24/7 com respostas automáticas para dúvidas comuns
+- Base de conhecimento: pesquisável via interface conversacional
+
+**Impacto Esperado:**  
+Redução de 75% no tempo de resolução de incidentes e aumento de 80% na autonomia dos usuários.
+
+---
+
+&emsp;Essas melhorias nos SLAs refletem diretamente os ganhos esperados com a nova arquitetura proposta, alinhando-se aos objetivos estratégicos do Metrô-SP de transformação digital, eficiência operacional e governança de dados. A implementação desses níveis de serviço aprimorados permitirá que a organização opere com maior agilidade, segurança e confiabilidade, posicionando o PMO corporativo como referência em gestão de portfólios no setor de transporte público.
 
 ---
 
