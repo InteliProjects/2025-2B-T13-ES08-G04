@@ -64,7 +64,12 @@
   - [6.2 Táticas Arquiteturais e Componentes Adotados](#62-táticas-arquiteturais-e-componentes-adotados)
   - [6.3 Justificativas Arquiteturais e Racional das Decisões](#63-justificativas-arquiteturais-e-racional-das-decisões)
   - [6.4 Consolidação Técnica da Solução](#64-consolidação-técnica-da-solução)
-- [7. Simulação do Sistema Novo](#7-simulação-do-sistema-novo)
+- [7. Simulação do Sistema Atual (AS-IS)](#7-simulação-do-sistema-atual-as-is)
+  - [7.1 Objetivo e Metodologia](#71-objetivo-e-metodologia)
+  - [7.2 Configuração do Modelo de Simulação](#72-configuração-do-modelo-de-simulação)
+  - [7.3 Resultados da Simulação (What‑If Analysis)](#73-resultados-da-simulação-what‑if-analysis)
+  - [7.4 Análise e Interpretação dos Resultados](#74-análise-e-interpretação-dos-resultados)
+  - [7.5 Simulação do Sistema Novo (TO-BE)](#75-simulação-do-sistema-novo-to-be)
 - [8. Implementação dos Mecanismos Arquiteturais](#8-implementação-dos-mecanismos-arquiteturais)
   - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
 - [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
@@ -714,8 +719,307 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 
 ---
 
-# 7. Simulação do Sistema Novo
-_(Apresente a simulação comparativa entre o sistema atual e o sistema novo, evidenciando as melhorias obtidas nos RNFs selecionados.)_
+# 7. Simulação do Sistema Atual (AS-IS)
+
+Esta seção apresenta a **modelagem e simulação de desempenho** do sistema atual (AS-IS) utilizando Java Modeling Tools (JMT) para avaliar o comportamento frente a cenários de carga e identificar gargalos operacionais. O objetivo é gerar evidências numéricas que justifiquem as intervenções arquiteturais propostas para o sistema novo (TO-BE), com foco nos **Requisitos Não Funcionais (RNFs)** relacionados a **Eficiência (Desempenho)** e **Confiabilidade (Disponibilidade)**.
+
+---
+
+## 7.1 Objetivo e Metodologia
+
+### Objetivo
+Avaliar o comportamento do sistema atual (AS-IS) por meio de uma varredura What‑If sobre o tempo de serviço em Access_Point0, gerando evidências numéricas para suportar intervenções TO‑BE e validar a necessidade de melhorias arquiteturais.
+
+### RNFs Avaliados
+- **Eficiência (Desempenho):** Tempo de resposta do sistema e capacidade de processamento de requisições simultâneas.
+- **Confiabilidade (Disponibilidade):** Estabilidade do sistema sob carga e identificação de gargalos que comprometem a operação.
+
+### Metodologia
+Utilização de simulação de eventos discretos com JMT (Java Modeling Tools) para modelar o fluxo de requisições através dos componentes do sistema, permitindo análise quantitativa de métricas de desempenho como tempo de resposta, número de clientes no sistema e utilização de recursos.
+
+---
+
+## 7.2 Configuração do Modelo de Simulação
+
+### Parâmetros de Execução
+- **Run length:** 10000 segundos (tempo de simulação)
+- **What‑If Analysis:** Variação do parâmetro "Requests service time at Access_Point0" em 10 pontos (ex.: 0.05 → 0.10 s conforme varredura exibida)
+
+### Configuração dos Componentes do Modelo (AS‑IS)
+
+| Componente | Parâmetro | Valor | Descrição |
+|------------|----------|-------|-----------|
+| **Source Requests** | Taxa de chegada (λ) | 2 req/s | Geração de requisições (sistema aberto) |
+| **Access_Point0** | Servidores (m) | 2 | Ponto de entrada/roteamento inicial |
+| **Access_Point0** | Tempo médio de serviço | Variável (varredura What‑If) | Tempo de processamento ajustado conforme varredura |
+| **Server_Peer1** | Servidores (m) | 2 | Servidor de processamento intermediário |
+| **Server_Peer1** | Tempo médio de serviço | 0.25 s | Tempo de processamento no servidor |
+| **Host_Peer0** | Servidores (m) | 1 | Recurso crítico (gargalo identificado) |
+| **Host_Peer0** | Tempo médio de serviço | 0.60 s | Tempo de processamento no host |
+| **Breakdowns** | Status | Desabilitados | Falhas temporárias não consideradas nesta análise |
+| **Logger** | Status | Habilitado conforme experimento | Registro de eventos para análise |
+
+**Observação:** Os componentes do modelo representam abstrações dos elementos arquiteturais do sistema atual, onde Access_Point0 corresponde ao ponto de entrada/roteamento, Server_Peer1 representa serviços intermediários de processamento, e Host_Peer0 modela um recurso crítico que atua como gargalo operacional.
+
+<div align="center">
+<sub>Figura 7.1 - Diagrama do modelo JMT utilizado: </sub><br>
+<img src="img/section7/diagram_jmt_as_is.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+---
+
+## 7.3 Resultados da Simulação (What‑If Analysis)
+
+Nesta seção são apresentados os resultados obtidos através da análise What‑If, que variou o tempo de serviço em Access_Point0 em 10 pontos distintos para avaliar a sensibilidade do sistema a mudanças neste componente. As métricas coletadas incluem **System Response Time** (tempo de resposta do sistema) e **System Number of Customers** (número de clientes no sistema).
+
+### 7.3.1 System Response Time — Análise What‑If
+
+A tabela abaixo apresenta os resultados do tempo de resposta do sistema (System Response Time) para cada ponto da varredura What‑If:
+
+| Ponto | Mean (s) | Max (s) | Min (s) |
+|---:|---:|---:|---:|
+| 1 | 57.4747 | 58.7600 | 56.1894 |
+| 2 | 57.8365 | 59.2168 | 56.4561 |
+| 3 | 57.6302 | 58.8266 | 56.4337 |
+| 4 | 57.1790 | 58.4729 | 55.8852 |
+| 5 | 57.5825 | 58.8249 | 56.3401 |
+| 6 | 57.8136 | 59.2940 | 56.3332 |
+| 7 | 57.3828 | 58.9112 | 55.8544 |
+| 8 | 57.2687 | 58.7160 | 55.8214 |
+| 9 | 57.1423 | 58.2052 | 56.0794 |
+| 10| 57.5674 | 58.5624 | 56.5723 |
+
+<div align="center">
+<sub>Figura 7.2 - Gráfico What‑If: System Response Time vs Service Time: </sub><br>
+<img src="img/section7/graph-as-is-what-if-system-response-time.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+### 7.3.2 System Number of Customers — Análise What‑If
+
+A tabela abaixo apresenta os resultados do número de clientes no sistema (System Number of Customers) para cada ponto da varredura What‑If:
+
+| Ponto | Mean (J) | Max (J) | Min (J) |
+|---:|---:|---:|---:|
+| 1 | 95.8726 | 97.2944 | 94.4508 |
+| 2 | 95.7385 | 97.7819 | 93.6952 |
+| 3 | 95.1816 | 96.7166 | 93.6465 |
+| 4 | 95.8146 | 97.4627 | 94.1665 |
+| 5 | 96.3876 | 97.7285 | 95.0467 |
+| 6 | 95.7834 | 97.3165 | 94.2503 |
+| 7 | 96.2365 | 97.9309 | 94.5421 |
+| 8 | 95.1782 | 97.6829 | 92.6736 |
+| 9 | 95.9668 | 97.8608 | 94.0728 |
+| 10| 95.3307 | 96.7165 | 93.9450 |
+
+<div align="center">
+<sub>Figura 7.3 - Gráfico What‑If: System Number of Customers vs Service Time: </sub><br>
+<img src="img/section7/graph-as-is-what-if-system-number-of-customers.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+---
+
+### 7.3.3 Baseline Estático (Simulação sem What‑If)
+
+Para fins de comparação e validação do modelo, foram executadas simulações com configuração estática (What‑If desabilitado), mantendo todos os parâmetros fixos. Os gráficos abaixo apresentam os resultados do baseline estático:
+
+<div align="center">
+<sub>Figura 7.4 - Baseline estático: System Response Time vs Service Time  </sub><br>
+<img src="img/section7/graph-base-line-static-response-time.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+<div align="center">
+<sub>Figura 7.5 - Baseline estático: System Number of Customers vs Service Time: </sub><br>
+<img src="img/section7/graph-base-line-static-number-of-customers.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+---
+
+## 7.4 Análise e Interpretação dos Resultados
+
+### 7.4.1 Síntese Técnica dos Resultados
+
+A análise dos resultados da simulação What‑If revela os seguintes padrões comportamentais:
+
+- **Tempo de resposta:** Os tempos de resposta médios permanecem estáveis em torno de **≈57.1–57.8 s** para todos os pontos da varredura, com variação mínima (< 1 s) entre os pontos.
+- **Carga do sistema:** O número médio de clientes no sistema fica consistentemente em **≈95–96** clientes, indicando backlog persistente e alta utilização dos recursos.
+- **Sensibilidade ao parâmetro:** A baixa sensibilidade das métricas à variação do tempo de serviço em Access_Point0 indica que **o gargalo não está em Access_Point0**; o efeito dominante vem de outro componente (investigações indicam Host_Peer0 como recurso crítico).
+
+### 7.4.2 Comparação com SLAs e RNFs
+
+A comparação dos resultados da simulação com os SLAs e RNFs definidos anteriormente evidencia lacunas críticas no sistema atual:
+
+| Métrica | SLA Atual (Seção 2.2) | Resultado da Simulação (AS-IS) | Gap Identificado |
+|---------|------------------------|--------------------------------|------------------|
+| **Tempo médio de resposta** | 3-5 s (com picos de até 15s) | **≈57.1–57.8 s** | **Excede em 11–19x** o SLA atual |
+| **Capacidade de usuários simultâneos** | Até 200 (com degradação) | **≈95–96 clientes** (backlog persistente) | **Sistema operando próximo ao limite** |
+| **RNF de Desempenho** | Tempo de resposta < 2 s (meta) | **57+ segundos** | **Não atende RNFs de desempenho** |
+
+### 7.4.3 Diagnóstico do Gargalo
+
+O comportamento observado sugere que:
+
+1. **Host_Peer0 é o gargalo principal:** Com apenas 1 servidor (m=1) e tempo médio de serviço de 0.60 s, este componente apresenta alta utilização, gerando filas que impactam todo o sistema.
+2. **Access_Point0 não é o limitador:** A variação do tempo de serviço em Access_Point0 não altera significativamente as métricas globais, confirmando que o gargalo está em outro componente.
+3. **Sistema instável sob carga:** O backlog persistente de ~95–96 clientes indica que o sistema está operando próximo à saturação, com tempos de resposta inaceitáveis para operação normal.
+
+### 7.4.4 Conclusões e Implicações para RNFs
+
+- **Evidência AS‑IS:** Tempo médio de resposta ≈ 57 s; carga do sistema ≈ 96 clientes. Estes valores servem como **baseline empírico** para justificar intervenções arquiteturais no sistema TO-BE.
+- **Diagnóstico provável:** Recurso crítico com utilização elevada (Host_Peer0 com m=1) provoca filas que anulam a sensibilidade a variações locais no Access_Point0, resultando em degradação sistemática de desempenho.
+- **Impacto nos RNFs:** O sistema atual **não atende aos RNFs de Eficiência (Desempenho)** definidos, com tempos de resposta 28–38 vezes superiores às metas operacionais (< 2 s). A identificação do gargalo em Host_Peer0 fornece direcionamento claro para otimizações arquiteturais no sistema novo.
+
+---
+
+## 7.5 Simulação do Sistema Novo (TO-BE)
+
+Esta seção apresenta a **modelagem e simulação de desempenho** do sistema novo (TO-BE) utilizando Java Modeling Tools (JMT) para avaliar as melhorias arquiteturais implementadas. O objetivo é comparar os resultados com o sistema atual (AS-IS) e validar que as intervenções arquiteturais atendem aos **Requisitos Não Funcionais (RNFs)** de **Eficiência (Desempenho)** e **Confiabilidade (Disponibilidade)**.
+
+---
+
+### 7.5.1 Objetivo e Metodologia
+
+#### Objetivo
+_(Descrever o objetivo da simulação do sistema novo, incluindo a validação das melhorias arquiteturais implementadas e a comparação com o sistema atual.)_
+
+#### RNFs Avaliados
+- **Eficiência (Desempenho):** _(Especificar métricas de desempenho que serão avaliadas)_
+- **Confiabilidade (Disponibilidade):** _(Especificar métricas de confiabilidade que serão avaliadas)_
+
+#### Metodologia
+_(Descrever a metodologia de simulação, incluindo os cenários de teste e as métricas coletadas.)_
+
+---
+
+### 7.5.2 Configuração do Modelo de Simulação (TO-BE)
+
+#### Parâmetros de Execução
+- **Run length:** _(especificar tempo de simulação)_
+- **What‑If Analysis:** _(descrever análise de sensibilidade, se aplicável)_
+
+#### Configuração dos Componentes do Modelo (TO-BE)
+
+| Componente | Parâmetro | Valor | Descrição | Melhoria Implementada |
+|------------|----------|-------|-----------|------------------------|
+| _(componente)_ | _(parâmetro)_ | _(valor)_ | _(descrição)_ | _(descrição da melhoria)_ |
+
+**Observação:** _(Explicar as mudanças arquiteturais implementadas em relação ao modelo AS-IS e como elas endereçam os gargalos identificados.)_
+
+#### Diagrama do Modelo JMT (TO-BE)
+
+<div align="center">
+<sub>Figura 7.6 - Diagrama do modelo JMT do sistema novo (TO-BE): </sub><br>
+<img src="img/section7/diagram_jmt_to_be.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+---
+
+### 7.5.3 Resultados da Simulação (TO-BE)
+
+#### 7.5.3.1 System Response Time — Análise What‑If (TO-BE)
+
+_(Tabela e gráfico dos resultados do tempo de resposta do sistema novo)_
+
+| Ponto | Mean (s) | Max (s) | Min (s) |
+|---:|---:|---:|---:|
+| _(dados)_ | _(dados)_ | _(dados)_ | _(dados)_ |
+
+<div align="center">
+<sub>Figura 7.7 - Gráfico What‑If (TO-BE): System Response Time vs Service Time: </sub><br>
+<img src="img/section7/graph-to-be-what-if-system-response-time.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+#### 7.5.3.2 System Number of Customers — Análise What‑If (TO-BE)
+
+_(Tabela e gráfico dos resultados do número de clientes no sistema novo)_
+
+| Ponto | Mean (J) | Max (J) | Min (J) |
+|---:|---:|---:|---:|
+| _(dados)_ | _(dados)_ | _(dados)_ | _(dados)_ |
+
+<div align="center">
+<sub>Figura 7.8 - Gráfico What‑If (TO-BE): System Number of Customers vs Service Time: </sub><br>
+<img src="img/section7/graph-to-be-what-if-system-number-of-customers.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+#### 7.5.3.3 Baseline Estático (TO-BE)
+
+_(Gráficos do baseline estático do sistema novo, se aplicável)_
+
+<div align="center">
+<sub>Figura 7.9 - Baseline estático (TO-BE): System Response Time vs Service Time  </sub><br>
+<img src="img/section7/graph-to-be-base-line-static-response-time.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+<div align="center">
+<sub>Figura 7.10 - Baseline estático (TO-BE): System Number of Customers vs Service Time: </sub><br>
+<img src="img/section7/graph-to-be-base-line-static-number-of-customers.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+---
+
+### 7.5.4 Análise Comparativa AS-IS vs TO-BE
+
+#### 7.5.4.1 Síntese Técnica dos Resultados (TO-BE)
+
+_(Análise dos resultados da simulação do sistema novo, destacando os padrões comportamentais observados.)_
+
+#### 7.5.4.2 Comparação Direta AS-IS vs TO-BE
+
+| Métrica | AS-IS (Seção 7.4) | TO-BE (Seção 7.5) | Melhoria Obtida | Status vs RNF |
+|---------|-------------------|-------------------|-----------------|---------------|
+| **Tempo médio de resposta** | ≈57.1–57.8 s | _(dados)_ | _(cálculo)_ | _(atende/não atende)_ |
+| **Número médio de clientes** | ≈95–96 clientes | _(dados)_ | _(cálculo)_ | _(atende/não atende)_ |
+| **Capacidade de processamento** | _(dados)_ | _(dados)_ | _(cálculo)_ | _(atende/não atende)_ |
+
+#### 7.5.4.3 Validação dos SLAs e RNFs
+
+_(Análise comparativa dos resultados TO-BE com os SLAs e RNFs definidos anteriormente, incluindo tabela de validação.)_
+
+| Métrica | SLA/RNF Meta | Resultado TO-BE | Status | Conclusão |
+|---------|--------------|-----------------|--------|-----------|
+| _(métrica)_ | _(meta)_ | _(resultado)_ | _(atende/não atende)_ | _(conclusão)_ |
+
+#### 7.5.4.4 Gráficos Comparativos
+
+_(Gráficos comparativos lado a lado entre AS-IS e TO-BE para visualização das melhorias.)_
+
+<div align="center">
+<sub>Figura 7.11 - Comparação: System Response Time - AS-IS vs TO-BE: </sub><br>
+<img src="img/section7/graph-comparison-response-time.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+<div align="center">
+<sub>Figura 7.12 - Comparação: System Number of Customers - AS-IS vs TO-BE: </sub><br>
+<img src="img/section7/graph-comparison-number-of-customers.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+---
+
+### 7.5.5 Conclusões e Validação dos RNFs
+
+#### 7.5.5.1 Melhorias Comprovadas
+
+_(Lista das melhorias quantitativas obtidas com a nova arquitetura.)_
+
+#### 7.5.5.2 Atendimento aos RNFs
+
+_(Análise de como o sistema novo atende aos RNFs definidos na Seção 4.1.)_
+
+#### 7.5.5.3 Justificativa das Intervenções Arquiteturais
+
+_(Síntese de como as mudanças arquiteturais implementadas resolveram os gargalos identificados no AS-IS e permitiram o atendimento aos RNFs.)_
 
 ---
 
