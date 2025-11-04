@@ -715,7 +715,93 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 ---
 
 # 7. Simulação do Sistema Novo
-_(Apresente a simulação comparativa entre o sistema atual e o sistema novo, evidenciando as melhorias obtidas nos RNFs selecionados.)_
+
+- Objetivo: avaliar o comportamento AS‑IS do modelo por meio de uma varredura What‑If sobre o tempo de serviço em Access_Point0 e gerar evidências numéricas para suportar intervenções TO‑BE.  
+- Configuração de execução: **Run length = 10000 s; Warm‑up = 1000 s; Replications = 5**.  
+- Configuração do modelo (AS‑IS): Source Requests (open) λ = 2 req/s; Access_Point0 m = 2 (service mean ajustado conforme varredura); Server_Peer1 m = 2 (mean = 0.25 s); Host_Peer0 m = 1 (mean = 0.60 s); Breakdowns desabilitados; Logger (quando usado) habilitado conforme experimento.  
+- What‑If: variação do parâmetro “Requests service time at Access_Point0” em 10 pontos (p.ex. 0.05 → 0.10 s conforme varredura exibida).
+
+<div align="center">
+<sub>Figura 7.1 - Diagrama do modelo JMT utilizado: </sub><br>
+<img src="img/section7/diagram_jmt_as_is.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+---
+
+#### Tabelas de resultados — What‑If (AS‑IS)
+
+System Response Time (s) — por ponto (Mean / Max / Min)
+
+| Ponto | Mean (s) | Max (s) | Min (s) |
+|---:|---:|---:|---:|
+| 1 | 57.4747 | 58.7600 | 56.1894 |
+| 2 | 57.8365 | 59.2168 | 56.4561 |
+| 3 | 57.6302 | 58.8266 | 56.4337 |
+| 4 | 57.1790 | 58.4729 | 55.8852 |
+| 5 | 57.5825 | 58.8249 | 56.3401 |
+| 6 | 57.8136 | 59.2940 | 56.3332 |
+| 7 | 57.3828 | 58.9112 | 55.8544 |
+| 8 | 57.2687 | 58.7160 | 55.8214 |
+| 9 | 57.1423 | 58.2052 | 56.0794 |
+| 10| 57.5674 | 58.5624 | 56.5723 |
+
+****
+
+<div align="center">
+<sub>Figura 7.2 - Gráfico What‑If: System Response Time vs Service Time: </sub><br>
+<img src="img/section7/graph-as-is-what-if-system-response-time.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+System Number of Customers (J) — por ponto (Mean / Max / Min)
+
+| Ponto | Mean (J) | Max (J) | Min (J) |
+|---:|---:|---:|---:|
+| 1 | 95.8726 | 97.2944 | 94.4508 |
+| 2 | 95.7385 | 97.7819 | 93.6952 |
+| 3 | 95.1816 | 96.7166 | 93.6465 |
+| 4 | 95.8146 | 97.4627 | 94.1665 |
+| 5 | 96.3876 | 97.7285 | 95.0467 |
+| 6 | 95.7834 | 97.3165 | 94.2503 |
+| 7 | 96.2365 | 97.9309 | 94.5421 |
+| 8 | 95.1782 | 97.6829 | 92.6736 |
+| 9 | 95.9668 | 97.8608 | 94.0728 |
+| 10| 95.3307 | 96.7165 | 93.9450 |
+
+
+<div align="center">
+<sub>Figura 7.3 - Gráfico What‑If: System Number of Customers vs Service Time: </sub><br>
+<img src="img/section7/graph-as-is-what-if-system-number-of-customers.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+---
+
+#### Interpretação dos resultados (síntese técnica)
+- Os tempos de resposta médios permanecem estáveis em torno de **≈57.1–57.8 s** para todos os pontos da varredura.  
+- O número médio de clientes no sistema fica consistentemente em **≈95–96** clientes.  
+- A baixa sensibilidade das métricas à variação do tempo de serviço em Access_Point0 indica que **o gargalo não está em Access_Point0**; o efeito dominante vem de outro componente (investigações indicam Host_Peer0).  
+- Resultado prático: o AS‑IS apresenta backlog persistente e latência elevada — **não atende RNFs de desempenho** (ex.: P95 muito acima de metas operacionais).  
+
+**Gráficos com What‑If desabilitado (baseline estático):**
+<div align="center">
+<sub>Figura 7.3 - Gráficos com What‑If desabilitado (baseline estático) System Response Time vs Service Time  </sub><br>
+<img src="img/section7/graph-base-line-static-response-time.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+<div align="center">
+<sub>Figura 7.3 - Gráficos com What‑If desabilitado (baseline estático) System Number of Customers vs Service Time: </sub><br>
+<img src="img/section7/graph-base-line-static-number-of-customers.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+---
+
+#### Conclusões e implicações para requisitos não‑funcionais (RNFs)
+- Evidência AS‑IS: P95/ média de response time ≈ 57 s; system load ≈ 96 clientes. Serve como baseline empírico para justificar intervenções.  
+- Diagnóstico provável: recurso crítico com utilização elevada (Host_Peer0 com m=1) provoca filas que anulam a sensibilidade a variações locais no Access_Point0.
 
 ---
 
