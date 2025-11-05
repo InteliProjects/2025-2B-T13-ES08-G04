@@ -103,7 +103,7 @@
 
 *Identificação e Análise de Riscos:*
 
-&emsp;O principal risco identificado foi a sobrecarga de tarefas, que comprometeu a eficiência das revisões de PR. Caso persistisse, esse gargalo poderia levar a problemas no logo prazo. Para mitigá-lo, a equipe vai adotar medidas como a rotação de revisores, horários fixos para revisão e um planejamento mais equilibrado que reserve tempo específico para essa atividade.
+&emsp;O principal risco identificado foi a sobrecarga de tarefas, que comprometeu a eficiência das revisões de PR. Caso persistisse, esse gargalo poderia levar a problemas no longo prazo. Para mitigá-lo, a equipe vai adotar medidas como a rotação de revisores, horários fixos para revisão e um planejamento mais equilibrado que reserve tempo específico para essa atividade.
 
 ## 2.3 Sprint 3
 _conteúdo_
