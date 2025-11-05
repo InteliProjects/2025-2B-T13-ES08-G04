@@ -47,16 +47,16 @@
 
 | Percepção/Aspecto | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Tipo |
 |:-----------------------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:----------:|
-| **Comunicação** | 8 | | | | | Percepção da Equipe |
-| **Gestão de Cards** | 6 | | | | | Percepção da Equipe |
-| **Correção de PR** | 8| | | | | Percepção da Equipe |
-| **Engajamento** |7 | | | | | Percepção da Equipe |
-| **Qualidade das entregas** | 9| | | | | Percepção da Equipe |
-| **Aprendizado** | 4 | | | | | Percepção da Equipe |
-| **Atrasos no projeto?** | Não| | | | | Gestão do Projeto |
-| **Retrabalhos no projeto?** | Não | | | | | Gestão do Projeto |
-| **Escopo das tasks bem fragmentado?**| Sim | | | | | Gestão do Projeto |
-| **Projeto entregue na data correta?**| Sim | | | | | Gestão do Projeto |
+| **Comunicação** | 8 | 9 | | | | Percepção da Equipe |
+| **Gestão de Cards** | 6 | 8 | | | | Percepção da Equipe |
+| **Correção de PR** | 8| 7 | | | | Percepção da Equipe |
+| **Engajamento** |7 | 8 | | | | Percepção da Equipe |
+| **Qualidade das entregas** | 9| 8 | | | | Percepção da Equipe |
+| **Aprendizado** | 4 | 8 | | | | Percepção da Equipe |
+| **Atrasos no projeto?** | Não| Não | | | | Gestão do Projeto |
+| **Retrabalhos no projeto?** | Não | Não | | | | Gestão do Projeto |
+| **Escopo das tasks bem fragmentado?**| Sim | Sim | | | | Gestão do Projeto |
+| **Projeto entregue na data correta?**| Sim | Sim | | | | Gestão do Projeto |
 
 &emsp; A tabela serve como um acompanhamento contínuo para todo o módulo, sendo atualizada a cada sprint para monitorar a evolução tanto da equipe quanto do projeto. A estrutura foi pensada para fornecer uma visão do progresso ao longo das cinco sprints que compõem o módulo, permitindo identificar tendências, pontos de melhoria e evoluções.
 
@@ -97,8 +97,13 @@
 &emsp;Por outro lado, a equipe apresentou bom nível de comunicação (8), engajamento (7) e um processo de revisão consistente (8). A gestão de cards (6) foi identificada como um aspecto a ser aprimorado nas próximas sprints, devido à demora na disponibilização do Trello, ferramenta utilizada para essa finalidade. De modo geral, optou-se por uma execução segura em detrimento da curva de aprendizado, trade-off considerado adequado para um primeiro ciclo de trabalho.
 
 ## 2.2 Sprint 2
-_conteúdo_
- **Nota:** Insira informações sobre mudanças realizadas.
+&emsp;A segunda sprint consolidou o ritmo de trabalho da equipe, mantendo a entrega bem-sucedida do projeto, sem atrasos ou retrabalhos. A qualidade técnica das entregas se manteve em um patamar elevado (nota 8), demonstrando consistência no desenvolvimento.
+
+&emsp;Houve uma melhoria significativa no índice de aprendizado coletivo (nota 8), que saltou de 4 na sprint anterior, indicando que a equipe buscou ativamente novos desafios. A comunicação (9) e o engajamento (8) também apresentaram leve crescimento, refletindo uma sinergia mais apurada. A gestão de cards (8) foi um dos aspectos que mais evoluiu, graças à plena disponibilização do Trello. O processo de revisão de PRs (7), por sua vez, sofreu uma pequena variação, como os membros da equipe estavam mais ocupados com a execução de suas próprias tarefas, houve uma dificuldade geral de revisão.
+
+*Identificação e Análise de Riscos:*
+
+&emsp;O principal risco identificado foi a sobrecarga de tarefas, que comprometeu a eficiência das revisões de PR. Caso persistisse, esse gargalo poderia levar a problemas no logo prazo. Para mitigá-lo, a equipe vai adotar medidas como a rotação de revisores, horários fixos para revisão e um planejamento mais equilibrado que reserve tempo específico para essa atividade.
 
 ## 2.3 Sprint 3
 _conteúdo_
