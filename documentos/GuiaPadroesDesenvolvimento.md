@@ -184,7 +184,7 @@ Em processo de definição pela Equipe
 
 | Campo | Descrição |
 |-------|-----------|
-| **Frequência** | A cada 2 semanas (final de cada sprint review ou antes da sprint plannig) |
+| **Frequência** | A cada 2 semanas (final de cada sprint review ou antes da sprint planning) |
 | **Duração** | 2 horas |
 | **Objetivo** | Refletir sobre o processo da sprint e identificar melhorias para as próximas sprints |
 | **Participantes** | Todos os membros da equipe |
