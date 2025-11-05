@@ -38,6 +38,10 @@
 - [5. Ferramentas e Tecnologias](#5-ferramentas-e-tecnologias)
   - [5.1 Ferramentas de Desenvolvimento](#51-ferramentas-de-desenvolvimento)
   - [5.2 Tecnologias e Frameworks](#52-tecnologias-e-frameworks)
+- [6. Processos Ágeis e Rituais](#6-processos-ágeis-e-rituais)
+  - [6.1 Metodologia Adotada](#61-metodologia-adotada)
+  - [6.2 Rituais e Cerimônias](#62-rituais-e-cerimônias)
+  - [6.3 Papéis e Responsabilidades](#63-papéis-e-responsabilidades)
 
 
 # 1. Introdução
@@ -138,3 +142,57 @@ Em processo de definição pela Equipe
 ## 5.2 Tecnologias e Frameworks
 
 Em processo de definição pela Equipe
+
+# 6. Processos Ágeis e Rituais
+## 6.1 Metodologia Adotada
+
+&emsp; A equipe adota a abordagem Scrum adaptada às necessidades do projeto, com sprints de 2 semanas e cerimônias regulares para garantir a transparência e a melhoria contínua.
+
+## 6.2 Rituais e Cerimônias
+
+**Daily Stand-up**
+
+| Campo | Descrição |
+|-------|-----------|
+| **Frequência** | Diária |
+| **Duração** | 15 minutos |
+| **Horário** | 14h |
+| **Participantes** | Todos os membros da equipe |
+| **Objetivo** | Compartilhar progresso, planejar o dia e identificar impedimentos |
+| **Estrutura** | • O que fiz desde a última daily?<br>• O que vou fazer hoje?<br>• Há algum impedimento? |
+
+**Sprint Planning**
+
+| Campo | Descrição |
+|-------|-----------|
+| **Frequência** | A cada 2 semanas (início de cada sprint) |
+| **Duração** | 2 horas |
+| **Objetivo** | Definir o backlog da sprint e planejar as tarefas |
+| **Entradas** | Product Backlog priorizado |
+| **Saídas** | Sprint Backlog com tarefas detalhadas |
+
+**Sprint Review**
+
+| Campo | Descrição |
+|-------|-----------|
+| **Frequência** | A cada 2 semanas (final de cada sprint) |
+| **Duração** | 2 horas |
+| **Objetivo** | Demonstrar as funcionalidades concluídas e coletar feedback dos stakeholders (Parceiros) |
+| **Participantes** | Todos os membros da equipe e stakeholders |
+
+**Sprint Retrospective**
+
+| Campo | Descrição |
+|-------|-----------|
+| **Frequência** | A cada 2 semanas (final de cada sprint review ou antes da sprint planning) |
+| **Duração** | 2 horas |
+| **Objetivo** | Refletir sobre o processo da sprint e identificar melhorias para as próximas sprints |
+| **Participantes** | Todos os membros da equipe |
+
+## 6.3 Papéis e Responsabilidades
+
+| Cargo            | Responsabilidades                                                               |
+|------------------|---------------------------------------------------------------------------------|
+| **Desenvolvedores**  | • Participar das cerimônias ágeis<br>• Realizar code reviews<br>• Manter a qualidade do código |
+| **Scrum Master**     | • Facilitar as cerimônias ágeis<br>• Remover impedimentos<br>• Garantir que o processo Scrum seja seguido |
+| **Product Owner (PO)**    | • Definir e priorizar o backlog<br>• Esclarecer dúvidas sobre os requisitos<br>• Validar as funcionalidades implementadas |
