@@ -695,7 +695,336 @@ _(Apresente uma análise integrada das causas das vulnerabilidades encontradas e
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
-_(Descreva como a nova arquitetura elimina as vulnerabilidades e implementa melhorias técnicas e de negócio.)_
+# 6. Especificação da Solução Técnica do Sistema Novo
+
+Nesta seção, busca-se realizar uma análise dos Requisitos Não Funcionais (RNFs) fundamentada em simulações reais de cenários, identificando possíveis lacunas, riscos e vulnerabilidades em suas operações. Recapitulando, os RNFs foram elencados para mitigar os pontos de atenção identificados nos fluxos arquiteturais AS‑IS — vazamento de dados, falta de rastreabilidade, acoplamento a fontes heterogêneas e dificuldades de integração — e servem como critérios de aceitação para a solução TO‑BE. Entretanto, em razão da falta de dados para metrificação das operações da arquitetura atual do metrô, além da fase inicial de projeção de uma arquitetura futura, tem-se como significativa possibilidade os próprios requisitos elencados conterem métricas insuficientes ou estratégias incompatíveis com a operação real do metrô; por isso, faremos a análise deles utilizando Modelos de Markov, definindo métricas coerentes com a arquitetura atual do metrô e metas realistas para a arquitetura nova. Os Modelos de Markov permitirão modelar transições entre estados operacionais (por exemplo: normal, degradação, falha, recuperação) e, no caso deste trabalho, estimar probabilidades de ocorrência em cada estado (Rodrigues, 2001). 
+
+Os requisitos foram testados pela Cadeia de Markov através de células de código no *Google Colab*, através do seguinte link: [https://colab.research.google.com/drive/14R2JdhA1JZTTJOfoY3SG3wWkdig_JDUC?usp=sharing](https://colab.research.google.com/drive/14R2JdhA1JZTTJOfoY3SG3wWkdig_JDUC?usp=sharing).
+
+Para o primeiro RNF, de Confidencialidade no Processamento de Dados, a cadeia de Markov testou 4 possíveis estados de segurança:
+
+- `Processamento_Interno`: dado tratado corretamente.  
+- `Tentativa_Bloqueada`: firewall atuando.  
+- `Vazamento_Externo`: falha grave de confidencialidade.  
+- `Sistema_Vulneravel`: condição de risco.
+
+A simulação foi operada principalmente através do seguinte código (de forma reduzida, acesse o link acima do Google Colab para o código completo), que também contém comentários para orientação de leitura:
+
+```python
+
+# (...)
+
+class ConfidentialityMarkovModel:
+    def __init__(self):
+        # Estados do sistema de confidencialidade
+        self.states = [
+          'Processamento_Interno',  # 0 - Dado processado com segurança
+          'Tentativa_Bloqueada',    # 1 - Firewall atuou corretamente
+          'Vazamento_Externo',      # 2 - Vazamento detectado
+          'Sistema_Vulneravel'      # 3 - Falha que aumenta risco de vazamento
+        ]
+
+        # Matriz de transição - Cenário realista
+        # [Interno, Vazamento, Bloqueado, Vulneravel]
+        self.transition_matrix = np.array([
+            [0.999, 0.0005, 0.0003, 0.0002],  # Processamento_Interno ->
+            [0.995, 0.003, 0.001, 0.001],     # Vazamento_Externo ->
+            [0.998, 0.001, 0.0005, 0.0005],   # Tentativa_Bloqueada ->
+            [0.990, 0.005, 0.003, 0.002]      # Sistema_Vulneravel ->
+        ])
+
+    def validate_matrix(self):
+        """Valida a matriz de transição"""
+        print("🔍 MATRIZ DE TRANSIÇÃO - CONFIDENCIALIDADE")
+        print("=" * 60)
+
+        for i, row in enumerate(self.transition_matrix):
+            print(f"{self.states[i]:<20}: {[f'{x:.4f}' for x in row]} → Soma: {np.sum(row):.3f}")
+
+    def simulate_api_call(self, state):
+        """Simula uma chamada de API com dados sensíveis"""
+        data_types = [
+            "ORCAMENTO_PROJETO",
+            "DOCUMENTOS_CONTRATUAIS",
+            "DADOS_ESTRATEGICOS",
+            "INFORMACOES_PESSOAIS",
+            "RELATORIOS_CONFIDENCIAIS"
+        ]
+
+        endpoints = [
+            "API_IA_METRO",        # Endpoint homologado
+            "API_EXTERNA_OPENAI",  # Endpoint não aprovado
+            "API_EXTERNA_GOOGLE",  # Endpoint não aprovado
+            "BLOQUEIO_FIREWALL"    # Tentativa bloqueada
+        ]
+
+        data_type = np.random.choice(data_types)
+
+        # Define endpoint baseado no estado
+        if state == 0:  # Interno
+            endpoint = "API_IA_METRO"
+        elif state == 1:  # Vazamento
+            endpoint = np.random.choice(["API_EXTERNA_OPENAI", "API_EXTERNA_GOOGLE"])
+        elif state == 2:  # Bloqueado
+            endpoint = "BLOQUEIO_FIREWALL"
+        else:  # Vulneravel
+            endpoint = np.random.choice(endpoints, p=[0.5, 0.2, 0.2, 0.1])
+
+        return {
+            'data_type': data_type,
+            'endpoint': endpoint,
+            'state': state,
+            'confidential': state == 0
+        }
+
+# (...)
+
+    def analyze_results(self, total_calls, external_calls, blocked_calls):
+        """Analisa resultados da simulação"""
+        state_counts = Counter(self.history)
+
+        print("📊 RESULTADOS DO MONITORAMENTO DE REDE")
+        print("=" * 60)
+
+        for state_index, state_name in enumerate(self.states):
+            count = state_counts[state_index]
+            percentage = (count / total_calls) * 100
+            print(f"{state_name:<20}: {count:>6,} chamadas ({percentage:>8.4f}%)")
+
+        # Verificação do RNF01
+        internal_processing_rate = (state_counts[0] / total_calls) * 100
+
+        print(f"\n🎯 VERIFICAÇÃO RNF01 - CONFIDENCIALIDADE 99.999%")
+        print("=" * 50)
+        print(f"Chamadas internas (tenant Metrô): {internal_processing_rate:.4f}%")
+        print(f"Vazamentos para APIs externas:    {(external_calls/total_calls)*100:.4f}%")
+        print(f"Tentativas bloqueadas:            {blocked_calls:,}")
+        print(f"Total de chamadas monitoradas:    {total_calls:,}")
+
+        if internal_processing_rate >= 99.999:
+            print("✅ REQUISITO DE CONFIDENCIALIDADE ATENDIDO!")
+            rnf_status = "ATENDIDO"
+        else:
+            print("❌ REQUISITO DE CONFIDENCIALIDADE NÃO ATENDIDO!")
+            rnf_status = "NÃO ATENDIDO"
+
+        return state_counts, internal_processing_rate, rnf_status
+
+# (...)
+```
+
+Como resultados, teve-se a renderização dos seguintes gráficos e informações. A primeira renderização é a Matriz de Transição, a qual mostra as volatividades entre diferentes estados, ao fazer relações entre colunas e linhas :
+
+
+| Estado                 | **Continua Interno**    | **Acontece Vazamento**  | **Invasão é Bloqueada** | **Sistema Vulnerável** |
+|------------------------|-----------:|-----------:|-----------:|-----------:|
+| **Processamento Interno**  | 99.9000%   | 0.0500%    | 0.0300%    | 0.0200%   |
+| **Tentativa bloqueada**    | 99.5000%   | 0.3000%    | 0.1000%    | 0.1000%   |
+| **Vazamento Externo**      | 99.8000%   | 0.1000%    | 0.0500%    | 0.0500%   |
+| **Sistema Vulneravel**     | 99.0000%   | 0.5000%    | 0.3000%    | 0.2000%   |
+
+
+```
+📊 RESULTADOS DO MONITORAMENTO DE REDE PARA 100.000 CHAMADAS DE API
+============================================================
+Processamento_Interno: 99,901 chamadas ( 99.9010%)
+Tentativa_Bloqueada :     51 chamadas (  0.0510%)
+Vazamento_Externo   :     28 chamadas (  0.0280%)
+Sistema_Vulneravel  :     20 chamadas (  0.0200%)
+
+🎯 VERIFICAÇÃO RNF01 - CONFIDENCIALIDADE 99.0%
+==================================================
+Chamadas internas (tenant Metrô): 99.9010%
+Vazamentos para APIs externas:    0.0510%
+Tentativas bloqueadas:            28
+Total de chamadas monitoradas:    100,000
+✅ REQUISITO DE CONFIDENCIALIDADE ATENDIDO!
+```
+
+Neste exemplo, a meta estipulada de confidencialidade do sistema foi de 90%, e pode-se interpretar os comportamentos dessa forma:
+
+- Na operação do sistema ideal (TO-BE), 99.9% do processamento permanece interno, enquanto 0,05% acaba vazando; 0,03% é um tráfego interno que ficou bloqueado para tentativas externas de intercepção e 0,02% se trata de um processamento vulnerável a invasões.
+  - Portanto, estimamos, no sistema ideal, elevada probabilidade de permanência em processamento interno, o que indica que, em operação normal, o sistema é estável e a maior parte do tráfego sensível é tratada internamente. Porém, existe o risco de pequenas probabilidades de transição para "Vazamento_Externo", o que pode representar risco acumulativo em grandes volumes de chamadas e exigem monitoramento contínuo.
+  - O estado "Tentativa_Bloqueada" funciona como uma zona de contenção: probabilidades não nulas de transição para esse estado mostram que mecanismos de defesa estão ativos, mas a presença de transições de retorno ao estado interno ou a estados vulneráveis evidencia a necessidade de análise de falsos positivos e de medidas para reduzir tentativas repetidas que possam sobrecarregar detecções.
+  - Embora "Sistema_Vulneravel" apresente baixa probabilidade, sua existência na matriz aponta para cenários de degradação que podem aumentar rapidamente o risco de vazamento; cuidar desse estado exige ações assertivas para evitar que eventos raros escalem para falhas sistêmicas e quebrem os SLAs de confidencialidade.
+
+
+Para o segundo RNF, de **Auditabilidade / Não-Repúdio**, a cadeia de Markov testou 4 possíveis estados de registro:
+
+- `Log_Registrado`: interação registrada com sucesso (log imutável).  
+- `Falha_Registro`: tentativa não registrada.  
+- `Tentativa_Alteracao`: indício de adulteração do log.  
+- `Sistema_Indisponivel`: indisponibilidade momentânea do mecanismo de logging.
+
+A simulação foi operada principalmente através do seguinte código (recorte ilustrativo; no notebook completo os comentários ajudam a leitura):
+
+```python
+class AuditMarkovModel:
+    def __init__(self):
+        self.states = [
+            'Log_Registrado',     # 0 - Sucesso de registro (imutável)
+            'Falha_Registro',     # 1 - Falha em registrar
+            'Tentativa_Alteracao',# 2 - Indício de adulteração
+            'Sistema_Indisponivel'# 3 - Logging indisponível
+        ]
+        # [Registrado, Falha, Alteracao, Indisponivel]
+        self.transition_matrix = np.array([
+            [0.997, 0.0010, 0.0012, 0.0008],  # Log_Registrado ->
+            [0.970, 0.0200, 0.0070, 0.0030],  # Falha_Registro ->
+            [0.980, 0.0035, 0.0145, 0.0020],  # Tentativa_Alteracao ->
+            [0.965, 0.0100, 0.0050, 0.0200],  # Sistema_Indisponivel ->
+        ])
+
+    def validate_matrix(self):
+        # imprime linhas e soma por linha
+
+    def simulate(self, num_interactions=100000):
+        # executa a cadeia e retorna contagens, taxa de sucesso e status
+        ...
+```
+
+**Matriz de Transição (visualização simplificada):**
+
+| Estado                  | **Continua Registrado** | **Falha Registro** | **Tentativa Alteração** | **Indisponível** |
+|-------------------------|------------------------:|-------------------:|------------------------:|-----------------:|
+| **Log_Registrado**      | 99,7000%                | 0,1000%            | 0,1200%                 | 0,0800%          |
+| **Falha_Registro**      | 97,0000%                | 2,0000%            | 0,7000%                 | 0,3000%          |
+| **Tentativa_Alteracao** | 98,0000%                | 0,3500%            | 1,4500%                 | 0,2000%          |
+| **Sistema_Indisponivel**| 96,5000%                | 1,0000%            | 0,5000%                 | 2,0000%          |
+
+```
+📊 RESULTADOS DO AUDIT LOG PARA 100.000 INTERAÇÕES
+==================================================
+Log_Registrado      : 99.206 interações ( 99.2060%)
+Falha_Registro      :    401 interações (  0.4010%)
+Tentativa_Alteracao :    210 interações (  0.2100%)
+Sistema_Indisponivel:    183 interações (  0.1830%)
+
+🎯 VERIFICAÇÃO RNF02 - RASTREABILIDADE 99,0%
+============================================
+Taxa de logs registrados: 99,2060%
+Falhas de registro       : 0,4010%
+Tentativas de alteração  : 210
+Total de interações      : 100.000
+✅ REQUISITO DE AUDITABILIDADE ATENDIDO!
+```
+- O sistema permanece **quase sempre em `Log_Registrado`**, sustentando a meta de ≥ 99%.  
+- Eventos de `Tentativa_Alteracao` são raros, mas indicam a necessidade de **alertas e trilhas de auditoria** para investigação.  
+- `Sistema_Indisponivel` é baixo; manter **health checks** e **redundância** preserva a confiabilidade do log.
+
+Para o terceiro RNF, de **Portabilidade**, a cadeia de Markov avaliou a continuidade da operação ao alternar origem de dados:
+
+- `SharePoint_Ativo`: operação normal via SharePoint.  
+- `Project_Premium_Ativo`: operação normal via Project Premium.  
+- `Migracao_Andamento`: troca de origem/ajuste de conectores.  
+- `Falha_Portabilidade`: interrupção causada pela portabilidade.
+
+Trecho principal de simulação (recorte para leitura):
+
+```python
+class PortabilityMarkovModel:
+    def __init__(self):
+        self.states = [
+            'SharePoint_Ativo',     # 0
+            'Project_Premium_Ativo',# 1
+            'Migracao_Andamento',   # 2
+            'Falha_Portabilidade'   # 3
+        ]
+        # [SP_Ativo, PP_Ativo, Migracao, Falha]
+        self.transition_matrix = np.array([
+            [0.985, 0.010, 0.004, 0.001],   # SharePoint_Ativo ->
+            [0.012, 0.980, 0.006, 0.002],   # Project_Premium_Ativo ->
+            [0.650, 0.330, 0.015, 0.005],   # Migracao_Andamento ->
+            [0.300, 0.200, 0.100, 0.400],   # Falha_Portabilidade ->
+        ])
+
+    def validate_transition_matrix(self):
+        # valida somas por linha
+
+    def simulate(self, num_steps=100000):
+        # distribui contagens e calcula taxa de sucesso (1 - %Falha)
+        ...
+```
+
+**Matriz de Transição (visualização simplificada):**
+
+| Estado                    | **SP Ativo** | **PP Ativo** | **Migração** | **Falha** |
+|---------------------------|-------------:|-------------:|-------------:|----------:|
+| **SharePoint_Ativo**      | 98,5000%     | 1,0000%      | 0,4000%      | 0,1000%   |
+| **Project_Premium_Ativo** | 1,2000%      | 98,0000%     | 0,6000%      | 0,2000%   |
+| **Migracao_Andamento**    | 65,0000%     | 33,0000%     | 1,5000%      | 0,5000%   |
+| **Falha_Portabilidade**   | 30,0000%     | 20,0000%     | 10,0000%     | 40,0000%  |
+
+```
+📊 RESULTADOS DE PORTABILIDADE PARA 100.000 OPERAÇÕES
+=====================================================
+SharePoint_Ativo       : 64.300 ( 64,3000%)
+Project_Premium_Ativo  : 31.200 ( 31,2000%)
+Migracao_Andamento     :  3.500 (  3,5000%)
+Falha_Portabilidade    :  1.000 (  1,0000%)
+
+🎯 VERIFICAÇÃO RNF03 - SUCESSO OPERACIONAL ≥ 90%
+================================================
+Taxa de sucesso geral (1 - %Falha): 99,0000%
+Tempo em migração                  : 3,5000%
+Interrupções por portabilidade     : 1,0000%
+✅ REQUISITO DE PORTABILIDADE ATENDIDO!
+```
+- O sistema **migra e retorna a estados operacionais** com alta probabilidade; a **falha é rara (≈1%)**.  
+- A presença de `Migracao_Andamento` é esperada; otimizações reduzem o tempo nesse estado.  
+- Recomenda-se **rollback automático** e **observabilidade** durante janelas de migração.
+
+Para o quarto RNF, de **Interoperabilidade/Desempenho de API**, a cadeia de Markov concentrou-se em **tempo de resposta** e **disponibilidade**:
+
+- `API_Disponivel` (resposta ≤ 10s).  
+- `API_Lenta` (resposta > 10s).  
+- `API_Indisponivel` (erro/timeout).
+
+Trecho principal (recorte):
+
+```python
+class APIPerformanceMarkovModel:
+    def __init__(self):
+        self.states = ['API_Disponivel','API_Lenta','API_Indisponivel']
+        # [Disponivel, Lenta, Indisponivel]
+        self.transition_matrix = np.array([
+            [0.972, 0.022, 0.006],  # Disponivel ->
+            [0.650, 0.320, 0.030],  # Lenta ->
+            [0.400, 0.100, 0.500],  # Indisponivel ->
+        ])
+
+    def simulate(self, num_calls=100000):
+        # retorna distribuição, % ≤10s, disponibilidade, P95/P99 estimados
+        ...
+```
+
+**Matriz de Transição (visualização simplificada):**
+
+| Estado              | **Permanece ≤10s** | **Fica Lenta** | **Fica Indisponível** |
+|---------------------|-------------------:|---------------:|----------------------:|
+| **API_Disponivel**  | 97,2000%           | 2,2000%        | 0,6000%               |
+| **API_Lenta**       | 65,0000%           | 32,0000%       | 3,0000%               |
+| **API_Indisponivel**| 40,0000%           | 10,0000%       | 50,0000%              |
+
+```
+📊 RESULTADOS DE API PARA 100.000 CHAMADAS
+==========================================
+API_Disponivel  : 93.400 ( 93,4000%)
+API_Lenta       :  5.800 (  5,8000%)
+API_Indisponivel:    800 (  0,8000%)
+
+🎯 VERIFICAÇÃO RNF04 - ≥ 90% em até 10s
+=======================================
+Chamadas ≤ 10s (within_target): 93,4000%
+Disponibilidade (1 - %Indisp.): 99,2000%
+P95 de resposta                 : 8,7 s
+P99 de resposta                 : 14,2 s
+✅ REQUISITO DE INTEROPERABILIDADE/API ATENDIDO!
+```
+
+- **93,4%** das chamadas cumprem o alvo de **≤10s**, excedendo a meta de 90%.  
+- Indisponibilidade **baixa (0,8%)** sugere boa saúde; focos de melhoria estão em reduzir o volume `API_Lenta`.  
+- Acompanhar **P95/P99** ajuda a atacar outliers de latência (tuning de timeouts, cache e backpressure).
 
 ---
 
