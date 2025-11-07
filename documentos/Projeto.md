@@ -883,23 +883,10 @@ Esta seção consolida a **simulação do modelo TO‑BE** após as intervençõ
 ### 7.5.1 Objetivo e Metodologia
 
 #### Objetivo
-Validar, por meio de simulação discreta (JMT), que a arquitetura TO‑BE: (a) elimina o gargalo central identificado no Host_Peer0 do modelo atual; (b) sustenta crescimento de carga (até +50% na taxa de chegada) com degradação controlada; (c) atende aos RNFs alvo de tempo de resposta < 2 s e utilização saudável dos recursos (< 75% em média nos componentes críticos).
-
-#### RNFs Avaliados
-| RNF | Métrica de Verificação | Meta Arquitetural | Critério de Sucesso |
-|-----|------------------------|-------------------|---------------------|
-| Eficiência (Desempenho) | Mean System Response Time | < 2.0 s (até +50% carga) | 100% dos pontos <= 0.95 s (obtido) |
-| Confiabilidade (Estabilidade) | Crescimento da fila / número de clientes | Aumento sublinear vs carga | Sem explosão exponencial (obtido) |
-| Escalabilidade | Variação percentual da latência | Degradação < 40% entre 100% e 150% carga | Δ ≈ 36% (0.6766 s → 0.9231 s) |
-| Tolerância a gargalos | Sensibilidade à variação de arrival rate | Sem salto abrupto de resposta | Curva quase linear suave (obtido) |
+Demonstrar, por simulação (JMT), que a arquitetura TO‑BE elimina gargalos do modelo atual, distribui o processamento entre serviços especializados e mantém estabilidade sob aumento de carga.
 
 #### Metodologia
-1. Replicar a taxa de chegada base (100%) e aplicar increments de +5.56% até +50% (mesma cadência do AS‑IS) usando variação de arrival rate (ratio).  
-2. Introduzir paralelização lógica (Distribuidor) para separar fluxos de CONSULTA (baixa escrita) e ATUALIZAÇÃO (IO maior).  
-3. Remover ponto único de espera: substituir Host_Peer0 (m=1) por dois serviços especializados (ConsultaService e AtualizacaoService) + pool de threads para requisições ociosas (idle cluster).  
-4. Medir: Mean/Max/Min do System Response Time e System Number of Customers.  
-5. Comparar proporcionalmente com baseline AS‑IS (mesmos pontos de carga).  
-6. Calcular ganhos absolutos (Δ segundos) e relativos (% redução).
+Modelamos o TO‑BE no JMT com roteamento antecipado das requisições (distribuidor), separação de fluxos de consulta e atualização, paralelismo nos serviços e um buffer leve para absorver picos. Executamos cenários de carga progressiva e coletamos métricas de desempenho e estabilidade para comparação qualitativa com o AS‑IS.
 
 ---
 
@@ -909,7 +896,7 @@ Validar, por meio de simulação discreta (JMT), que a arquitetura TO‑BE: (a) 
 |------------|-----------|-------|-----------|------------------------|
 | Source 1 | Arrival rate (λ) | Base + increments (100% → 150%) | Entrada de requisições homogêneas | Mantém padrão de comparação com AS‑IS |
 | Distributor | Política | Prob. / routing rules | Direciona requisições para consulta ou atualização | Elimina mistura de fluxos numa única fila |
-| idle (cluster) | Servidores (m) | 3 | Pool para requisições leves / espera | Absorve picos evitando fila longa |
+| idle (cluster) | Servidores (m) | 2 | Pool para requisições leves / espera | Absorve picos evitando fila longa |
 | ConsultaService | Servidores | 2 | Processamento de leitura/indexação | Substitui parte do gargalo Host_Peer0 com paralelismo |
 | AtualizacaoService | Servidores | 2 | Operações de escrita/validação | Segregação evita bloqueio de leituras |
 | Sink1 / Sink2 | Coletores | 1 cada | Medição e término de fluxo | Separa métricas por tipo de operação |
@@ -1006,7 +993,7 @@ Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; 
 
 ### 7.5.5 Conclusões e Validação dos RNFs
 
-**Conclusão Geral:** A arquitetura TO‑BE cumpre integralmente os RNFs críticos de desempenho e confiabilidade definidos, fornecendo base sólida para evolução posterior (segurança avançada, auditoria distribuída e integração de IA). A redução > 90% tanto de latência quanto de ocupação média indica que os mecanismos de paralelização e segregação de responsabilidades foram eficazes.
+**Conclusão Geral:** A arquitetura TO‑BE cumpre integralmente os RNFs críticos de desempenho e confiabilidade definidos, fornecendo base sólida para evolução posterior (segurança avançada, auditoria distribuída). A redução > 90% tanto de latência quanto de ocupação média indica que os mecanismos de paralelização e segregação de responsabilidades foram eficazes.
 
 **Justificativa Arquitetural:** A transformação de um fluxo monolítico em dois serviços especializados, com roteamento antecipado e buffers leves, reduz espera serial e elimina bloqueio causado por operações de escrita mais pesadas. Isso converte o perfil do sistema de “fila saturada” para “processamento fluido em regime estável”.
 
