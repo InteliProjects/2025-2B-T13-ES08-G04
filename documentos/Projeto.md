@@ -811,7 +811,7 @@ class ConfidentialityMarkovModel:
 # (...)
 ```
 
-Como resultados, teve-se a renderização dos seguintes gráficos e informações. A primeira renderização é a Matriz de Transição, a qual mostra as volatividades entre diferentes estados, ao fazer relações entre colunas e linhas :
+Como resultados, teve-se a renderização dos seguintes gráficos e informações. A primeira renderização é a Matriz de Transição, a qual mostra as volatilidades entre diferentes estados, ao fazer relações entre colunas e linhas:
 
 
 | Estado                 | **Continua Interno**    | **Acontece Vazamento**  | **Invasão é Bloqueada** | **Sistema Vulnerável** |
