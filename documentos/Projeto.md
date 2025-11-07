@@ -116,7 +116,7 @@
 - **Não‑repúdio** — garantia de que uma ação/registro não pode ser negada pelo seu autor (vinculada a logs imutáveis).
 - **MTI / Métricas Operacionais** — indicadores usados para medir desempenho, esforço e qualidade (ex.: tempo de geração de relatório, redução de esforço manual).
 
-## 1.2 Contexto do Megócio e Motivação
+## 1.2 Contexto do negócio e Motivação
 
 A Companhia do Metropolitano de São Paulo (Metrô‑SP) possui um PMO corporativo maduro que gerencia portfólios e projetos em grande escala, porém depende de processos manuais e de ferramentas em silos (SharePoint, Miro, planilhas) que aumentam esforço operacional, risco de inconsistência e retrabalho. Há oportunidade clara para evoluir essa base com mecanismos de automação e agentes de IA que reduzam tarefas repetitivas, melhorem a qualidade dos dados e apoiem a tomada de decisão. Antes de qualquer implementação funcional, é necessário avaliar a “saúde” arquitetural do ambiente, identificar lacunas tecnológicas e propor uma arquitetura segura, auditável e escalável que permita a integração controlada de agentes de IA sem comprometer confidencialidade, conformidade e rastreabilidade.
 
