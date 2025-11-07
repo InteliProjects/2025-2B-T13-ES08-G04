@@ -839,7 +839,7 @@ Total de chamadas monitoradas:    100,000
 ✅ REQUISITO DE CONFIDENCIALIDADE ATENDIDO!
 ```
 
-Neste exemplo, a meta estipulada de confidencialidade do sistema foi de 90%, e pode-se interpretar os comportamentos dessa forma:
+Neste exemplo, a meta estipulada de confidencialidade do sistema foi de 99%, e pode-se interpretar os comportamentos dessa forma:
 
 - Na operação do sistema ideal (TO-BE), 99.9% do processamento permanece interno, enquanto 0,05% acaba vazando; 0,03% é um tráfego interno que ficou bloqueado para tentativas externas de intercepção e 0,02% se trata de um processamento vulnerável a invasões.
   - Portanto, estimamos, no sistema ideal, elevada probabilidade de permanência em processamento interno, o que indica que, em operação normal, o sistema é estável e a maior parte do tráfego sensível é tratada internamente. Porém, existe o risco de pequenas probabilidades de transição para "Vazamento_Externo", o que pode representar risco acumulativo em grandes volumes de chamadas e exigem monitoramento contínuo.
