@@ -695,8 +695,6 @@ _(Apresente uma análise integrada das causas das vulnerabilidades encontradas e
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
-# 6. Especificação da Solução Técnica do Sistema Novo
-
 Nesta seção, busca-se realizar uma análise dos Requisitos Não Funcionais (RNFs) fundamentada em simulações reais de cenários, identificando possíveis lacunas, riscos e vulnerabilidades em suas operações. Recapitulando, os RNFs foram elencados para mitigar os pontos de atenção identificados nos fluxos arquiteturais AS‑IS — vazamento de dados, falta de rastreabilidade, acoplamento a fontes heterogêneas e dificuldades de integração — e servem como critérios de aceitação para a solução TO‑BE. Entretanto, em razão da falta de dados para metrificação das operações da arquitetura atual do metrô, além da fase inicial de projeção de uma arquitetura futura, tem-se como significativa possibilidade os próprios requisitos elencados conterem métricas insuficientes ou estratégias incompatíveis com a operação real do metrô; por isso, faremos a análise deles utilizando Modelos de Markov, definindo métricas coerentes com a arquitetura atual do metrô e metas realistas para a arquitetura nova. Os Modelos de Markov permitirão modelar transições entre estados operacionais (por exemplo: normal, degradação, falha, recuperação) e, no caso deste trabalho, estimar probabilidades de ocorrência em cada estado (Rodrigues, 2001). 
 
 Os requisitos foram testados pela Cadeia de Markov através de células de código no *Google Colab*, através do seguinte link: [https://colab.research.google.com/drive/14R2JdhA1JZTTJOfoY3SG3wWkdig_JDUC?usp=sharing](https://colab.research.google.com/drive/14R2JdhA1JZTTJOfoY3SG3wWkdig_JDUC?usp=sharing).
