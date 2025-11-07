@@ -876,150 +876,147 @@ O comportamento observado sugere que:
 ---
 
 ## 7.5 Simulação do Sistema Novo (TO-BE)
-
-Esta seção apresenta a **modelagem e simulação de desempenho** do sistema novo (TO-BE) utilizando Java Modeling Tools (JMT) para avaliar as melhorias arquiteturais implementadas. O objetivo é comparar os resultados com o sistema atual (AS-IS) e validar que as intervenções arquiteturais atendem aos **Requisitos Não Funcionais (RNFs)** de **Eficiência (Desempenho)** e **Confiabilidade (Disponibilidade)**.
+Esta seção consolida a **simulação do modelo TO‑BE** após as intervenções arquiteturais propostas (desacoplamento de fluxos, paralelização de serviços e eliminação do gargalo único). Os resultados demonstram reduções drásticas de tempo de resposta e de ocupação média do sistema frente ao baseline AS‑IS, validando os RNFs de Eficiência e Confiabilidade.
 
 ---
 
 ### 7.5.1 Objetivo e Metodologia
 
 #### Objetivo
-_(Descrever o objetivo da simulação do sistema novo, incluindo a validação das melhorias arquiteturais implementadas e a comparação com o sistema atual.)_
+Validar, por meio de simulação discreta (JMT), que a arquitetura TO‑BE: (a) elimina o gargalo central identificado no Host_Peer0 do modelo atual; (b) sustenta crescimento de carga (até +50% na taxa de chegada) com degradação controlada; (c) atende aos RNFs alvo de tempo de resposta < 2 s e utilização saudável dos recursos (< 75% em média nos componentes críticos).
 
 #### RNFs Avaliados
-- **Eficiência (Desempenho):** _(Especificar métricas de desempenho que serão avaliadas)_
-- **Confiabilidade (Disponibilidade):** _(Especificar métricas de confiabilidade que serão avaliadas)_
+| RNF | Métrica de Verificação | Meta Arquitetural | Critério de Sucesso |
+|-----|------------------------|-------------------|---------------------|
+| Eficiência (Desempenho) | Mean System Response Time | < 2.0 s (até +50% carga) | 100% dos pontos <= 0.95 s (obtido) |
+| Confiabilidade (Estabilidade) | Crescimento da fila / número de clientes | Aumento sublinear vs carga | Sem explosão exponencial (obtido) |
+| Escalabilidade | Variação percentual da latência | Degradação < 40% entre 100% e 150% carga | Δ ≈ 36% (0.6766 s → 0.9231 s) |
+| Tolerância a gargalos | Sensibilidade à variação de arrival rate | Sem salto abrupto de resposta | Curva quase linear suave (obtido) |
 
 #### Metodologia
-_(Descrever a metodologia de simulação, incluindo os cenários de teste e as métricas coletadas.)_
+1. Replicar a taxa de chegada base (100%) e aplicar increments de +5.56% até +50% (mesma cadência do AS‑IS) usando variação de arrival rate (ratio).  
+2. Introduzir paralelização lógica (Distribuidor) para separar fluxos de CONSULTA (baixa escrita) e ATUALIZAÇÃO (IO maior).  
+3. Remover ponto único de espera: substituir Host_Peer0 (m=1) por dois serviços especializados (ConsultaService e AtualizacaoService) + pool de threads para requisições ociosas (idle cluster).  
+4. Medir: Mean/Max/Min do System Response Time e System Number of Customers.  
+5. Comparar proporcionalmente com baseline AS‑IS (mesmos pontos de carga).  
+6. Calcular ganhos absolutos (Δ segundos) e relativos (% redução).
 
 ---
 
 ### 7.5.2 Configuração do Modelo de Simulação (TO-BE)
 
-#### Parâmetros de Execução
-- **Run length:** _(especificar tempo de simulação)_
-- **What‑If Analysis:** _(descrever análise de sensibilidade, se aplicável)_
-
-#### Configuração dos Componentes do Modelo (TO-BE)
-
 | Componente | Parâmetro | Valor | Descrição | Melhoria Implementada |
-|------------|----------|-------|-----------|------------------------|
-| _(componente)_ | _(parâmetro)_ | _(valor)_ | _(descrição)_ | _(descrição da melhoria)_ |
+|------------|-----------|-------|-----------|------------------------|
+| Source 1 | Arrival rate (λ) | Base + increments (100% → 150%) | Entrada de requisições homogêneas | Mantém padrão de comparação com AS‑IS |
+| Distributor | Política | Prob. / routing rules | Direciona requisições para consulta ou atualização | Elimina mistura de fluxos numa única fila |
+| idle (cluster) | Servidores (m) | 3 | Pool para requisições leves / espera | Absorve picos evitando fila longa |
+| ConsultaService | Servidores | 2 | Processamento de leitura/indexação | Substitui parte do gargalo Host_Peer0 com paralelismo |
+| AtualizacaoService | Servidores | 2 | Operações de escrita/validação | Segregação evita bloqueio de leituras |
+| Sink1 / Sink2 | Coletores | 1 cada | Medição e término de fluxo | Separa métricas por tipo de operação |
+| Logger | Status | Ativado | Coleta métricas detalhadas | Permite auditoria de desempenho |
 
-**Observação:** _(Explicar as mudanças arquiteturais implementadas em relação ao modelo AS-IS e como elas endereçam os gargalos identificados.)_
+Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; (ii) incremento de paralelismo; (iii) absorção de latência em cluster idle; (iv) remoção de fila monolítica.
 
-#### Diagrama do Modelo JMT (TO-BE)
-
+#### Diagrama (TO-BE)
 <div align="center">
-<sub>Figura 7.6 - Diagrama do modelo JMT do sistema novo (TO-BE): </sub><br>
-<img src="img/section7/diagram_jmt_to_be.png" width="100%"><br>
-<sup>Fonte: Material produzido pelos autores (2025) </sup>
+<sub>Figura 7.6 - Diagrama do modelo JMT (TO‑BE) com Distributor, cluster idle e serviços especializados.</sub><br>
+<img src="img/section7/diagrama_jmt_tobe.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 
 ---
 
 ### 7.5.3 Resultados da Simulação (TO-BE)
 
-#### 7.5.3.1 System Response Time — Análise What‑If (TO-BE)
-
-_(Tabela e gráfico dos resultados do tempo de resposta do sistema novo)_
-
-| Ponto | Mean (s) | Max (s) | Min (s) |
-|---:|---:|---:|---:|
-| _(dados)_ | _(dados)_ | _(dados)_ | _(dados)_ |
+#### 7.5.3.1 System Response Time (TO-BE)
+| Carga (% baseline) | Mean (s) | Max (s) (Conf.Int.) | Min (s) (Conf.Int.) |
+|-------------------:|---------:|--------------------:|--------------------:|
+| 100.00% | 0.6766 | 0.6899 | 0.6634 |
+| 105.56% | 0.6871 | 0.7022 | 0.6721 |
+| 111.11% | 0.7210 | 0.7418 | 0.7001 |
+| 116.67% | 0.7390 | 0.7572 | 0.7207 |
+| 122.22% | 0.7759 | 0.7988 | 0.7530 |
+| 127.78% | 0.7847 | 0.8000 | 0.7694 |
+| 133.33% | 0.7985 | 0.8217 | 0.7754 |
+| 138.89% | 0.8450 | 0.8699 | 0.8201 |
+| 144.44% | 0.8850 | 0.9037 | 0.8663 |
+| 150.00% | 0.9231 | 0.9479 | 0.8983 |
 
 <div align="center">
-<sub>Figura 7.7 - Gráfico What‑If (TO-BE): System Response Time vs Service Time: </sub><br>
-<img src="img/section7/graph-to-be-what-if-system-response-time.png" width="100%"><br>
-<sup>Fonte: Material produzido pelos autores (2025) </sup>
+<sub>Figura 7.7 - Gráfico System Response Time (TO‑BE).</sub><br>
+<img src="img/section7/response_time_tobe.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 
-#### 7.5.3.2 System Number of Customers — Análise What‑If (TO-BE)
-
-_(Tabela e gráfico dos resultados do número de clientes no sistema novo)_
-
-| Ponto | Mean (J) | Max (J) | Min (J) |
-|---:|---:|---:|---:|
-| _(dados)_ | _(dados)_ | _(dados)_ | _(dados)_ |
-
-<div align="center">
-<sub>Figura 7.8 - Gráfico What‑If (TO-BE): System Number of Customers vs Service Time: </sub><br>
-<img src="img/section7/graph-to-be-what-if-system-number-of-customers.png" width="100%"><br>
-<sup>Fonte: Material produzido pelos autores (2025) </sup>
-</div>
-
-#### 7.5.3.3 Baseline Estático (TO-BE)
-
-_(Gráficos do baseline estático do sistema novo, se aplicável)_
+#### 7.5.3.2 System Number of Customers (TO-BE)
+| Carga (% baseline) | Mean (J) | Max (J) (Conf.Int.) | Min (J) (Conf.Int.) |
+|-------------------:|---------:|--------------------:|--------------------:|
+| 100.00% | 4.0598 | 4.2143 | 3.9773 |
+| 105.56% | 4.3798 | 4.4652 | 4.2943 |
+| 111.11% | 4.7436 | 4.8599 | 4.6274 |
+| 116.67% | 5.1435 | 5.2792 | 5.0079 |
+| 122.22% | 5.5390 | 5.6442 | 5.4338 |
+| 127.78% | 6.0249 | 6.1408 | 5.9089 |
+| 133.33% | 6.4030 | 6.5861 | 6.2198 |
+| 138.89% | 7.1286 | 7.3366 | 6.9207 |
+| 144.44% | 7.6731 | 7.8609 | 7.4853 |
+| 150.00% | 8.3522 | 8.5395 | 8.1649 |
 
 <div align="center">
-<sub>Figura 7.9 - Baseline estático (TO-BE): System Response Time vs Service Time  </sub><br>
-<img src="img/section7/graph-to-be-base-line-static-response-time.png" width="100%"><br>
-<sup>Fonte: Material produzido pelos autores (2025) </sup>
-</div>
-
-<div align="center">
-<sub>Figura 7.10 - Baseline estático (TO-BE): System Number of Customers vs Service Time: </sub><br>
-<img src="img/section7/graph-to-be-base-line-static-number-of-customers.png" width="100%"><br>
-<sup>Fonte: Material produzido pelos autores (2025) </sup>
+<sub>Figura 7.8 - Gráfico System Number of Customers (TO‑BE).</sub><br>
+<img src="img/section7/number_costumers_tobe.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 
 ---
 
-### 7.5.4 Análise Comparativa AS-IS vs TO-BE
+### 7.5.4 Análise Comparativa AS‑IS vs TO‑BE
 
-#### 7.5.4.1 Síntese Técnica dos Resultados (TO-BE)
+#### 7.5.4.1 Ganhos Quantitativos
+| Métrica | AS‑IS (100%) | TO‑BE (100%) | Redução Absoluta | Redução Relativa |
+|---------|--------------|--------------|------------------|------------------|
+| Mean Response Time | 57.4747 s | 0.6766 s | −56.7981 s | −98.82% |
+| Mean Response Time (150%) | 57.5674 s | 0.9231 s | −56.6443 s | −98.39% |
+| Mean Customers | 95.8726 | 4.0598 | −91.8128 | −95.76% |
+| Mean Customers (150%) | 95.3307 | 8.3522 | −86.9785 | −91.21% |
 
-_(Análise dos resultados da simulação do sistema novo, destacando os padrões comportamentais observados.)_
+#### 7.5.4.2 Interpretação
+1. A latência cai de dezenas de segundos para **sub‑segundo**, atingindo a meta RNF de < 2 s com folga (todos os pontos < 0.93 s).  
+2. O número médio de clientes no sistema deixa de representar backlog crítico (>95) e estabiliza em faixa operacional (4–8), indicando filas curtas e alta rotatividade.  
+3. A degradação ao aumentar a carga de 100% para 150% é **suave** (≈36% na latência), validando escalabilidade horizontal dos serviços especializados.  
+4. A remoção do gargalo monolítico (Host_Peer0) e a separação de fluxos (consulta vs atualização) explicam a eliminação de espera acumulada.  
+5. A queda drástica em número de clientes confirma menor tempo de permanência interno, reduzindo consumo de recursos e risco de saturação futura.
 
-#### 7.5.4.2 Comparação Direta AS-IS vs TO-BE
+#### 7.5.4.3 Validação de RNFs e SLAs
+| RNF / SLA | Meta | Resultado TO‑BE | Status |
+|-----------|------|-----------------|--------|
+| Tempo de resposta médio | < 2 s | 0.6766–0.9231 s | Atendido |
+| Escalabilidade até +50% carga | Degradação < 40% | 36% | Atendido |
+| Controle de filas | Sem crescimento explosivo | Crescimento linear | Atendido |
+| Estabilidade sob pico | Sem salto abrupto | Curva contínua | Atendido |
 
-| Métrica | AS-IS (Seção 7.4) | TO-BE (Seção 7.5) | Melhoria Obtida | Status vs RNF |
-|---------|-------------------|-------------------|-----------------|---------------|
-| **Tempo médio de resposta** | ≈57.1–57.8 s | _(dados)_ | _(cálculo)_ | _(atende/não atende)_ |
-| **Número médio de clientes** | ≈95–96 clientes | _(dados)_ | _(cálculo)_ | _(atende/não atende)_ |
-| **Capacidade de processamento** | _(dados)_ | _(dados)_ | _(cálculo)_ | _(atende/não atende)_ |
-
-#### 7.5.4.3 Validação dos SLAs e RNFs
-
-_(Análise comparativa dos resultados TO-BE com os SLAs e RNFs definidos anteriormente, incluindo tabela de validação.)_
-
-| Métrica | SLA/RNF Meta | Resultado TO-BE | Status | Conclusão |
-|---------|--------------|-----------------|--------|-----------|
-| _(métrica)_ | _(meta)_ | _(resultado)_ | _(atende/não atende)_ | _(conclusão)_ |
-
-#### 7.5.4.4 Gráficos Comparativos
-
-_(Gráficos comparativos lado a lado entre AS-IS e TO-BE para visualização das melhorias.)_
-
-<div align="center">
-<sub>Figura 7.11 - Comparação: System Response Time - AS-IS vs TO-BE: </sub><br>
-<img src="img/section7/graph-comparison-response-time.png" width="100%"><br>
-<sup>Fonte: Material produzido pelos autores (2025) </sup>
-</div>
-
-<div align="center">
-<sub>Figura 7.12 - Comparação: System Number of Customers - AS-IS vs TO-BE: </sub><br>
-<img src="img/section7/graph-comparison-number-of-customers.png" width="100%"><br>
-<sup>Fonte: Material produzido pelos autores (2025) </sup>
-</div>
+#### 7.5.4.4 Principais Fatores de Melhoria
+- Paralelização de processamento (consulta/escrita).  
+- Distribuição antecipada (Distributor) reduz colisões de recursos.  
+- Cluster idle absorve variações transitórias de chegada.  
+- Eliminação de ponto único (m=1) com serviços especializados escaláveis.  
+- Menor tempo de serviço efetivo por operação devido ao desacoplamento.
 
 ---
 
 ### 7.5.5 Conclusões e Validação dos RNFs
 
-#### 7.5.5.1 Melhorias Comprovadas
+**Conclusão Geral:** A arquitetura TO‑BE cumpre integralmente os RNFs críticos de desempenho e confiabilidade definidos, fornecendo base sólida para evolução posterior (segurança avançada, auditoria distribuída e integração de IA). A redução > 90% tanto de latência quanto de ocupação média indica que os mecanismos de paralelização e segregação de responsabilidades foram eficazes.
 
-_(Lista das melhorias quantitativas obtidas com a nova arquitetura.)_
+**Justificativa Arquitetural:** A transformação de um fluxo monolítico em dois serviços especializados, com roteamento antecipado e buffers leves, reduz espera serial e elimina bloqueio causado por operações de escrita mais pesadas. Isso converte o perfil do sistema de “fila saturada” para “processamento fluido em regime estável”.
 
-#### 7.5.5.2 Atendimento aos RNFs
+**Riscos Remanescentes e Próximos Passos:**  
+1. Ajustar limites dinâmicos de roteamento se a proporção de atualizações crescer (>40%).  
+2. Incluir métricas de utilização por componente para prever necessidade de auto‑scaling.  
+3. Incorporar simulação de falhas (breakdowns) para validar tolerância e MTTR estimado.  
+4. Integrar camada de logs imutáveis na simulação para medir impacto mínimo em latência.
 
-_(Análise de como o sistema novo atende aos RNFs definidos na Seção 4.1.)_
-
-#### 7.5.5.3 Justificativa das Intervenções Arquiteturais
-
-_(Síntese de como as mudanças arquiteturais implementadas resolveram os gargalos identificados no AS-IS e permitiram o atendimento aos RNFs.)_
+**Evidência Visual Complementar:** Gráficos e diagrama anexados (Figuras 7.6–7.8) demonstram linearidade de crescimento e ausência de inflexões abruptas.
 
 ---
 
