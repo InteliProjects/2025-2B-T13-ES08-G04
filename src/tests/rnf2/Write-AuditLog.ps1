@@ -4,13 +4,13 @@ param(
   [Parameter(Mandatory=$false)][string]$Metadata
 )
 
-# Diretório e arquivo de log (append-only). Ajuste conforme necessidade.
-$logDir = Join-Path $PSScriptRoot "..\audit"
+# Diretório e arquivo de log (append-only).
+$logDir = Join-Path $PSScriptRoot "..\\rnf2\\audit"
 if(!(Test-Path $logDir)){ New-Item -ItemType Directory -Path $logDir | Out-Null }
 $logFile = Join-Path $logDir "audit-log.jsonl"
 $indexFile = Join-Path $logDir "audit-index.json"
 
-# Carrega último hash para encadeamento (blockchain-like simplificado)
+# Carrega último hash para encadeamento
 $prevHash = "GENESIS"
 if(Test-Path $indexFile){
   try {
