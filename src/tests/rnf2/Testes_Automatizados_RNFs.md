@@ -170,3 +170,95 @@ Saída esperada:
 - Tentativas de alteração detectadas: 1/1 (100%).
 
 Este teste materializa o template de RNF02 do `Quadro 4.1.1` e pode ser integrado ao fluxo de evidências em §11/§12 de `Projeto.md`.
+
+---
+
+## Apêndice B — Relatório Visual de Performance (RNF02)
+
+### A. Objetivo
+Exibir de forma visual no terminal as métricas de performance do RNF02: integridade HMAC, cobertura, distribuição de eventos por ação e por usuário.
+
+### B. Script de Relatório
+Localizado em `src/tests/rnf2/Show-RNF02Report.ps1`:
+- Analisa o log de auditoria (`audit-log.jsonl`)
+- Valida HMAC de cada entrada
+- Gera gráficos ASCII de barras para integridade e cobertura
+- Exibe distribuição de eventos por ação e por usuário
+- Determina status final: RNF02 atendido, adulteração detectada ou cobertura insuficiente
+
+### C. Execução Rápida
+
+#### Cenário 1: Gerar log limpo e visualizar relatório
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf2
+
+# Limpa log antigo e gera 5 eventos válidos
+Remove-Item audit -Recurse -Force -ErrorAction SilentlyContinue
+.\Write-AuditLog.ps1 -User "alice" -Action "consulta_projeto" -Metadata "projeto=Energia5"
+.\Write-AuditLog.ps1 -User "bob" -Action "gerar_relatorio" -Metadata "periodo=2025Q4"
+.\Write-AuditLog.ps1 -User "carol" -Action "sugerir_melhoria" -Metadata "tipo=risco"
+.\Write-AuditLog.ps1 -User "dave" -Action "aprovar_TAP" -Metadata "tapId=123"
+.\Write-AuditLog.ps1 -User "erin" -Action "atualizar_status" -Metadata "status=em_andamento"
+
+# Exibe relatório visual
+.\Show-RNF02Report.ps1
+```
+
+**Saída esperada:**
+
+<div align="center">
+<sub> Resultado do teste automatizado do requisito</sub><br>
+<img src="../../../documentos/img/resultados_rnf2.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+#### Cenário 2: Executar teste completo (validação + adulteração + relatório)
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf2
+
+# Executa teste automatizado completo
+.\Test-RNF02.ps1
+```
+
+Este comando:
+1. Limpa log anterior
+2. Grava 5 eventos válidos
+3. Verifica integridade (deve passar)
+4. Simula adulteração da 1ª linha
+5. Verifica integridade novamente (deve falhar e detectar adulteração)
+6. Confirma critério de aceite do RNF02
+
+#### Cenário 3: Apenas visualizar relatório de log existente
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf2
+.\Show-RNF02Report.ps1
+```
+
+### D. Interpretação das Métricas
+
+| Métrica | Valor | Significado |
+|---------|-------|-------------|
+| Integridade | 100% (verde) | Todos os eventos com HMAC válido; log íntegro |
+| Integridade | 80-99% (amarelo) | Adulteração parcial detectada; revisar eventos inválidos |
+| Integridade | <80% (vermelho) | Adulteração grave; log comprometido |
+| Cobertura | 100% (verde) | ≥5 eventos registrados (meta atingida) |
+| Cobertura | <100% (amarelo/vermelho) | Menos de 5 eventos; cobertura insuficiente |
+
+### E. Artifacts Gerados
+- `audit/audit-log.jsonl`: log append-only com eventos e HMAC
+- `audit/audit-index.json`: índice com último hash encadeado
+- Saída do relatório: métricas visuais no terminal
+
+### F. Integração com CI/CD (Futuro)
+Para automação em pipeline:
+```powershell
+# Executar teste e capturar exit code
+.\Test-RNF02.ps1
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "RNF02 falhou: teste não passou"
+    exit 1
+}
+
+# Gerar relatório e salvar em arquivo
+.\Show-RNF02Report.ps1 > rnf02-report.txt
+```
