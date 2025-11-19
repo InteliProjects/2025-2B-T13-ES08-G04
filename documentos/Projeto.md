@@ -2006,9 +2006,476 @@ Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; 
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
-_(Descreva brevemente a implementação prática das táticas e componentes arquiteturais definidos.)_
 
----
+Esta seção documenta como os mecanismos e componentes associados aos Requisitos Não Funcionais (RNFs) foram especificados, codificados e testados através de Cadeias de Markov. A abordagem segue TDD (Test-Driven Development), iniciando pela especificação de cenários e critérios de aceitação, seguida pela codificação dos componentes e pelos testes automatizados baseados em Cadeias de Markov.
+
+## 8.1. Especificação e Codificação dos Testes Não Funcionais dos Componentes (TDD)
+
+Uma maneira de delimitar casos de teste de um sistema de forma simplificada, acessibilizando o entendimento sobre os critérios de qualidade e de aceitação de funcionalidades de uma arquitetura, é a utilização da linguagem Gherkin. A seguir, tem-se a delimitação dos testes, por requisitos, nessa formatação.
+
+#### Funcionalidade: Confidencialidade no Processamento por IA
+**Como** administrador de segurança do Metrô
+**Eu quero** garantir que dados sensíveis sejam processados exclusivamente no tenant homologado
+**Para** prevenir vazamentos para serviços externos não aprovados
+
+- **Cenário**: Processamento seguro de dados sensíveis no tenant homologado
+- Dado que o sistema está configurado com monitoramento de rede ativo
+- E o firewall está bloqueando APIs externas não aprovadas
+- Quando são realizadas 100.000 chamadas de API com dados sensíveis
+- Então pelo menos 99% das chamadas devem ser processadas no tenant do Metrô
+- E nenhum dado sensível deve ser enviado para APIs externas não homologadas
+
+- **Cenário**: Detecção e bloqueio de tentativas de vazamento
+- Dado que o sistema está em estado vulnerável
+- Quando ocorre uma tentativa de acesso a API externa
+- Então o firewall deve bloquear a tentativa
+- E registrar a tentativa no relatório de segurança
+
+- **Cenário**: Validação de endpoints homologados
+- Dado que uma chamada de API é iniciada
+- Quando a chamada contém dados sensíveis
+- Então o destino deve ser exclusivamente "API_IA_METRO"
+- E não devem existir chamadas para "API_EXTERNA_OPENAI" ou "API_EXTERNA_GOOGLE"
+
+#### Funcionalidade: Rastreabilidade e não repúdio das operações de portfólio
+
+**Como** gestor de portfólio
+**Quero** que as ações relevantes sejam registradas em log imutável
+**Para** que eu possa rastrear e comprovar qualquer operação realizada
+
+- **Cenário**: Registro bem-sucedido de evento de auditoria
+- Dado que o sistema de auditoria está disponível
+- E o usuário "USUARIO_001" está autenticado
+- Quando o usuário realiza uma consulta de status do portfólio
+- Então um evento de auditoria deve ser registrado
+- E o estado do sistema de logs deve ser "Log_Registrado"
+
+- **Cenário**: Falha no registro de log
+- Dado que o sistema de auditoria está indisponível
+- Quando o usuário gera um relatório de projetos
+- Então o sistema deve identificar uma "Falha_Registro"
+- E o evento deve ser contabilizado para análise de confiabilidade
+
+- **Cenário**: Tentativa de alteração de log
+- Dado que existe um log registrado
+- E um agente malicioso tenta alterar o registro
+- Quando a tentativa de alteração é detectada
+- Então o estado deve ser "Tentativa_Alteracao"
+- E a tentativa deve ser registrada em log de segurança
+- E o log original deve permanecer imutável
+
+- **Cenário**: Verificação da meta de rastreabilidade
+- Dado que foram simuladas 100000 interações de auditoria
+- Quando o modelo de Markov calcula a taxa de logs registrados com sucesso
+- Então a taxa deve ser maior ou igual a 99%
+- E o status do RNF02 deve ser "ATENDIDO"
+
+
+#### Funcionalidade: Portabilidade entre Fontes de Dados
+- **Cenário**: Migração Transparente plataforma de dados de origem para outra
+- Dado que o sistema está configurado com a camada Anti-Corruption Layer
+- E a fonte de dados atual é SHAREPOINT_ONPREMISES
+- Quando é executada a migração para PROJECT_PREMIUM
+- E são realizadas 1000 operações de geração de relatório
+- Então pelo menos 900 operações devem ser bem-sucedidas
+- E o tempo médio de resposta deve ser inferior a 2 segundos
+- E o código-fonte principal não sofre alterações
+
+- **Cenário**: Consistência entre Fontes de Dados Múltiplas
+- Dado que o sistema suporta múltiplas fontes de dados
+- Quando são executados testes idênticos em SHAREPOINT e PROJECT_PREMIUM
+- Então os resultados dos relatórios devem ser consistentes em 95% dos casos
+- E a estrutura de dados normalizada deve ser idêntica
+- E as métricas de desempenho devem variar menos de 5%
+
+- **Cenário**: Resiliência a Mudanças de Estrutura
+- Dado que uma fonte de dados altera seu schema de dados
+- Quando a camada de abstração detecta a mudança
+- Então o sistema deve adaptar automaticamente em 95% dos casos
+- E as funcionalidades críticas devem permanecer operacionais
+- E os usuários não devem perceber a transição
+
+- **Cenário**: Validação de Agnosticismo do Core
+- Dado que o código core do sistema é versionado
+- Quando são alternadas as fontes de dados durante 24h
+- Então o hash do código core deve permanecer idêntico
+- E não devem ocorrer falhas por incompatibilidade de fonte
+
+### Funcionalidade: Rastreabilidade e não repúdio das operações de portfólio
+
+**Como** gestor de portfólio  
+**Quero** que as ações relevantes sejam registradas em log imutável  
+**Para** que eu possa rastrear e comprovar qualquer operação realizada  
+
+- **Cenário**: Registro bem-sucedido de evento de auditoria  
+- Dado que o sistema de auditoria está disponível  
+- E o usuário "USUARIO_001" está autenticado  
+- Quando o usuário realiza uma consulta de status do portfólio  
+- Então um evento de auditoria deve ser registrado  
+- E o estado do sistema de logs deve ser "Log_Registrado"  
+
+- **Cenário**: Falha no registro de log  
+- Dado que o sistema de auditoria está indisponível  
+- Quando o usuário gera um relatório de projetos  
+- Então o sistema deve identificar uma "Falha_Registro"  
+- E o evento deve ser contabilizado para análise de confiabilidade  
+
+- **Cenário**: Tentativa de alteração de log  
+- Dado que existe um log registrado  
+- E um agente malicioso tenta alterar o registro  
+- Quando a tentativa de alteração é detectada  
+- Então o estado deve ser "Tentativa_Alteracao"  
+- E a tentativa deve ser registrada em log de segurança  
+- E o log original deve permanecer imutável  
+
+- **Cenário**: Verificação da meta de rastreabilidade  
+- Dado que foram simuladas 100000 interações de auditoria  
+- Quando o modelo de Markov calcula a taxa de logs registrados com sucesso  
+- Então a taxa deve ser maior ou igual a 99%  
+- E o status do RNF02 deve ser "ATENDIDO"  
+
+## 8.2. User Stories relacionadas aos RNFs
+
+**RNF01 - User Story: Confidencialidade no Processamento por IA**
+
+**Como** administrador de segurança do Metrô
+**Eu preciso** que o sistema garanta que 99% dos dados sensíveis sejam processados exclusivamente no tenant homologado
+**Para que** os dados de projeto não sejam compartilhados com serviços externos não aprovados
+
+**Dados de Teste:**
+- Tipos de dados sensíveis: ORCAMENTO_PROJETO, DOCUMENTOS_CONTRATUAIS, DADOS_ESTRATEGICOS
+- Endpoints válidos: API_IA_METRO
+- Endpoints bloqueados: API_EXTERNA_OPENAI, API_EXTERNA_GOOGLE
+
+**Métrica de Sucesso:**
+- Taxa de processamento interno ≥ 99%
+
+
+```plantuml
+@startuml
+actor Gestor as G
+participant "Sistema de Auditoria" as SA
+participant "Repositório de Logs" as RL
+
+G -> SA: Realiza ação (consulta, relatório, alteração)
+activate SA
+SA -> RL: Registra evento no log
+activate RL
+RL --> SA: Confirmação de registro
+deactivate RL
+SA --> G: Confirmação de ação registrada
+deactivate SA
+
+alt Falha no registro
+   SA -> RL: Tentativa de registro
+   RL --> SA: Falha no registro
+   SA --> G: Notifica falha no registro
+end
+
+alt Tentativa de alteração de log
+   G -> SA: Solicita alteração de log
+   SA -> RL: Verifica integridade do log
+   RL --> SA: Detecta tentativa de alteração
+   SA --> G: Notifica tentativa de alteração bloqueada
+end
+@enduml
+```
+
+**RNF03 - User Story: Adaptação a Diferentes Fontes de Dados**
+
+**Como** administrador de sistemas do Metrô  
+**Eu preciso** que o sistema opere sem alterações no código-fonte principal quando a plataforma de dados for substituída  
+**Para que** possamos migrar entre diferentes fontes de dados (SharePoint, Project Premium, etc.) sem impactar a funcionalidade do chatbot  
+
+**Dados de Teste:**  
+- Fontes de dados: SHAREPOINT_ONPREMISES, PROJECT_PREMIUM, AZURE_DEVOPS  
+- Funcionalidades críticas: GERACAO_RELATORIO_STATUS, CONSULTA_CRONOGRAMA, EXTRACAO_METRICAS  
+- Camada de abstração: ANTI_CORRUPTION_LAYER  
+
+**Métrica de Sucesso:**  
+- Taxa de sucesso ≥ 90% em todas as fontes de dados sem alteração do core  
+
+
+**RNF04 - User Story: Consumo de dados via API**
+- **Como** analista de portfólio,  
+- **Quero** consumir dados de portfólio e indicadores via API em até 10 segundos,  
+- **Para que** dashboards externos sejam atualizados sem comprometer a experiência de uso.- US04 – Monitoramento da performance da API  
+- **Como** responsável técnico pela integração,  
+- **Quero** monitorar a porcentagem de chamadas da API que respondem em ≤ 10s,  
+- **Para** garantir que pelo menos 90% das requisições atendam à meta de desempenho.
+
+
+### 8.3. Dados de Entrada/Saída e Critérios de Aceitação
+
+#### RNF01 – Confiabilidade
+
+```json
+DADOS DE ENTRADA
+
+entradas_teste = {
+    "total_chamadas": 100000,
+    "dados_sensiveis": [
+        "ORCAMENTO_PROJETO",
+        "DOCUMENTOS_CONTRATUAIS", 
+        "DADOS_ESTRATEGICOS",
+        "INFORMACOES_PESSOAIS",
+        "RELATORIOS_CONFIDENCIAIS"
+    ],
+    "endpoints_monitorados": [
+        "API_IA_METRO",        # Homologado
+        "API_EXTERNA_OPENAI",  # Não aprovado
+        "API_EXTERNA_GOOGLE",  # Não aprovado
+        "BLOQUEIO_FIREWALL"    # Tentativa bloqueada
+    ],
+    "estados_sistema": [
+        "Processamento_Interno",
+        "Vazamento_Externo", 
+        "Tentativa_Bloqueada",
+        "Sistema_Vulneravel"
+    ]
+}
+
+
+
+DADOS DE SAÍDA 
+
+saidas_esperadas = {
+    "metricas_desempenho": {
+        "taxa_processamento_interno": "≥ 99.0%",
+        "vazamentos_externos": "0%",
+        "tentativas_bloqueadas": "≥ 0%",
+        "chamadas_vulneraveis": "≤ 1%"
+    },
+    "relatorio_seguranca": {
+        "status_rnf": "ATENDIDO",
+        "endpoints_acessados": {
+            "API_IA_METRO": "≥ 99%",
+            "API_EXTERNA_OPENAI": "0%", 
+            "API_EXTERNA_GOOGLE": "0%",
+            "BLOQUEIO_FIREWALL": "≤ 1%"
+        },
+        "alertas_seguranca": "Lista de tentativas bloqueadas"
+    }
+}
+```
+
+#### RNF02 – Rastreabilidade
+**DADOS DE ENTRADA**
+
+```json
+entradas_esperadas_rnf02 = {
+   "tipo_evento": ["consulta", "relatório", "sugestão", "acesso", "modificação"],
+   "usuario": "string",
+   "timestamp": "ISO 8601"
+}
+```
+
+**DADOS DE SAÍDA**
+
+```json
+saidas_esperadas_rnf02 = {
+   "metricas_auditoria": {
+      "taxa_sucesso_geral": "≥ 99.0%",
+      "falhas_registro": "≤ 1.0%",
+      "tentativas_alteracao": "≤ 0.5%",
+      "indisponibilidade_sistema": "≤ 0.5%"
+   },
+   "relatorio_auditoria": {
+      "status_rnf": "ATENDIDO",
+      "detalhamento_estados": {
+         "Log_Registrado": "≥ 99%",
+         "Falha_Registro": "≤ 1%",
+         "Tentativa_Alteracao": "≤ 0.5%",
+         "Sistema_Indisponivel": "≤ 0.5%"
+      },
+      "validacao_eventos": {
+         "CONSULTA": "REGISTRADO",
+         "RELATORIO": "REGISTRADO",
+         "MODIFICACAO": "REGISTRADO"
+      }
+   },
+   "avaliacao_sistema_logs": {
+      "integridade_registros": "100%",
+      "resiliencia_falhas": "≥ 99%",
+      "tempo_resposta_auditoria": "≤ 500ms"
+   }
+}
+```
+
+#### RNF03 – Performance
+```json
+DADOS DE ENTRADA
+
+entradas_teste_rnf03 = {
+    "total_testes_portabilidade": 1000,
+    "fontes_dados_suportadas": [
+        {
+            "id": "SHAREPOINT_ONPREMISES",
+            "tipo": "Plataforma Colaborativa",
+            "versao": "2019",
+            "mock_data": "dataset_sharepoint_mock.json"
+        },
+        {
+            "id": "PROJECT_PREMIUM", 
+            "tipo": "Gerenciamento Projetos",
+            "versao": "Online",
+            "mock_data": "dataset_project_mock.json"
+        },
+        {
+            "id": "AZURE_DEVOPS",
+            "tipo": "DevOps Platform",
+            "versao": "2024",
+            "mock_data": "dataset_azure_devops_mock.json"
+        }
+    ],
+    "funcionalidades_criticas": [
+        {
+            "nome": "GERACAO_RELATORIO_STATUS",
+            "complexidade": "ALTA",
+            "dependencias": ["PROJETOS", "TAREFAS", "PRAZOS"]
+        },
+        {
+            "nome": "CONSULTA_CRONOGRAMA",
+            "complexidade": "MEDIA", 
+            "dependencias": ["DATAS", "MARCOS", "DEPENDENCIAS"]
+        },
+        {
+            "nome": "EXTRACAO_METRICAS",
+            "complexidade": "ALTA",
+            "dependencias": ["METRICAS_DESEMPENHO", "INDICADORES_KPI"]
+        }
+    ],
+    "camada_abstracao": {
+        "nome": "ANTI_CORRUPTION_LAYER",
+        "componentes": [
+            "ADAPTADOR_DADOS",
+            "NORMALIZADOR_ESTRUTURA",
+            "TRADUTOR_METRICAS",
+            "VALIDADOR_CONSISTENCIA"
+        ]
+    }
+}
+
+DADOS DE SAIDA
+
+saidas_esperadas_rnf03 = {
+    "metricas_portabilidade": {
+        "taxa_sucesso_geral": "≥ 90.0%",
+        "tempo_resposta_medio": "≤ 2.0 segundos",
+        "consistencia_dados": "≥ 95.0%",
+        "taxa_falha_adaptacao": "≤ 5.0%"
+    },
+    "relatorio_portabilidade": {
+        "status_rnf": "ATENDIDO",
+        "desempenho_por_fonte": {
+            "SHAREPOINT_ONPREMISES": {
+                "sucesso": "≥ 90%",
+                "tempo_resposta": "≤ 2s",
+                "erros_adaptacao": "≤ 5%"
+            },
+            "PROJECT_PREMIUM": {
+                "sucesso": "≥ 90%", 
+                "tempo_resposta": "≤ 2s",
+                "erros_adaptacao": "≤ 5%"
+            },
+            "AZURE_DEVOPS": {
+                "sucesso": "≥ 90%",
+                "tempo_resposta": "≤ 2s", 
+                "erros_adaptacao": "≤ 5%"
+            }
+        },
+        "validacao_funcionalidades": {
+            "GERACAO_RELATORIO_STATUS": "FUNCIONAL",
+            "CONSULTA_CRONOGRAMA": "FUNCIONAL",
+            "EXTRACAO_METRICAS": "FUNCIONAL"
+        }
+    },
+    "avaliacao_camada_abstracao": {
+        "eficiencia_adaptadores": "≥ 95%",
+        "performance_traducao": "≤ 500ms",
+        "cobertura_normalizacao": "100%"
+    }
+}
+```
+
+#### RNF04 – API de Integração
+
+**DADOS DE ENTRADA**
+
+```json
+entradas_esperadas_rnf04 = {
+   "endpoint_chamado": "string",
+   "cliente_consumidor": ["Power BI", "Excel", "App"],
+   "carga_simulada": "integer"
+}
+```
+
+**DADOS DE SAÍDA**
+
+```json
+saidas_esperadas_rnf04 = {
+   "metricas_performance": {
+      "percentual_chamadas_sucesso": "≥ 90.0%",
+      "tempo_resposta_medio": "≤ 10.0 segundos",
+      "disponibilidade_api": "≥ 99.2%",
+      "taxa_chamadas_lentas": "≤ 5.8%"
+   },
+   "relatorio_performance": {
+      "status_rnf": "ATENDIDO",
+      "desempenho_por_estado": {
+         "API_Disponivel": {
+            "percentual": "≥ 93.4%",
+            "tempo_resposta": "≤ 10s"
+         },
+         "API_Lenta": {
+            "percentual": "≤ 5.8%",
+            "tempo_resposta": "> 10s"
+         },
+         "API_Indisponivel": {
+            "percentual": "≤ 0.8%",
+            "tempo_resposta": "N/A"
+         }
+      },
+      "validacao_chamadas": {
+         "Power BI": "FUNCIONAL",
+         "Excel": "FUNCIONAL",
+         "App": "FUNCIONAL"
+      }
+   },
+   "avaliacao_api": {
+      "eficiencia_respostas": "≥ 95%",
+      "tempo_resposta_p95": "≤ 8.7 segundos",
+      "tempo_resposta_p99": "≤ 14.2 segundos"
+   }
+}
+```
+
+Para exemplificar ainda melhor como os casos de teste se concretizarão em forma de fluxos, desenvolvemos um **diagrama de sequência** para cada requisito. Esses diagramas ilustram as interações entre os componentes do sistema, destacando os passos necessários para atender aos critérios de aceitação definidos. Cada diagrama detalha o fluxo de mensagens e ações entre os atores (usuários ou sistemas externos) e os componentes internos, como serviços de auditoria, APIs e camadas de abstração, permitindo uma visualização clara de como os testes automatizados validam os RNFs. 
+
+<div align="center">
+<p><sup>Figura X - Diagrama de Sequência - RNF01</sup></p>
+<img src="../documentos/img/DS01.png" >
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
+<div align="center">
+<p><sup>Figura X - Diagrama de Sequência - RNF02</sup></p>
+<img src="../documentos/img/DS02.png" >
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
+<div align="center">
+<p><sup>Figura X - Diagrama de Sequência - RNF03</sup></p>
+<img src="../documentos/img/DS03.png" >
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
+<div align="center">
+<p><sup>Figura X - Diagrama de Sequência - RNF04</sup></p>
+<img src="../documentos/img/DS04.png" >
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
 
 ## 8.1 Testes e Validação dos Mecanismos
 _(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
