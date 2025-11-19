@@ -2134,6 +2134,38 @@ Uma maneira de delimitar casos de teste de um sistema de forma simplificada, ace
 - Então a taxa deve ser maior ou igual a 99%  
 - E o status do RNF02 deve ser "ATENDIDO"  
 
+
+### Funcionalidade: Interoperabilidade e Integração via API
+
+**Como** analista de portfólio  
+**Quero** consumir dados via API em até 10 segundos  
+**Para que** dashboards externos sejam atualizados com boa experiência de uso  
+
+- Cenário: Chamadas à API dentro do tempo esperado  
+- Dado que a API está disponível  
+- E o cliente "POWER_BI_DASHBOARD" consome o endpoint "GET /api/portfolio/status"  
+- Quando são realizadas N chamadas ao endpoint  
+- Então pelo menos 90% das chamadas devem ter tempo de resposta menor ou igual a 10 segundos  
+
+- Cenário: API lenta  
+- Dado que o sistema está sob alta carga  
+- Quando o cliente realiza chamadas à API  
+- Então algumas respostas podem ter tempo superior a 10 segundos  
+- E essas chamadas devem ser classificadas como "API_Lenta"  
+- E a porcentagem de chamadas lentas deve ser monitorada  
+
+- Cenário: API indisponível  
+- Dado que o serviço de API está fora do ar  
+- Quando o cliente tenta acessar qualquer endpoint  
+- Então a chamada deve ser classificada como "API_Indisponivel"  
+- E o status HTTP deve ser 503  
+
+- Cenário: Avaliação da meta de desempenho da API  
+- Dado que foram simuladas 50000 chamadas de API  
+- Quando o modelo de Markov calcula o percentual de chamadas com tempo de resposta ≤ 10 segundos  
+- Então esse percentual deve ser maior ou igual a 90%  
+- E o resultado deve ser classificado como "META ATINGIDA" ou "META NÃO ATINGIDA"  
+
 ## 8.2. User Stories relacionadas aos RNFs
 
 **RNF01 - User Story: Confidencialidade no Processamento por IA**
@@ -2151,35 +2183,16 @@ Uma maneira de delimitar casos de teste de um sistema de forma simplificada, ace
 - Taxa de processamento interno ≥ 99%
 
 
-```plantuml
-@startuml
-actor Gestor as G
-participant "Sistema de Auditoria" as SA
-participant "Repositório de Logs" as RL
+**RNF02 - User Story: Registro de ações em log imutável**
+- **US01 – Registro de ações em log imutável**  
+- Como **gestor de portfólio**,  
+- Quero que **todas as consultas, geração de relatórios e alterações relevantes sejam registradas em log imutável**,  
+- Para que eu possa **rastrear quem fez o quê e comprovar as ações realizadas** (não repúdio).- 
+- **US02 – Monitoramento da confiabilidade do log**  
+- Como **responsável pela operação do sistema**,  
+- Quero **monitorar a taxa de sucesso no registro dos eventos de auditoria**,  
+- Para **garantir que o sistema de logs atenda a uma meta mínima de rastreabilidade (≥ 99%)**.
 
-G -> SA: Realiza ação (consulta, relatório, alteração)
-activate SA
-SA -> RL: Registra evento no log
-activate RL
-RL --> SA: Confirmação de registro
-deactivate RL
-SA --> G: Confirmação de ação registrada
-deactivate SA
-
-alt Falha no registro
-   SA -> RL: Tentativa de registro
-   RL --> SA: Falha no registro
-   SA --> G: Notifica falha no registro
-end
-
-alt Tentativa de alteração de log
-   G -> SA: Solicita alteração de log
-   SA -> RL: Verifica integridade do log
-   RL --> SA: Detecta tentativa de alteração
-   SA --> G: Notifica tentativa de alteração bloqueada
-end
-@enduml
-```
 
 **RNF03 - User Story: Adaptação a Diferentes Fontes de Dados**
 
