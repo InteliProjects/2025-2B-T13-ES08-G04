@@ -2021,6 +2021,8 @@ Esta seção apresenta a revisão completa do modelo de simulação do sistema n
 
 O objetivo dessa sprint foi adicionar simulações relacionadas ao requisito não funcional número 2, que trata de rastreabilidade. Portanto, a documentação a seguir mostra como foi a implementação e criação dessas simulações.
 
+Para ter acesso ao JMT basta clicar [aqui](../jmt/jmt.jsimg)
+
 ---
 
 ## 9.1 Configuração do Modelo de Simulação Revisado (JMT)
