@@ -2011,7 +2011,32 @@ _(Descreva brevemente a implementação prática das táticas e componentes arqu
 ---
 
 ## 8.1 Testes e Validação dos Mecanismos
-_(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
+
+RNF02 — Rastreabilidade e Não Repúdio (Sprint 3)
+
+- Objetivo: garantir que interações críticas sejam registradas de forma imutável (não repúdio) e que qualquer tentativa de adulteração seja detectada.
+
+- Localização dos scripts: `src/tests/rnf2/Write-AuditLog.ps1`, `src/tests/rnf2/Verify-AuditLog.ps1`, `src/tests/rnf2/Test-RNF02.ps1`.
+
+- Resumo procedimento automatizado:
+   - Grava 5 interações distintas no log (JSONL append-only) encadeadas por hash (prevHash) e assinadas com HMAC-SHA256.
+   - Verifica integridade (recalcula HMAC e cadeia). Deve retornar OK.
+   - Simula adulteração da 1ª linha e revalida. Deve acusar HMAC inválido e cadeia quebrada.
+
+- Critérios de aceite: 100% das 5 interações registradas; verificação inicial OK; adulteração detectada no segundo passo.
+
+- Resultado (12/11/2025): Sucesso. Integridade confirmada (5 entradas). Adulteração detectada conforme esperado.
+
+- Como reproduzir (Windows PowerShell):
+
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf2
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Test-RNF02.ps1
+```
+
+Observações:
+- PoC utiliza HMAC com chave local e log em arquivo; para produção, substituir por chave no Azure Key Vault e armazenamento WORM.
+- Documentação detalhada do teste e artefatos: `documentos/tests\rnf2\Testes_Automatizados_RNFs.md`.
 
 ---
 
@@ -2026,12 +2051,27 @@ _(Liste os ajustes realizados após os testes, indicando melhorias, critérios d
 ---
 
 # 11. Evidências de Testes Não Funcionais
-_(Apresente os resultados e análises dos testes automatizados não funcionais realizados após os ajustes de implementação.)_
+
+Evidência — RNF02 (Rastreabilidade e Não Repúdio)
+- Artefatos gerados:
+   - `audit/audit-log.jsonl` — log append-only em formato JSON Lines com campos mínimos: user, action, metadata, ts (ISO 8601), prevHash e hmac.
+   - `audit/audit-index.json` — último hash encadeado para verificação incremental.
+- Execução (12/11/2025):
+   - Integridade inicial: OK (5 entradas válidas; HMAC e cadeia verificados).
+   - Após adulteração simulada da 1ª linha: HMAC inválido + cadeia quebrada detectados; verificação retorna falha (conforme esperado).
+- Conclusão: Evidenciado não repúdio por meio de (a) encadeamento de hashes e (b) assinatura HMAC; adulterações pós-registro são detectadas.
 
 ---
 
 # 12. Medição e Avaliação do Sistema Novo
-_(Descreva como as medições estruturais e comportamentais comprovam o aprimoramento arquitetural obtido.)_
+
+Métricas — RNF02 (Sprint atual)
+
+| Métrica | Meta | Resultado | Situação |
+|--------|------|-----------|---------|
+| Cobertura de auditoria (eventos testados) | ≥ 99% | 100% (5/5) | OK |
+| Detecção de adulteração (não repúdio) | 100% | 100% (detecção imediata) | OK |
+| MTTD (tempo para detecção) | < 5 min | < 1 s (execução do verificador) | OK |
 
 ---
 
