@@ -47,16 +47,16 @@
 
 | Percepção/Aspecto | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Tipo |
 |:-----------------------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:----------:|
-| **Comunicação** | 8 | 9 | | | | Percepção da Equipe |
-| **Gestão de Cards** | 6 | 8 | | | | Percepção da Equipe |
-| **Correção de PR** | 8| 7 | | | | Percepção da Equipe |
-| **Engajamento** |7 | 8 | | | | Percepção da Equipe |
-| **Qualidade das entregas** | 9| 8 | | | | Percepção da Equipe |
-| **Aprendizado** | 4 | 8 | | | | Percepção da Equipe |
-| **Atrasos no projeto?** | Não| Não | | | | Gestão do Projeto |
-| **Retrabalhos no projeto?** | Não | Não | | | | Gestão do Projeto |
-| **Escopo das tasks bem fragmentado?**| Sim | Sim | | | | Gestão do Projeto |
-| **Projeto entregue na data correta?**| Sim | Sim | | | | Gestão do Projeto |
+| **Comunicação** | 8 | 9 | 7 | | | Percepção da Equipe |
+| **Gestão de Cards** | 6 | 8 | 7 | | | Percepção da Equipe |
+| **Correção de PR** | 8| 7 | 8 | | | Percepção da Equipe |
+| **Engajamento** |7 | 8 | 7| | | Percepção da Equipe |
+| **Qualidade das entregas** | 9| 8 |9 | | | Percepção da Equipe |
+| **Aprendizado** | 4 | 8 | 7 | | | Percepção da Equipe |
+| **Atrasos no projeto?** | Não| Não | Não | | | Gestão do Projeto |
+| **Retrabalhos no projeto?** | Não | Não | Não | | | Gestão do Projeto |
+| **Escopo das tasks bem fragmentado?**| Sim | Sim | Sim | | | Gestão do Projeto |
+| **Projeto entregue na data correta?**| Sim | Sim | Sim | | | Gestão do Projeto |
 
 &emsp; A tabela serve como um acompanhamento contínuo para todo o módulo, sendo atualizada a cada sprint para monitorar a evolução tanto da equipe quanto do projeto. A estrutura foi pensada para fornecer uma visão do progresso ao longo das cinco sprints que compõem o módulo, permitindo identificar tendências, pontos de melhoria e evoluções.
 
@@ -106,8 +106,9 @@
 &emsp;O principal risco identificado foi a sobrecarga de tarefas, que comprometeu a eficiência das revisões de PR. Caso persistisse, esse gargalo poderia levar a problemas no longo prazo. Para mitigá-lo, a equipe vai adotar medidas como a rotação de revisores, horários fixos para revisão e um planejamento mais equilibrado que reserve tempo específico para essa atividade.
 
 ## 2.3 Sprint 3
-_conteúdo_
- **Nota:** Insira informações sobre mudanças realizadas.
+&emsp;A terceira sprint confirmou a estabilidade e maturidade do processo de trabalho da equipe, que mais uma vez entregou o projeto dentro do prazo, sem atrasos, retrabalhos e mantendo a fragmentação adequada das tasks. A qualidade das entregas retornou ao patamar excelente (nota 9), demonstrando a capacidade de recuperar e sustentar um alto nível técnico.
+
+&emsp;O aprendizado coletivo (nota 7) manteve-se em um nível sólido, indicando uma contínua busca por conhecimento, ainda que em um ritmo de consolidação em vez de crescimento acelerado. A comunicação (7) e o engajamento (7) apresentaram uma ligeira correção em relação à sprint anterior, refletindo um período onde a equipe focou mais na execução individual das tarefas. A gestão de cards (7) e a correção de PRs (8) mantiveram-se consistentes, mostrando que os processos estabelecidos estão funcionando de forma eficaz.
 
 ## 2.4 Sprint 4
 _conteúdo_
@@ -118,13 +119,57 @@ _conteúdo_
  **Nota:** Insira informações sobre mudanças realizadas.
 
 # 3. Análise de Riscos
-_conteúdo_
 
-## 3.1 Riscos identificados
-_conteúdo_
+&emsp;Esta seção documenta a evolução dos riscos ao longo do projeto, utilizando uma abordagem de monitoramento contínuo por sprint. A estrutura permite acompanhar o status de cada risco e a eficácia das medidas de mitigação implementadas.
+
+## 3.1 Riscos Identificados
+
+| Risco | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Categoria |
+|:-----:|:--------:|:--------:|:--------:|:--------:|:--------:|:---------:|
+| **Baixo índice de aprendizado** | 🔴 Alto | 🟢 Mitigado | 🟢 Controlado | | | Desenvolvimento |
+| **Gargalo em revisões de PR** | 🟢 Não identificado | 🔴 Alto | 🟡 Médio | | | Processo |
+| **Queda na proatividade e inovação** | 🟢 Não identificado | 🟢 Não identificado | 🟡 Médio | | | Equipe |
+| **Qualidade das entregas** | 🟢 Controlado | 🟡 Médio | 🟢 Controlado | | | Qualidade |
+| **Gestão de cards** | 🔴 Alto | 🟢 Mitigado | 🟢 Controlado | | | Processo |
+
+### 3.1.1 Legenda de Status
+
+**🔴 Alto** - Risco ativo e impactando o projeto  
+**🟡 Médio** - Risco identificado com medidas em andamento  
+**🟢 Controlado** - Risco monitorado sem impacto significativo  
+**🟢 Mitigado** - Risco eliminado ou neutralizado  
+**🟢 Não identificado** - Risco não era relevante na sprint
+
+### 3.1.2 Categorias de Riscos
+
+**Desenvolvimento** - Riscos relacionados à evolução técnica e aprendizado  
+**Processo** - Riscos associados a métodos e ferramentas de trabalho  
+**Equipe** - Riscos ligados à dinâmica e engajamento do time  
+**Qualidade** - Riscos que impactam a excelência das entregas
 
 ## 3.2 Mitigação de Riscos
-_conteúdo_
+
+### 3.2.1 Sprint 1
+
+&emsp;Na primeira sprint, o principal risco identificado foi o **baixo índice de aprendizado** (🔴 Alto), resultante da estratégia conservadora de alocação de tarefas em áreas de familiaridade. O risco de **gestão de cards** (🔴 Alto) também se mostrou relevante devido à demora na disponibilização do Trello. 
+
+&emsp;A **qualidade das entregas** (🟢 Controlado) foi mantida em alto padrão através do trade-off consciente com o aprendizado. Os demais riscos não se materializaram nesta sprint inicial.
+
+### 3.2.2 Sprint 2
+
+&emsp;A segunda sprint apresentou uma evolução significativa no perfil de riscos. O **baixo índice de aprendizado** foi 🟢 Mitigado com sucesso através da busca ativa por novos desafios. Entretanto, surgiu um novo risco de **gargalo em revisões de PR** (🔴 Alto) devido à sobrecarga de tarefas.
+
+&emsp;A **gestão de cards** (🟢 Mitigado) foi resolvida com a plena implementação do Trello. A **qualidade das entregas** (🟡 Médio) apresentou leve variação, exigindo atenção redobrada.
+
+### 3.2.3 Sprint 3
+
+&emsp;Na terceira sprint, a equipe demonstrou maturidade no gerenciamento de riscos. O **gargalo em revisões de PR** foi reclassificado para 🟡 Médio, com medidas de mitigação em implementação. Identificou-se um risco emergente de **queda na proatividade e inovação** (🟡 Médio) devido à estabilização dos processos e possível redução na busca por melhorias contínuas.
+
+&emsp;O **aprendizado** (🟢 Controlado) e **gestão de cards** (🟢 Controlado) mantiveram-se em níveis satisfatórios. A **qualidade das entregas** (🟢 Controlado) retornou ao patamar excelente, indicando a eficácia das ações corretivas.
+
+### 3.2.4 Estratégia de Mitigação Contínua
+
+&emsp;A equipe mantém revisões quinzenais do mapa de riscos, com ajustes nas estratégias de mitigação conforme a evolução do projeto.
 
 # 4. Análise Post Mortem
 _conteúdo_
