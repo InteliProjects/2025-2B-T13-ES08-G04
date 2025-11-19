@@ -2065,7 +2065,7 @@ O modelo simula três classes distintas de requisições, cada uma com sua taxa 
 
 #### Class Switch (Cadeia de Markov)
 
-O **Class Switch** simula transições probabilísticas entre classes de requisição, modelando o comportamento realista de um cliente que pode realizar múltiplas operações em sequência. Este mecanismo implementa uma **cadeia de Markov** onde cada estado representa uma classe de requisição.
+O **Class Switch** simula transições probabilísticas entre classes de requisição, modelando o comportamento realista de um cliente que pode realizar múltiplas operações em sequência. Este mecanismo implementa uma cadeia de Markov onde cada estado representa uma classe de requisição.
 
 **Comportamento do Consulta Switch:**
 Após uma requisição de consulta ser processada pelo `consulta_service`, ela passa pelo `consulta_switch`, que determina a próxima ação com base em probabilidades:
