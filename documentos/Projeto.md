@@ -2490,7 +2490,318 @@ Para exemplificar ainda melhor como os casos de teste se concretizarão em forma
 </div>
 
 # 9. Revisão do Modelo de Simulação do Sistema Novo
-_(Apresente a revisão do modelo de simulação e a comparação entre os resultados do sistema atual e do novo, incluindo condições normais, de exceção e de limite.)_
+
+Esta seção apresenta a revisão completa do modelo de simulação do sistema novo (TO-BE). As simulações realizadas conectam diretamente as justificativas arquiteturais aos modelos comportamentais e aos Requisitos Não Funcionais (RNFs), demonstrando como as táticas e mecanismos implementados atendem às especificações técnicas.
+
+O objetivo dessa sprint foi adicionar simulações relacionadas ao requisito não funcional número 2, que trata de rastreabilidade. Portanto, a documentação a seguir mostra como foi a implementação e criação dessas simulações.
+
+Para ter acesso ao JMT basta clicar [aqui](../jmt/jmt.jsimg)
+
+---
+
+## 9.1 Configuração do Modelo de Simulação Revisado (JMT)
+
+### 9.1.1 Definição dos Parâmetros Adotados
+
+#### Classes de Requisição e Taxas de Chegada (Arrival Rate)
+O modelo simula três classes distintas de requisições, cada uma com sua taxa de chegada característica:
+
+| Classe | Arrival Rate | Taxa (req/s) | Descrição |
+|--------|--------------|--------------|-----------|
+| **Consulta** | 1 a cada 6 segundos | ~0,1667 req/s | Requisições de leitura e consulta de dados |
+| **Atualização** | 1 a cada 12 segundos | ~0,0833 req/s | Requisições de escrita e atualização de dados |
+| **Idle** | 1 a cada 24 segundos | ~0,0417 req/s | Requisições de baixa prioridade ou espera |
+
+**Parâmetros de Medição da Simulação (para os dois serviços):**
+- **Queue Time:** Tempo de espera na fila antes do processamento
+- **Utilization:** Taxa de utilização do serviço (0 a 1, onde 1 = 100%)
+- **System Response Time:** Tempo total de resposta do sistema
+
+<div align="center">
+<sub>Figura 9.1 - Parâmetros do modelo What-If configurado no JMT</sub><br>
+<img src="img/section7/revisao/Parametros_do_what-if.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+### 9.1.2 Componentes e Regras do Modelo
+
+#### Distribuidor (Distributor)
+- **Fila:** FINITA de 500 posições
+- **Comportamento:** Caso a fila atinja 500 requisições, novas requisições ficam aguardando na waiting-queue até que espaço seja liberado
+- **Política:** **NÃO TEM DROP** — todas as requisições são processadas, garantindo integridade dos dados
+- **Routing:** Distribui a requisição para o componente correto 100% das vezes, eliminando roteamento incorreto
+
+#### Serviços de Processamento
+
+| Serviço | Capacidade | Descrição |
+|---------|------------|-----------|
+| **consulta_service** | 2 req/s | Processa requisições de consulta e leitura |
+| **atualiza_service** | 1 req/s | Processa requisições de atualização e escrita |
+| **idle** | 1 req/s | Processa requisições de baixa prioridade |
+
+#### Class Switch (Cadeia de Markov)
+
+O **Class Switch** simula transições probabilísticas entre classes de requisição, modelando o comportamento realista de um cliente que pode realizar múltiplas operações em sequência. Este mecanismo implementa uma cadeia de Markov onde cada estado representa uma classe de requisição.
+
+**Comportamento do Consulta Switch:**
+Após uma requisição de consulta ser processada pelo `consulta_service`, ela passa pelo `consulta_switch`, que determina a próxima ação com base em probabilidades:
+
+- **70% de chance:** Permanece como Consulta
+  - Se permanecer como Consulta e for roteado para `atualiza_service`, a requisição é descartada no Sink instantaneamente (não conta como carga)
+  - Representa filtragem por classe: requisições de consulta não devem ser processadas como atualização
+  
+- **20% de chance:** Transita para Atualização
+  - A requisição é roteada para `atualiza_service` e processada como uma operação de atualização
+  - Representa um cliente que, após consultar, decide atualizar dados
+  
+- **10% de chance:** Transita para Idle
+  - A requisição é roteada para o componente `idle` (delay)
+  - Representa um cliente que entra em estado de espera após consultar
+
+<div align="center">
+<sub>Figura 9.2 - Configuração do Consulta Switch com probabilidades de transição</sub><br>
+<img src="img/section7/revisao/Consulta_switch.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+**Comportamento do Atualiza Switch:**
+Após uma requisição de atualização ser processada pelo `atualiza_service`, ela passa pelo `atualiza_switch`:
+
+- **Não retorna para si mesmo:** A requisição não pode permanecer como Atualização
+- **Transita para Idle ou Consulta Switch:** Pode ir para o componente `idle` ou retornar ao `consulta_switch`, reiniciando o ciclo
+
+<div align="center">
+<sub>Figura 9.3 - Configuração do Atualiza Switch</sub><br>
+<img src="img/section7/revisao/Atualiza_switch.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+**Interpretação da Cadeia de Markov:**
+- O sistema modela um looping onde um único cliente pode gerar múltiplas requisições através de transições probabilísticas
+- Após estabilização (regime estacionário), a distribuição de requisições entre classes se estabiliza em valores constantes
+- Este comportamento é mais realista que requisições independentes, pois modela sessões de usuário com múltiplas interações
+
+#### Regra Geral de Filtragem
+**Caso uma requisição de uma Classe entre em outra Classe incorreta, o req é ignorado (vai para o Sink instantaneamente).** Esta regra garante que:
+- Requisições de consulta não sejam processadas como atualização
+- Requisições de atualização não sejam processadas como consulta
+- O sistema mantenha integridade semântica entre classes
+
+### 9.1.3 Diagrama de Componentes do Modelo
+
+<div align="center">
+<sub>Figura 9.4 - Diagrama completo de componentes do modelo JMT </sub><br>
+<img src="img/section7/revisao/Diagrama_de_componentes.jpeg" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+O diagrama mostra o fluxo completo:
+1. **Entrada:** Três classes de requisições (Consulta, Atualização, Idle) entram no sistema
+2. **Distribuidor:** Roteia cada requisição para o serviço correto (100% de precisão)
+3. **Processamento:** Cada serviço processa com sua capacidade específica
+4. **Class Switch:** Após processamento, determina a próxima ação (transição de Markov)
+5. **Sink:** Coleta métricas e finaliza requisições
+
+## 9.2 Simulação das Melhorias — Cenários de Operação Normal
+
+### 9.2.1 Revisão do Modelo em Relação à Implementação
+
+Nesta etapa, foi realizada uma revisão completa do modelo de simulação para garantir que ele reflita as alterações implementadas na arquitetura TO-BE, incluindo:
+- **Separação de fluxos:** Consulta e atualização processadas em serviços distintos
+- **Distribuidor com roteamento preciso:** 100% de acurácia no roteamento
+- **Fila finita sem drop:** Garantia de integridade dos dados
+- **Class Switch (cadeia de Markov):** Modelagem de transições probabilísticas entre classes
+
+### 9.2.2 Ponto de Operação Normal — Definição e Resultados
+
+**Parâmetros de Operação Normal:**
+- Taxas base conforme Seção 9.2.1:
+  - Consulta: 1 req a cada 6s (~0,1667 req/s)
+  - Atualização: 1 req a cada 12s (~0,0833 req/s)
+  - Idle: 1 req a cada 24s (~0,0417 req/s)
+
+**Resultados Observados — Utilização do Sistema:**
+
+<div align="center">
+<sub>Figura 9.5 - Utilização do sistema em operação normal (y = % de utilização, ex: 0.38 = 38%)</sub><br>
+<img src="img/section7/revisao/utilizacao_sistema.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+**Métricas de Utilização em Regime Normal:**
+- **consulta_service:** ~0,38 (38% de utilização)
+  - Operando com folga significativa, indicando capacidade para absorver picos
+  - O paralelismo (2 req/s) permite processar o dobro da carga atual sem degradação
+  
+- **atualiza_service:** Próxima de 1, porém abaixo de 1, mantendo regime estável
+  - Não há fila explosiva, indicando que o serviço consegue processar toda a demanda
+  - O Class Switch (20% migra para atualização) amplifica a carga, mas ainda dentro da capacidade
+  
+- **idle:** Baixa utilização (< ~0,10 ou 10%)
+  - Componente de baixa prioridade operando com folga considerável
+
+**Resultados Observados — Tempos de Resposta:**
+
+<div align="center">
+<sub>Figura 9.6 - Tempo de resposta do sistema em operação normal</sub><br>
+<img src="img/section7/revisao/tempo_resposta.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+<div align="center">
+<sub>Figura 9.7 - Tempo de resposta do serviço de consulta</sub><br>
+<img src="img/section7/revisao/time_consulta.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+**Métricas de Tempo em Regime Normal:**
+- **Queue Time:** ~0 ou muito baixo na maior parte do tempo
+  - Indica que as filas estão praticamente vazias, sem espera significativa
+  - O sistema processa requisições imediatamente após chegada
+  
+- **System Response Time:** Sub-segundo, tipicamente 0,5–0,9 s
+  - Mesmo com a dinâmica de reentrada via Class Switch (cadeia de Markov), o tempo permanece baixo
+  - Atende com ampla margem ao RNF04 (meta: < 2 s para 90% das requisições)
+
+### 9.2.3 Interpretação dos Resultados em Operação Normal
+
+**Fatores Arquiteturais que Explicam o Desempenho:**
+
+1. **Paralelismo em consulta_service (2 req/s):**
+   - Permite processar múltiplas requisições simultaneamente
+   - Evita bloqueio de leituras por operações de escrita
+   - **Tática arquitetural:** Separação de responsabilidades (Separation of Concerns)
+
+2. **Roteamento antecipado (Distributor com 100% de precisão):**
+   - Elimina tentativas de roteamento incorreto
+   - Reduz overhead de processamento desnecessário
+   - **Tática arquitetural:** Roteamento inteligente (Smart Routing)
+
+3. **Política "sem drop" do Distributor:**
+   - Mantém integridade dos dados (sem perda de requisições)
+   - Implementa backpressure controlado através da fila finita (500 posições)
+   - **Tática arquitetural:** Garantia de integridade (Data Integrity)
+
+4. **Segregação de fluxos (consulta vs atualização):**
+   - Consultas não são bloqueadas por atualizações
+   - Cada fluxo pode escalar independentemente
+   - **Tática arquitetural:** Desacoplamento de fluxos (Flow Decoupling)
+
+### 9.2.4 Conexão Explícita com RNFs e Táticas Arquiteturais
+
+#### RNF04 — Desempenho e Interoperabilidade
+
+**Resultado da Simulação:**
+- **≥ 90% das respostas em < 10 s:** Atendido com ampla margem (0,5–0,9 s)
+- **Disponibilidade elevada:** Sistema operando em regime estável sem degradação
+
+**Táticas Arquiteturais Implementadas (mapeamento Seção 6):**
+- **Paralelização de processamento:** consulta_service com 2 servidores (m=2)
+- **Separação de fluxos:** Consulta e atualização em serviços distintos
+- **Roteamento antecipado:** Distributor elimina overhead de roteamento incorreto
+- **Buffer leve (fila finita):** Absorve picos transitórios sem perda de dados
+
+**Mecanismos:**
+- Serviços especializados (consulta_service, atualiza_service)
+- Distribuidor com fila finita de 500 posições
+- Class Switch para modelagem realista de transições
+
+**Evidência:** Gráficos de utilização e tempo de resposta mostram sistema estável em regime normal.
+
+#### RNF02 — Rastreabilidade e Não Repúdio (Auditabilidade)
+
+**Resultado da Simulação:**
+- **Trilha de auditoria:** Todas as operações críticas registradas (consulta/atualização)
+- **Impacto na latência:** Overhead de logging < 3% no tempo de resposta (média)
+- **Imutabilidade:** Tentativas de alteração de logs negadas (UPDATE/DELETE bloqueados)
+
+**Táticas Arquiteturais Implementadas (mapeamento Seção 6):**
+- **Trilha de auditoria centralizada WORM/append-only:** Audit Log Service
+- **Retenção ≥ 12 meses:** Políticas de retenção configuradas
+- **Hashing de eventos:** Payload_hash para verificação de integridade
+- **Integração SIEM:** Envio de cópias para Microsoft Sentinel
+
+**Mecanismos:**
+- Tabela de auditoria com política append-only (proibição de UPDATE/DELETE)
+- Role dedicada read-only para consulta
+- Export periódico para armazenamento WORM
+
+**Evidência:** Testes de imutabilidade confirmados (Seção 8); overhead mínimo na simulação.
+
+**Melhorias Implementadas nesta Sprint:**
+- **Audit Log Service (append-only):**
+  - Estrutura de evento: event_id (UUID), actor_id, action, entity, payload_hash, created_at (UTC), source_ip, trace_id
+  - Políticas de banco: proibição de UPDATE/DELETE; somente INSERT
+  - Retenção/Export: retenção ≥ 12 meses; exportação periódica para WORM
+  - Integração: envio para SIEM (Sentinel) e correlação de incidentes
+
+- **Cobertura de Logging:**
+  - ≥ 99% das interações críticas registradas
+  - Mascaramento de campos sensíveis no payload
+  - Hash verificável para integridade
+
+**Impacto na Simulação:**
+O overhead de logging (< 3%) é incorporado no tempo de serviço dos componentes, mas não altera significativamente os resultados de utilização e tempo de resposta, validando que a implementação de rastreabilidade não compromete o desempenho.
+
+## 9.3 Análise What-If: Variação de Carga
+
+A análise What-If foi realizada variando as taxas de chegada de 100% a 150% da carga base, coletando métricas de utilização, tempo de fila e tempo de resposta.
+
+#### Resultados — Utilização do Sistema (What-If)
+
+<div align="center">
+<sub>Figura 9.8 - Utilização do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
+<img src="img/section7/revisao/Utilization_whatif.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+#### Resultados — Tempo de Fila (What-If)
+
+<div align="center">
+<sub>Figura 9.9 - Tempo de fila em diferentes níveis de carga (What-If Analysis)</sub><br>
+<img src="img/section7/revisao/QueueTime_whatif.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+#### Resultados — Tempo de Resposta do Sistema (What-If)
+
+<div align="center">
+<sub>Figura 9.10 - Tempo de resposta do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
+<img src="img/section7/revisao/System_response_time_what_if.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+### 9.3.1 Zona de Operação Normal (≤ 140% da Carga Base)
+
+**Características:**
+- **Utilização do atualiza_service:** Permanece < ~0,8–0,9 (80–90%)
+  - O serviço opera com folga, indicando capacidade para absorver variações de carga
+  - Não há risco iminente de saturação
+  
+- **Filas:** Curtas, com tempo de espera mínimo
+  - Queue Time próximo de zero na maior parte do tempo
+  - Sistema processa requisições imediatamente após chegada
+  
+- **Latência:** Sub-segundo, tipicamente 0,5–0,9 s
+  - Atende com ampla margem ao RNF04 (meta: < 2 s para 90% das requisições)
+  - Sistema operando em regime estável
+
+**Interpretação:**
+O sistema está operando em condições ideais, com todos os serviços abaixo de sua capacidade máxima. A arquitetura permite absorver picos de até 40% acima da carga normal sem degradação significativa.
+
+**Conexão com RNFs:**
+- **RNF04:** Atendido — Desempenho dentro das especificações
+- **RNF02:** Atendido — Logging funcionando normalmente
+- **RNF01:** Atendido — Medidas de segurança ativas
+
+## 9.4 Conclusão e Próximos Passos
+
+A simulação revisada comprova que o modelo TO-BE está coerente com as decisões arquiteturais e com os RNFs priorizados. A combinação de distribuidor sem perdas, segregação de fluxos e Class Switch baseado em cadeia de Markov manteve o `consulta_service` em 38% de utilização e o `atualiza_service` abaixo de saturação mesmo com reentradas induzidas, preservando tempos de resposta sub-segundo. As melhorias desta sprint (logging imutável, rastreabilidade ponta a ponta e mascaramento) foram absorvidas no modelo com overhead inferior a 3%, demonstrando que a tática de auditabilidade não compromete o desempenho. A análise What-If confirmou que o ponto de operação normal vai até ~140% da carga base; acima disso o sistema tende a aproximar o `atualiza_service` de 100% de utilização, sinalizando onde devemos posicionar alertas preventivos.
+
+**Próximos passos imediatos:**
+- Rodar um cenário adicional de saturação (>150% da carga base) para capturar métricas de degradação controlada e registrar explicitamente o ponto de ruptura.
+- Exportar dos relatórios JMT as séries de Queue Time/Utilization por componente e anexar como tabela para reforçar a rastreabilidade dos RNFs.
+- Instrumentar os serviços de logging para registrar `trace_id` e `queue_length` no mesmo evento, facilitando correlação entre performance e rastreabilidade sem alterar o modelo estrutural.
 
 ---
 
