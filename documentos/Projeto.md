@@ -761,488 +761,134 @@ O sistema atual não garante não repúdio devido à ausência de logs imutávei
 
 ---
 
-### RNF03 – Portabilidade e Flexibilidade (Adaptabilidade a Novas Fontes de Dados)
-
-Descrição do RNF:
-O sistema deve ser capaz de operar com ≥90% de seu código-fonte principal (core) inalterado quando a plataforma de dados de origem for substituída (ex: de SharePoint para Microsoft Project Premium ou outro sistema de gestão de portfólio).
-
-A. Entrada – Dados e Transações de Entrada:
-- Volume de fontes de dados: 3 fontes principais (SharePoint Lists, Miro, planilhas Excel compartilhadas).
-- Tipos de dados integrados:
-  - Dados estruturados: informações de TAP, status de projetos, cronogramas (~60% do volume).
-  - Dados semi-estruturados: mapas de benefícios no Miro, atas de reuniões (~30% do volume).
-  - Dados não estruturados: documentos Word/PowerPoint, anexos (~10% do volume).
-- Frequência de integração: atualização manual semanal/mensal; sincronização não automática.
-
-B. Saída – Registros de Transações Realizadas:
-- Transações corretas:
-  - Dados extraídos manualmente e consolidados em relatórios (~80% de sucesso, considerando esforço manual intenso).
-- Transações inadequadas/falhas de integração:
-  - Inconsistências entre fontes: ~10-15% dos dados apresentam divergências entre SharePoint, Miro e planilhas.
-  - Perda de dados durante migração manual: ~5% de informações perdidas ou não transferidas corretamente.
-  - Retrabalho devido a falta de padronização: ~20% do tempo gasto em reconciliação de dados.
-
-C. Controle do RNF – Mecanismos de Controle Existentes:
-
-| Mecanismo de Controle | Tipo | Efetividade | Vulnerabilidade Identificada |
-|-----------------------|------|-------------|------------------------------|
-| Integração entre sistemas | Manual | Muito Baixa (20%) | Ausência total de camada de abstração: integração feita por exportação/importação manual de dados; alto acoplamento com formato de cada ferramenta. |
-| Padronização de dados | Manual | Baixa (30%) | Cada ferramenta usa taxonomias e estruturas diferentes; sem modelo de dados unificado. |
-| ETL (Extract, Transform, Load) | Inexistente | 0% | Ausência total: não há pipeline automatizado de transformação e carga de dados entre sistemas. |
-| Anti-Corruption Layer (ACL) | Inexistente | 0% | Ausência total: lógica de negócio diretamente acoplada ao formato das fontes; mudança de ferramenta exige reescrita de código. |
-| Testes de portabilidade | Inexistente | 0% | Ausência total: não há validação automatizada de compatibilidade com novas fontes de dados. |
-
-Síntese da Vulnerabilidade:
-O sistema atual apresenta alto acoplamento com as ferramentas atuais (SharePoint, Miro, Excel). A ausência de uma camada de abstração (Anti-Corruption Layer) significa que qualquer substituição de ferramenta exigiria reescrita de >50% do código e processos. A integração manual gera inconsistências em 10-15% dos dados e consome tempo significativo da equipe do PMO.
-
----
-
-### RNF04 – Interoperabilidade (Integração com Ferramentas Externas via APIs)
-
-Descrição do RNF:
-O sistema deve expor dados de portfólio e análises através de APIs seguras (REST) para integração com ferramentas externas como Power BI, permitindo atualização em tempo real de dashboards gerenciais.
-
-A. Entrada – Dados e Transações de Entrada:
-- Volume de requisições de integração: ~50 requisições/mês (atualizações manuais de dashboards do Power BI).
-- Tipos de transações:
-  - Exportação manual de dados para Power BI: ~20 operações/mês.
-  - Atualização de dashboards via importação de planilhas: ~30 operações/mês.
-  - Tentativas de conexão direta ao SharePoint: limitadas pela API REST básica do SharePoint.
-
-B. Saída – Registros de Transações Realizadas:
-- Transações corretas:
-  - Dados exportados manualmente e importados no Power BI (~90% de sucesso, com esforço manual intenso).
-  - Dashboards atualizados com defasagem de 24-48 horas.
-- Transações inadequadas/falhas:
-  - Falhas de importação devido a formato inconsistente: ~10% das operações.
-  - Dados desatualizados nos dashboards: defasagem média de 2-3 dias úteis.
-  - Exposição de dados sem autenticação adequada: SharePoint REST API com controle básico de permissões.
-
-C. Controle do RNF – Mecanismos de Controle Existentes:
-
-| Mecanismo de Controle | Tipo | Efetividade | Vulnerabilidade Identificada |
-|-----------------------|------|-------------|------------------------------|
-| API REST do SharePoint | Sistêmico | Baixa (40%) | API limitada; sem contrato OpenAPI; documentação insuficiente; difícil personalização de endpoints. |
-| Autenticação OAuth 2.0 | Sistêmico | Média (60%) | Implementada de forma básica; sem rate limiting; sem controle granular de escopos de acesso. |
-| Sincronização em tempo real | Inexistente | 0% | Ausência total: atualizações são manuais e batch; defasagem média de 24-48 horas. |
-| API Gateway / Rate Limiting | Inexistente | 0% | Ausência total: sem proteção contra abuso de APIs; risco de sobrecarga. |
-| Documentação de APIs | Insuficiente | 20% | Documentação básica do SharePoint; sem exemplos práticos ou SDK; dificulta integração por terceiros. |
-| Transformação de dados (Anti-Corruption Layer) | Inexistente | 0% | Ausência total: Power BI consome dados no formato bruto do SharePoint; mudanças no schema quebram integrações. |
-
-Síntese da Vulnerabilidade:
-O sistema atual não possui APIs customizadas para exposição de dados de portfólio. A integração com Power BI depende de exportação manual ou consumo direto da API básica do SharePoint, resultando em:
-- Defasagem de dados: dashboards atualizados apenas a cada 24-48 horas.
-- Alto esforço manual: ~20 horas/mês gastas em exportação e importação de dados.
-- Falta de segurança granular: controle de acesso limitado; sem rate limiting ou monitoramento de abuso.
-- Baixa escalabilidade: arquitetura não suporta aumento de volume de integrações ou novos consumidores de APIs.
-
----
-
 ### Consolidação do Mapa de Vulnerabilidades
 
 | RNF | Entrada (Volume/Mês) | Saída (Taxa de Sucesso) | Controle Existente | Vulnerabilidade Principal | Impacto no Negócio |
 |-----|----------------------|-------------------------|--------------------|---------------------------|--------------------|
 | RNF01 – Segurança | ~1.400 acessos | 85-90% autorizados corretamente | Manual + Sistêmico parcial | Ausência de monitoramento de tráfego externo e egress filtering | Risco de vazamento de dados sensíveis; exposição a serviços não homologados. |
 | RNF02 – Rastreabilidade | ~1.400 transações | 50-60% rastreadas adequadamente | Sistêmico parcial (logs dispersos) | Ausência de logs centralizados e imutáveis | Impossibilidade de reconstrução confiável de eventos; risco de não repúdio. |
-| RNF03 – Portabilidade | 3 fontes de dados | 80-85% de consistência | Manual (integração ad-hoc) | Ausência de Anti-Corruption Layer e ETL automatizado | Alto custo de migração de ferramentas; acoplamento forte com tecnologias atuais. |
-| RNF04 – Interoperabilidade | ~50 requisições de integração | 90% de sucesso (com esforço manual) | Sistêmico básico (SharePoint API) | Ausência de APIs customizadas e sincronização em tempo real | Defasagem de dados (24-48h); alto esforço manual; baixa escalabilidade. |
-
-Conclusão da Seção 5.1:
-A análise evidencia que as vulnerabilidades do sistema atual decorrem, principalmente, da ausência ou deficiência de componentes arquiteturais críticos: monitoramento e controle de tráfego de rede (RNF01), sistema centralizado de auditoria com logs imutáveis (RNF02), camada de abstração e pipelines ETL (RNF03) e APIs customizadas e sincronização em tempo real (RNF04). Essas lacunas justificam a necessidade de evolução arquitetural proposta nas seções seguintes, que detalharão as táticas e componentes a serem implementados no sistema novo para mitigar essas vulnerabilidades.
 
 ---
 
 ## 5.2 Táticas Arquiteturais e Componentes Adotados
 
-Esta subseção descreve as táticas arquiteturais e componentes atualmente implementados no sistema do PMO do Metrô-SP para monitorar, atender (de forma preventiva e reativa) e recuperar os Requisitos Não Funcionais (RNFs) críticos. O objetivo é identificar onde existem mecanismos funcionais, onde há lacunas e como essas deficiências contribuem para as vulnerabilidades observadas.
-
-Para cada RNF, são apresentados três aspectos fundamentais:
-- A. Monitoramento: Como o nível de atendimento do RNF é acompanhado (manualmente ou sistematicamente).
-- B. Resolução (Preventiva e Reativa): Quais componentes existem para prevenir ou reagir a falhas no atendimento do RNF.
-- C. Recuperação: Quais mecanismos subsidiam a recuperação em caso de quebra de serviços.
-
----
+Esta subseção descreve as táticas arquiteturais e componentes atualmente implementados no sistema do PMO do Metrô-SP, organizados por Requisitos Não Funcionais (RNFs) críticos. A análise foca em como o sistema atual emprega táticas de controle em malha fechada: Resistir (prevenção), Detectar (monitoramento) e Recuperar (correção).
 
 ### RNF01 – Segurança (Confidencialidade e Integridade de Dados)
 
-A. Monitoramento do RNF
+#### A. Táticas de Resistência (Prevenção)
+*Objetivo: Impedir acessos não autorizados e garantir a integridade dos dados.*
 
-Componentes Existentes:
-1. Azure AD Sign-in Logs (Logs de Autenticação)
-   - Tipo: Sistêmico
-   - Descrição: Registra tentativas de login, sucessos e falhas de autenticação.
-   - Limitação: Logs disponíveis apenas no portal do Azure; não integrados a dashboards de monitoramento em tempo real; análise reativa e manual.
+*   Controle de Acesso Baseado em Papéis (RBAC): Utilização de grupos do SharePoint para segregar permissões entre líderes de projeto, analistas e diretoria.
+    *   *Limitação:* A gestão é manual e descentralizada, propensa a erros de configuração e "privilege creep".
+*   Autenticação Centralizada (Azure AD): Uso de credenciais corporativas para acesso ao ambiente.
+    *   *Limitação:* Ausência de políticas de Acesso Condicional ou MFA forçado para todos os níveis, mantendo vulnerabilidade a credenciais comprometidas.
+*   Restrições de Compartilhamento: Configurações do tenant para limitar o compartilhamento externo de documentos.
+    *   *Limitação:* Não impede a exfiltração de dados por usuários internos autorizados (falta de DLP).
 
-2. SharePoint Audit Logs (Logs de Auditoria do SharePoint)
-   - Tipo: Sistêmico
-   - Descrição: Registra acessos a sites, bibliotecas e documentos.
-   - Limitação: Logs dispersos por site; retenção limitada (90 dias); sem alertas automáticos para padrões suspeitos; análise reativa.
+#### B. Táticas de Detecção (Monitoramento)
+*Objetivo: Identificar violações de segurança e anomalias em tempo hábil.*
 
-3. Auditoria Manual de Permissões
-   - Tipo: Manual
-   - Descrição: Revisão trimestral de grupos de acesso e permissões atribuídas.
-   - Limitação: Realizada apenas a cada 3 meses; alta defasagem temporal; não detecta acessos indevidos em tempo real; esforço intensivo.
+*   Logs de Sign-in do Azure AD: Registro de tentativas de autenticação.
+    *   *Limitação:* Análise reativa e desconectada de outros eventos; ausência de correlação automática (SIEM).
+*   Logs de Auditoria do SharePoint: Registro de acesso e modificação de arquivos.
+    *   *Limitação:* Retenção limitada e falta de alertas em tempo real para comportamentos anômalos (ex: download em massa).
+*   Revisão Manual de Permissões: Auditorias periódicas de acesso.
+    *   *Limitação:* Periodicidade trimestral insuficiente para detectar incidentes ativos.
 
-Como é Feito o Monitoramento:
-- Manualmente: Equipe de TI revisa logs do Azure AD e SharePoint em casos de incidente reportado ou em auditorias trimestrais.
-- Sistemicamente (parcial): Logs são gerados automaticamente, mas não há sistema de correlação, alertas automáticos ou dashboards de segurança.
+#### C. Táticas de Recuperação
+*Objetivo: Restaurar o estado seguro e a disponibilidade após um incidente.*
 
-Vulnerabilidades no Monitoramento:
-- Ausência de SIEM: Não há ferramenta centralizada para correlacionar eventos de segurança e gerar alertas em tempo real.
-- Ausência de monitoramento de tráfego de rede: Não existe controle sobre dados sendo enviados para serviços externos (vazamento para APIs públicas de IA, armazenamento não homologado).
-- Detecção reativa: Problemas são identificados apenas após reportes de usuários ou em revisões periódicas, com atraso médio de 1-3 meses.
-
----
-
-B. Resolução do RNF (Preventiva e Reativa)
-
-Componentes Preventivos:
-1. Azure AD + RBAC (Role-Based Access Control)
-   - Tática: Controle de acesso baseado em papéis.
-   - Descrição: Usuários recebem permissões com base em seus perfis (líderes de projeto, analistas PMO, diretoria).
-   - Limitação: Configuração manual via grupos do SharePoint; alta taxa de erro (5-10%); sem hierarquização automática; não impede acesso de usuários com permissões mal configuradas.
-
-2. Autenticação via Azure AD (Single Sign-On)
-   - Tática: Autenticação centralizada.
-   - Descrição: Usuários autenticam com credenciais corporativas do Azure AD.
-   - Limitação: Ausência de MFA obrigatório para todos os perfis; vulnerável a comprometimento de credenciais.
-
-3. Políticas de Compartilhamento do SharePoint
-   - Tática: Restrições de compartilhamento externo.
-   - Descrição: SharePoint configurado para impedir compartilhamento de documentos com usuários externos ao domínio.
-   - Limitação: Configuração básica; não impede download local e redistribuição manual; sem DLP.
-
-Componentes Reativos:
-1. Revisão Manual de Logs (Pós-Incidente)
-   - Tática: Investigação forense manual.
-   - Descrição: Em caso de suspeita de acesso indevido, equipe de TI analisa logs do Azure AD e SharePoint.
-   - Limitação: Processo lento (24-48 horas); dependente de relatório do usuário; logs podem ter sido excluídos ou estarem incompletos.
-
-2. Revogação Manual de Permissões
-   - Tática: Remoção reativa de acessos indevidos.
-   - Descrição: Administradores removem manualmente permissões de usuários identificados como indevidos.
-   - Limitação: Ação manual; tempo de resposta de 4-8 horas; não automatizada.
-
-Vulnerabilidades na Resolução:
-- Ausência de IDS/IPS: Não há sistema para detectar ou bloquear automaticamente tentativas de acesso indevido.
-- Ausência de Egress Filtering: Não existe controle de saída de dados para serviços externos; dados podem ser enviados para APIs públicas de IA sem detecção.
-- Ausência de DLP: Não há proteção contra vazamento de dados sensíveis via download, cópia ou impressão.
-
----
-
-C. Recuperação em Caso de Quebra de Serviço
-
-Componentes de Recuperação:
-1. Backup Nativo do SharePoint Online
-   - Tática: Recuperação de dados deletados ou corrompidos.
-   - Descrição: SharePoint mantém backup automático com retenção de 93 dias (lixeira + segunda etapa).
-   - Limitação: Recuperação manual e granular (documento por documento); não protege contra comprometimento de contas de administrador; não garante integridade em caso de ataque ransomware.
-
-2. Restauração de Permissões (Manual)
-   - Tática: Recriação de grupos e permissões.
-   - Descrição: Em caso de quebra de segurança, administradores recriam manualmente grupos de acesso e atribuem permissões.
-   - Limitação: Processo lento (1-2 dias úteis); alto risco de erro; não há versionamento ou backup automatizado de configurações de permissões.
-
-3. Auditoria Forense Pós-Incidente
-   - Tática: Reconstrução de eventos.
-   - Descrição: Equipe de TI analisa logs para identificar extensão do comprometimento.
-   - Limitação: Logs retidos apenas por 90 dias; sem garantia de imutabilidade (podem ser deletados ou alterados); processo manual e demorado (3-5 dias úteis).
-
-Vulnerabilidades na Recuperação:
-- Ausência de Immutable Backups: Backups podem ser deletados por contas comprometidas.
-- Ausência de Disaster Recovery Plan automatizado: Não há playbook ou automação para recuperação rápida; tempo de recuperação estimado em 2-4 horas.
-- Ausência de Notificação Automática: Usuários afetados não são notificados automaticamente sobre comprometimento de dados.
+*   Revogação de Acesso: Remoção manual de permissões de usuários comprometidos.
+    *   *Limitação:* Processo manual e lento, dependente de notificação prévia.
+*   Restauração de Backup (SharePoint): Recuperação de itens deletados ou corrompidos via lixeira ou suporte Microsoft.
+    *   *Limitação:* Granularidade limitada e tempo de recuperação (RTO) elevado para grandes volumes de dados; sem garantia de integridade contra ataques de ransomware (backups não imutáveis).
 
 ---
 
 ### RNF02 – Rastreabilidade e Não Repúdio (Auditabilidade)
 
-A. Monitoramento do RNF
+#### A. Táticas de Resistência (Prevenção)
+*Objetivo: Garantir que ações críticas sejam registradas e validadas.*
 
-Componentes Existentes:
-1. SharePoint Version History (Histórico de Versões)
-   - Tipo: Sistêmico
-   - Descrição: Rastreia versões de documentos e listas, registrando quem modificou e quando.
-   - Limitação: Não captura o que foi modificado (apenas que houve modificação); difícil rastreamento de ações específicas; versionamento limitado a 500 versões por padrão.
+*   Versionamento Automático (SharePoint): Criação de novas versões de documentos a cada salvamento.
+    *   *Limitação:* Não captura a intenção da mudança nem impede alterações diretas sem fluxo de aprovação.
+*   Fluxos de Aprovação (Power Automate): Exigência de validação para documentos chave (ex: TAP).
+    *   *Limitação:* Cobre apenas uma fração dos artefatos; pode ser contornado por usuários com permissões de edição direta.
 
-2. Power Automate Run History (Histórico de Execução de Fluxos)
-   - Tipo: Sistêmico
-   - Descrição: Registra execuções de workflows automatizados (aprovações, notificações).
-   - Limitação: Retenção de apenas 28 dias; não captura ações manuais; logs não estruturados; sem exportação automatizada.
+#### B. Táticas de Detecção (Monitoramento)
+*Objetivo: Rastrear a autoria e a cronologia das ações.*
 
-3. Auditoria Manual de Documentos
-   - Tipo: Manual
-   - Descrição: Revisão manual de documentos em caso de suspeita de inconsistência.
-   - Limitação: Realizada apenas reativamente; não permite reconstrução confiável de eventos; alta dependência de memória humana.
+*   Histórico de Versões: Registro de "quem" e "quando" alterou um arquivo.
+    *   *Limitação:* Não detalha "o que" foi alterado dentro do conteúdo de arquivos complexos (ex: células específicas no Excel) e não consolida logs de diferentes fontes.
+*   Logs de Execução de Fluxos: Registro de aprovações e rejeições nos workflows.
+    *   *Limitação:* Logs técnicos de difícil interpretação para auditoria de negócio e com retenção curta (28 dias).
 
-Como é Feito o Monitoramento:
-- Sistemicamente (parcial): SharePoint e Power Automate geram logs automaticamente, mas não há consolidação centralizada ou análise proativa.
-- Manualmente: Equipe do PMO revisa manualmente históricos de versões em caso de dúvidas ou conflitos.
+#### C. Táticas de Recuperação
+*Objetivo: Reconstruir eventos passados e reverter estados inválidos.*
 
-Vulnerabilidades no Monitoramento:
-- Ausência de Trilha de Auditoria Centralizada: Logs dispersos entre SharePoint, Power Automate e ferramentas locais (Miro, Excel).
-- 30-50% das transações críticas não rastreadas: Edições no Miro e documentos Office não geram logs estruturados.
-- Ausência de Dashboard de Auditoria: Não há visualização consolidada de todas as ações críticas (consultas, modificações, aprovações).
+*   Rollback de Versão: Funcionalidade nativa para reverter um documento a um estado anterior.
+    *   *Limitação:* Reversão manual, item a item; risco de perda de dados legítimos inseridos após a versão restaurada.
+*   Auditoria Forense Manual: Análise de logs dispersos para investigar incidentes.
+    *   *Limitação:* Processo moroso e inconclusivo devido à falta de logs centralizados e imutáveis (WORM), impossibilitando o não-repúdio efetivo.
 
----
-
-B. Resolução do RNF (Preventiva e Reativa)
-
-Componentes Preventivos:
-1. Versionamento Automático do SharePoint
-   - Tática: Preservação de histórico de alterações.
-   - Descrição: Cada modificação em documentos e listas gera uma nova versão automaticamente.
-   - Limitação: Não impede alterações indevidas; apenas permite reversão manual; não registra contexto da mudança (motivo, justificativa).
-
-2. Workflow de Aprovação (Power Automate)
-   - Tática: Validação prévia de mudanças críticas.
-   - Descrição: Documentos críticos (ex: TAP) exigem aprovação formal antes de publicação.
-   - Limitação: Cobre apenas ~20% dos documentos; aprovações podem ser contornadas por edições diretas; não impede modificações pós-aprovação.
-
-Componentes Reativos:
-1. Restauração de Versão Anterior (SharePoint)
-   - Tática: Reversão de alterações indevidas.
-   - Descrição: Administradores podem restaurar versões anteriores de documentos.
-   - Limitação: Ação manual; tempo de resposta de 1-4 horas; não notifica automaticamente sobre necessidade de reversão.
-
-2. Análise Manual de Logs (Pós-Inconsistência)
-   - Tática: Investigação de inconsistências.
-   - Descrição: Equipe revisa históricos de versões e logs para identificar origem de erros.
-   - Limitação: Processo lento (2-3 dias úteis); dependente de interpretação humana; logs podem estar incompletos.
-
-Vulnerabilidades na Resolução:
-- Ausência de Log Imutável (WORM): Logs podem ser modificados ou excluídos por administradores; não garante não repúdio.
-- Ausência de Assinatura Digital: Documentos críticos não possuem assinatura digital; impossível garantir autoria e integridade.
-- Ausência de Alertas de Anomalia: Não há detecção automática de padrões suspeitos.
-
----
-
-C. Recuperação em Caso de Quebra de Serviço
-
-Componentes de Recuperação:
-1. Histórico de Versões (SharePoint)
-   - Tática: Reconstrução de estado anterior.
-   - Descrição: Permite restaurar documentos para versões anteriores (até 500 versões).
-   - Limitação: Recuperação manual e granular; não restaura automaticamente todas as dependências; versões antigas podem ter sido purgadas.
-
-2. Backup de Lixeira (SharePoint)
-   - Tática: Recuperação de itens deletados.
-   - Descrição: Itens deletados permanecem em lixeira por 93 dias.
-   - Limitação: Recuperação manual; não protege contra deleção maliciosa por administrador; não garante integridade de relações entre itens.
-
-3. Auditoria Forense Manual
-   - Tática: Reconstrução de eventos via análise de logs.
-   - Descrição: Equipe analisa logs dispersos para identificar quem modificou o quê e quando.
-   - Limitação: Processo lento (3-5 dias úteis); logs incompletos (30-50% de cobertura); sem garantia de reconstrução confiável.
-
-Vulnerabilidades na Recuperação:
-- Ausência de Point-in-Time Recovery: Não é possível restaurar o sistema para um estado específico no tempo de forma automatizada.
-- Ausência de Backup de Logs: Logs não são preservados de forma imutável; podem ser perdidos antes da investigação.
-- MTTR elevado: Tempo médio de recuperação estimado em 2-4 horas para documentos individuais; 1-2 dias úteis para reconstrução completa de eventos.
-
----
-
-### RNF03 – Portabilidade e Flexibilidade (Adaptabilidade a Novas Fontes de Dados)
-
-A. Monitoramento do RNF
-
-Componentes Existentes:
-1. Documentação Informal de Integrações
-   - Tipo: Manual
-   - Descrição: Planilhas e documentos descrevendo como dados são extraídos do SharePoint, Miro e Excel.
-   - Limitação: Documentação desatualizada; mantida apenas por membros-chave da equipe; sem versionamento ou validação formal.
-
-2. Testes Manuais de Migração
-   - Tipo: Manual
-   - Descrição: Quando há mudança de ferramenta, equipe realiza testes manuais de exportação/importação.
-   - Limitação: Não há suite automatizada de testes; validação superficial; alto risco de perda de dados não detectada.
-
-Como é Feito o Monitoramento:
-- Manualmente: Equipe identifica problemas de integração apenas quando surgem inconsistências ou erros reportados por usuários.
-- Ausência de monitoramento sistêmico: Não há métricas sobre acoplamento, dependências ou impacto de mudanças de ferramentas.
-
-Vulnerabilidades no Monitoramento:
-- Ausência de Testes de Portabilidade Automatizados: Não há validação contínua de compatibilidade com novas fontes de dados.
-- Ausência de Métricas de Acoplamento: Não é possível medir quantitativamente o grau de dependência de ferramentas específicas.
-- Documentação como Conhecimento Tácito: Dependência de conhecimento de indivíduos-chave.
-
----
-
-B. Resolução do RNF (Preventiva e Reativa)
-
-Componentes Preventivos:
-- Nenhum componente preventivo identificado.
-  - Vulnerabilidade crítica: Sistema atual não possui camada de abstração (Anti-Corruption Layer) ou padrões de design que isolem a lógica de negócio das fontes de dados.
-
-Componentes Reativos:
-1. Migração Manual de Dados
-   - Tática: Reescrita e adaptação manual de processos.
-   - Descrição: Quando há mudança de ferramenta, equipe exporta dados manualmente, transforma formato e importa no novo sistema.
-   - Limitação: Processo lento (estimado em 2-4 semanas para migração completa); alta taxa de erro (10-15%); perda de dados não estruturados.
-
-2. Reescrita de Integrações
-   - Tática: Desenvolvimento ad-hoc de novos conectores.
-   - Descrição: Equipe de TI desenvolve scripts ou fluxos do Power Automate específicos para nova ferramenta.
-   - Limitação: Tempo de desenvolvimento estimado em 1-3 meses; sem reutilização de código; sem testes automatizados.
-
-Vulnerabilidades na Resolução:
-- Ausência de Anti-Corruption Layer: Lógica de negócio diretamente acoplada ao formato das ferramentas atuais; mudança exige reescrita de >50% do código/processos.
-- Ausência de ETL Automatizado: Não há pipeline de transformação de dados que possa ser reconfigurado para novas fontes.
-- Ausência de Contrato de Dados: Não há especificação formal de estrutura de dados; cada integração é única e não reutilizável.
-
----
-
-C. Recuperação em Caso de Quebra de Serviço
-
-Componentes de Recuperação:
-1. Backup Manual de Dados de Origem
-   - Tática: Preservação de estado anterior.
-   - Descrição: Antes de migrações, equipe realiza backup manual (exportação para Excel/CSV).
-   - Limitação: Backup não estruturado; sem validação de integridade; recuperação manual e lenta (2-3 dias úteis).
-
-2. Rollback Manual
-   - Tática: Reversão para ferramenta anterior.
-   - Descrição: Em caso de falha crítica em migração, equipe retorna para ferramenta antiga.
-   - Limitação: Processo lento (1-2 semanas); perda de dados inseridos durante período de transição; impacto operacional alto.
-
-Vulnerabilidades na Recuperação:
-- Ausência de Estratégia de Migração Gradual: Migrações são "big bang"; alto risco de falha total.
-- Ausência de Validação Automatizada de Migração: Não há verificação de integridade, completude e consistência de dados migrados.
-- RPO elevado: Perda aceitável de dados estimada em 1-2 semanas.
-
----
-
-### RNF04 – Interoperabilidade (Integração com Ferramentas Externas via APIs)
-
-A. Monitoramento do RNF
-
-Componentes Existentes:
-1. Monitoramento Manual de Dashboards do Power BI
-   - Tipo: Manual
-   - Descrição: Equipe verifica visualmente se dashboards estão atualizados e se dados parecem consistentes.
-   - Limitação: Verificação não sistemática; dependente de usuários reportarem problemas; não detecta falhas silenciosas.
-
-2. Logs de Execução do Power Automate (Integrações)
-   - Tipo: Sistêmico
-   - Descrição: Fluxos de integração (SharePoint → Power BI) registram execuções e erros.
-   - Limitação: Logs retidos por 28 dias; sem alertas automáticos para falhas; análise reativa.
-
-Como é Feito o Monitoramento:
-- Manualmente: Equipe identifica problemas de integração quando usuários reportam dados desatualizados ou inconsistentes.
-- Sistemicamente (muito parcial): Power Automate gera logs de erro, mas não há dashboard de monitoramento ou sistema de alertas.
-
-Vulnerabilidades no Monitoramento:
-- Ausência de Health Check de APIs: Não há verificação proativa de disponibilidade e latência das integrações.
-- Ausência de Métricas de SLA: Não são medidos uptime, latência ou taxa de erro das integrações.
-- Detecção reativa: Problemas identificados apenas após impacto nos usuários (defasagem média de 1-3 dias).
-
----
-
-B. Resolução do RNF (Preventiva e Reativa)
-
-Componentes Preventivos:
-1. SharePoint REST API (Básica)
-   - Tática: Exposição de dados via API nativa.
-   - Descrição: SharePoint oferece API REST para consulta de listas e documentos.
-   - Limitação: API genérica; sem customização para modelo de negócio do PMO; sem contrato OpenAPI; sem versionamento; difícil de usar.
-
-2. Autenticação OAuth 2.0 (Básica)
-   - Tática: Controle de acesso às APIs.
-   - Descrição: Integrações exigem autenticação via Azure AD.
-   - Limitação: Sem rate limiting; sem controle granular de escopos; sem revogação automática de tokens expirados.
-
-Componentes Reativos:
-1. Reexecução Manual de Integrações (Power Automate)
-   - Tática: Tentativa de recuperação de falhas.
-   - Descrição: Administradores reexecutam manualmente fluxos que falharam.
-   - Limitação: Ação manual; tempo de resposta de 4-8 horas; não resolve causa raiz do problema.
-
-2. Exportação/Importação Manual (Fallback)
-   - Tática: Método alternativo de integração.
-   - Descrição: Em caso de falha da API, equipe exporta dados manualmente para Excel e importa no Power BI.
-   - Limitação: Processo lento (2-4 horas); alto risco de erro; não escalável.
-
-Vulnerabilidades na Resolução:
-- Ausência de API Gateway: Não há camada de gerenciamento de APIs (rate limiting, caching, transformação de dados).
-- Ausência de Circuit Breaker: Integrações não possuem mecanismo de proteção contra falhas em cascata.
-- Ausência de Retry Logic Automatizado: Falhas temporárias não são tratadas com retentativas automáticas; requerem intervenção manual.
-
----
-
-C. Recuperação em Caso de Quebra de Serviço
-
-Componentes de Recuperação:
-1. Cache Local do Power BI
-   - Tática: Dados em cache permitem visualização mesmo com API indisponível.
-   - Descrição: Power BI mantém cópia local dos dados importados.
-   - Limitação: Cache desatualizado (24-48 horas); usuários podem tomar decisões com dados obsoletos; sem notificação de desatualização.
-
-2. Reprocessamento Manual de Dados
-   - Tática: Recriação manual de datasets.
-   - Descrição: Equipe exporta dados manualmente do SharePoint e recria datasets no Power BI.
-   - Limitação: Processo lento (4-8 horas); alto risco de erro; impacto operacional (dashboards indisponíveis).
-
-Vulnerabilidades na Recuperação:
-- Ausência de Sincronização em Tempo Real: Não há mecanismo de event sourcing ou streaming para atualização contínua.
-- Ausência de Fallback Automatizado: Sistema não detecta automaticamente falha de integração e aciona método alternativo.
-- MTTR elevado: Tempo médio de recuperação estimado em 4-8 horas.
-
----
-
-Síntese da Seção 5.2
-
-A análise das táticas e componentes arquiteturais do sistema atual revela um padrão consistente de deficiências críticas:
-- Monitoramento: Principalmente manual; logs dispersos e não correlacionados.
-- Prevenção: Controles básicos (RBAC, versionamento); sem automação avançada.
-- Reação: Ações manuais com tempo de resposta de 4-8 horas.
-- Recuperação: Backups nativos sem imutabilidade; recuperação manual.
+A análise das táticas e componentes arquiteturais do sistema atual, focada em Segurança e Rastreabilidade, revela um padrão consistente de deficiências críticas:
+- Monitoramento (Detecção): Principalmente manual e reativo; logs dispersos e não correlacionados, dificultando a identificação tempestiva de incidentes.
+- Prevenção (Resistência): Controles básicos (RBAC, versionamento) dependentes de configuração manual e sem automação avançada para impedir violações.
+- Recuperação: Ações manuais com tempo de resposta elevado e backups que não garantem imutabilidade ou recuperação granular rápida.
 
 Impacto no Negócio:
-- Detecção tardia de problemas: Média de 1-3 dias para identificar falhas.
-- Tempo de recuperação elevado: MTTR de 2-4 horas para incidentes simples; 1-2 dias para incidentes complexos.
-- Alto esforço manual: Estimativa de 40-60 horas/mês gastas em atividades reativas.
-- Risco de não conformidade: Ausência de logs imutáveis e trilhas de auditoria completas compromete conformidade regulatória.
+- Risco de Segurança: Vulnerabilidade a acessos indevidos e vazamento de dados sem detecção imediata.
+- Falta de Conformidade: Ausência de logs imutáveis e trilhas de auditoria completas compromete a auditabilidade e o não-repúdio.
+- Ineficiência Operacional: Alto esforço manual para gestão de acessos e correções, desviando foco de atividades estratégicas.
 
-Essas deficiências justificam a necessidade de componentes arquiteturais novos (SIEM, Anti-Corruption Layer, API Gateway, logs imutáveis) que serão detalhados na Seção 6.
-
----
+Essas deficiências justificam a necessidade de componentes arquiteturais novos (como SIEM e logs imutáveis) que serão detalhados na Seção 6.
 
 ## 5.3 Análise de Causas e Impactos
 
-Esta subseção apresenta uma análise integrada das causas das vulnerabilidades encontradas nos RNFs do sistema atual e seus impactos sobre o negócio e o desempenho operacional. O objetivo é consolidar o diagnóstico arquitetural e estabelecer a base para as decisões de evolução do sistema.
+Uma análise integrada das causas das vulnerabilidades encontradas nos RNFs do sistema atual e seus impactos sobre o negócio e o desempenho operacional.
 
 A análise segue o framework ATAM (Architecture Tradeoff Analysis Method), relacionando:
 1. Causas Raiz: Componentes ausentes ou defeituosos que provocam as limitações.
 2. Impactos Técnicos: Efeitos diretos sobre atributos de qualidade (desempenho, segurança, confiabilidade).
 3. Impactos no Negócio: Consequências para os processos do PMO, tomada de decisão e resultados estratégicos.
 
----
-
-Análise por RNF
-
-RNF01 – Segurança (Confidencialidade e Integridade de Dados)
+### RNF01 – Segurança (Confidencialidade e Integridade de Dados)
 
 Causas Raiz Identificadas:
 
-1. Ausência de Monitoramento de Tráfego de Rede (Network Traffic Monitoring)
+- Ausência de Monitoramento de Tráfego de Rede (Network Traffic Monitoring)
    - Componente ausente: Sistema de detecção de tráfego de saída (egress filtering).
    - Causa: Não há visibilidade sobre dados sendo enviados para serviços externos.
    - Evidência: Impossibilidade de verificar se dados de projetos estão sendo transmitidos para APIs públicas de IA ou armazenamento não homologado.
 
-2. Ausência de SIEM (Security Information and Event Management)
+- Ausência de SIEM (Security Information and Event Management)
    - Componente ausente: Plataforma centralizada de correlação de eventos de segurança.
    - Causa: Logs dispersos (Azure AD, SharePoint) não são correlacionados; padrões suspeitos não são detectados.
    - Evidência: Tentativas de acesso indevido identificadas apenas reativamente, com atraso de 1-3 meses.
 
-3. Configuração Manual de Permissões
+- Configuração Manual de Permissões
    - Componente defeituoso: Processo manual via Power Automate e grupos do SharePoint.
    - Causa: Alta taxa de erro humano (5-10%); falta de hierarquização automática baseada em papéis.
    - Evidência: Auditorias trimestrais identificam consistentemente permissões mal configuradas.
 
-4. Ausência de MFA Obrigatório
+- Ausência de MFA Obrigatório
    - Componente ausente: Política de autenticação forte para todos os perfis.
    - Causa: Dependência exclusiva de senha; vulnerável a comprometimento de credenciais.
    - Evidência: Possibilidade de acesso indevido via credenciais roubadas.
+
+Impactos no Negócio:
+- Risco Regulatório e de Conformidade
+   - Descrição: Ausência de controles adequados pode violar LGPD e políticas internas.
+   - Consequência: Multas regulatórias; danos à reputação; perda de confiança de stakeholders.
+
+- Exposição de Informações Estratégicas
+   - Descrição: Orçamentos e cronogramas podem ser acessados por usuários não autorizados.
+   - Consequência: Perda de vantagem competitiva em licitações; impacto financeiro potencial.
+
+- Perda de Produtividade por Retrabalho
+   - Descrição: Permissões mal configuradas geram tickets de suporte; investigação consome horas.
+   - Consequência: Custo operacional e perda de eficiência.
 
 Impactos Técnicos:
 - Confidencialidade: Alto risco de vazamento de dados sensíveis.
@@ -1250,41 +896,26 @@ Impactos Técnicos:
 - Disponibilidade: Risco de bloqueio de acessos legítimos.
 - Auditabilidade: Detecção tardia de tentativas de invasão.
 
-Impactos no Negócio:
-1. Risco Regulatório e de Conformidade
-   - Descrição: Ausência de controles adequados pode violar LGPD e políticas internas.
-   - Consequência: Multas regulatórias; danos à reputação; perda de confiança de stakeholders.
-
-2. Exposição de Informações Estratégicas
-   - Descrição: Orçamentos e cronogramas podem ser acessados por usuários não autorizados.
-   - Consequência: Perda de vantagem competitiva em licitações; impacto financeiro potencial.
-
-3. Perda de Produtividade por Retrabalho
-   - Descrição: Permissões mal configuradas geram tickets de suporte; investigação consome horas.
-   - Consequência: Custo operacional e perda de eficiência.
-
----
-
-RNF02 – Rastreabilidade e Não Repúdio (Auditabilidade)
+### RNF02 – Rastreabilidade e Não Repúdio (Auditabilidade)
 
 Causas Raiz Identificadas:
 
-1. Ausência de Sistema Centralizado de Logs Imutáveis
+- Ausência de Sistema Centralizado de Logs Imutáveis
    - Componente ausente: Banco de dados de auditoria com política WORM.
    - Causa: Logs dispersos entre SharePoint, Power Automate e ferramentas locais; sem garantia de imutabilidade.
    - Evidência: Logs podem ser modificados ou excluídos por administradores.
 
-2. Cobertura Parcial de Transações (30-50% não rastreadas)
+- Cobertura Parcial de Transações (30-50% não rastreadas)
    - Componente ausente: Instrumentação de logging em todas as camadas.
    - Causa: Ferramentas locais e manuais não geram logs estruturados.
    - Evidência: Alterações em mapas de benefícios e documentos não são rastreadas.
 
-3. Retenção Insuficiente de Logs
+- Retenção Insuficiente de Logs
    - Componente defeituoso: Políticas de retenção padrão (28-90 dias).
    - Causa: Logs purgados antes de auditorias anuais.
    - Evidência: Auditorias dependem de memória humana.
 
-4. Ausência de Assinatura Digital em Documentos Críticos
+- Ausência de Assinatura Digital em Documentos Críticos
    - Componente ausente: Mecanismo de certificação digital.
    - Causa: Impossível garantir autoria e integridade de documentos críticos.
 
@@ -1295,74 +926,26 @@ Impactos Técnicos:
 - Conformidade: Não atendimento a requisitos de auditoria regulatória.
 
 Impactos no Negócio:
-1. Risco Jurídico e de Compliance
+   
+- Risco Jurídico e de Compliance
    - Descrição: Impossibilidade de comprovar autoria de decisões críticas.
    - Consequência: Vulnerabilidade em disputas judiciais; custos jurídicos.
 
-2. Perda de Governança Corporativa
+- Perda de Governança Corporativa
    - Descrição: Ausência de trilha auditável compromete prestação de contas.
    - Consequência: Dificuldade em demonstrar uso adequado de recursos públicos.
 
-3. Retrabalho em Investigações e Auditorias
+- Retrabalho em Investigações e Auditorias
    - Descrição: Investigações consomem dias úteis de análise manual.
    - Consequência: Custo operacional anual relevante.
 
-4. Impossibilidade de Análise de Tendências
+- Impossibilidade de Análise de Tendências
    - Descrição: Sem histórico confiável, não é possível identificar padrões.
    - Consequência: Oportunidades de melhoria perdidas.
 
----
+### Análise Consolidada de Trade-offs do Sistema Atual
 
-RNF03 – Portabilidade e Flexibilidade (Adaptabilidade a Novas Fontes de Dados)
-
-Causas Raiz Identificadas:
-1. Ausência de Anti-Corruption Layer
-2. Ausência de Pipeline ETL Automatizado
-3. Ausência de Contrato de Dados (Data Contract / API Schema)
-4. Ausência de Testes de Portabilidade Automatizados
-
-Impactos Técnicos:
-- Modificabilidade: Alto custo de mudança de ferramentas.
-- Manutenibilidade: Conhecimento concentrado em indivíduos-chave.
-- Interoperabilidade: Baixa capacidade de integração com novas ferramentas.
-- Confiabilidade: Inconsistências de dados entre fontes.
-
-Impactos no Negócio:
-- Custo Elevado de Evolução Tecnológica.
-- Risco de Vendor Lock-in.
-- Perda de Produtividade por Inconsistências de Dados.
-- Impedimento à Inovação e Transformação Digital.
-
----
-
-RNF04 – Interoperabilidade (Integração com Ferramentas Externas via APIs)
-
-Causas Raiz Identificadas:
-1. Ausência de APIs Customizadas para Modelo de Negócio do PMO
-2. Ausência de API Gateway
-3. Ausência de Sincronização em Tempo Real (Event Sourcing / Streaming)
-4. Ausência de Documentação de APIs (Contrato OpenAPI)
-
-Impactos Técnicos:
-- Interoperabilidade: Dificuldade de integração com novas ferramentas.
-- Desempenho: Defasagem de dados em dashboards.
-- Escalabilidade: Baixa capacidade de suportar aumento de volume.
-- Usabilidade: Dashboards desatualizados prejudicam tomada de decisão.
-
-Impactos no Negócio:
-- Decisões Estratégicas com Dados Desatualizados.
-- Alto Esforço Manual de Integração.
-- Baixa Agilidade em Resposta a Mudanças.
-- Risco de Falha em Escalabilidade.
-
----
-
-Análise Consolidada de Trade-offs do Sistema Atual
-
-Decisões arquiteturais priorizaram velocidade de implementação e baixo custo inicial, gerando dívida técnica arquitetural que impacta segurança, auditabilidade, flexibilidade e interoperabilidade. A correção exige implementação de componentes ausentes (SIEM, logs imutáveis, ACL, API Gateway) e priorização de ações com base em risco x impacto.
-
----
-
+Decisões arquiteturais priorizaram velocidade de implementação e baixo custo inicial, gerando dívida técnica arquitetural que impacta severamente a segurança e a auditabilidade. A correção exige implementação de componentes ausentes (SIEM, logs imutáveis) e priorização de ações com base em risco x impacto, focando na proteção e rastreabilidade dos dados críticos.
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
@@ -2006,17 +1589,802 @@ Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; 
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
-_(Descreva brevemente a implementação prática das táticas e componentes arquiteturais definidos.)_
 
----
+Esta seção documenta como os mecanismos e componentes associados aos Requisitos Não Funcionais (RNFs) foram especificados, codificados e testados através de Cadeias de Markov. A abordagem segue TDD (Test-Driven Development), iniciando pela especificação de cenários e critérios de aceitação, seguida pela codificação dos componentes e pelos testes automatizados baseados em Cadeias de Markov.
 
-## 8.1 Testes e Validação dos Mecanismos
-_(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
+## 8.1. Especificação e Codificação dos Testes Não Funcionais dos Componentes (TDD)
 
----
+Uma maneira de delimitar casos de teste de um sistema de forma simplificada, acessibilizando o entendimento sobre os critérios de qualidade e de aceitação de funcionalidades de uma arquitetura, é a utilização da linguagem Gherkin. A seguir, tem-se a delimitação dos testes, por requisitos, nessa formatação.
+
+#### Funcionalidade: Confidencialidade no Processamento por IA
+**Como** administrador de segurança do Metrô
+**Eu quero** garantir que dados sensíveis sejam processados exclusivamente no tenant homologado
+**Para** prevenir vazamentos para serviços externos não aprovados
+
+- **Cenário**: Processamento seguro de dados sensíveis no tenant homologado
+- Dado que o sistema está configurado com monitoramento de rede ativo
+- E o firewall está bloqueando APIs externas não aprovadas
+- Quando são realizadas 100.000 chamadas de API com dados sensíveis
+- Então pelo menos 99% das chamadas devem ser processadas no tenant do Metrô
+- E nenhum dado sensível deve ser enviado para APIs externas não homologadas
+
+- **Cenário**: Detecção e bloqueio de tentativas de vazamento
+- Dado que o sistema está em estado vulnerável
+- Quando ocorre uma tentativa de acesso a API externa
+- Então o firewall deve bloquear a tentativa
+- E registrar a tentativa no relatório de segurança
+
+- **Cenário**: Validação de endpoints homologados
+- Dado que uma chamada de API é iniciada
+- Quando a chamada contém dados sensíveis
+- Então o destino deve ser exclusivamente "API_IA_METRO"
+- E não devem existir chamadas para "API_EXTERNA_OPENAI" ou "API_EXTERNA_GOOGLE"
+
+#### Funcionalidade: Rastreabilidade e não repúdio das operações de portfólio
+
+**Como** gestor de portfólio
+**Quero** que as ações relevantes sejam registradas em log imutável
+**Para** que eu possa rastrear e comprovar qualquer operação realizada
+
+- **Cenário**: Registro bem-sucedido de evento de auditoria
+- Dado que o sistema de auditoria está disponível
+- E o usuário "USUARIO_001" está autenticado
+- Quando o usuário realiza uma consulta de status do portfólio
+- Então um evento de auditoria deve ser registrado
+- E o estado do sistema de logs deve ser "Log_Registrado"
+
+- **Cenário**: Falha no registro de log
+- Dado que o sistema de auditoria está indisponível
+- Quando o usuário gera um relatório de projetos
+- Então o sistema deve identificar uma "Falha_Registro"
+- E o evento deve ser contabilizado para análise de confiabilidade
+
+- **Cenário**: Tentativa de alteração de log
+- Dado que existe um log registrado
+- E um agente malicioso tenta alterar o registro
+- Quando a tentativa de alteração é detectada
+- Então o estado deve ser "Tentativa_Alteracao"
+- E a tentativa deve ser registrada em log de segurança
+- E o log original deve permanecer imutável
+
+- **Cenário**: Verificação da meta de rastreabilidade
+- Dado que foram simuladas 100000 interações de auditoria
+- Quando o modelo de Markov calcula a taxa de logs registrados com sucesso
+- Então a taxa deve ser maior ou igual a 99%
+- E o status do RNF02 deve ser "ATENDIDO"
+
+
+#### Funcionalidade: Portabilidade entre Fontes de Dados
+- **Cenário**: Migração Transparente plataforma de dados de origem para outra
+- Dado que o sistema está configurado com a camada Anti-Corruption Layer
+- E a fonte de dados atual é SHAREPOINT_ONPREMISES
+- Quando é executada a migração para PROJECT_PREMIUM
+- E são realizadas 1000 operações de geração de relatório
+- Então pelo menos 900 operações devem ser bem-sucedidas
+- E o tempo médio de resposta deve ser inferior a 2 segundos
+- E o código-fonte principal não sofre alterações
+
+- **Cenário**: Consistência entre Fontes de Dados Múltiplas
+- Dado que o sistema suporta múltiplas fontes de dados
+- Quando são executados testes idênticos em SHAREPOINT e PROJECT_PREMIUM
+- Então os resultados dos relatórios devem ser consistentes em 95% dos casos
+- E a estrutura de dados normalizada deve ser idêntica
+- E as métricas de desempenho devem variar menos de 5%
+
+- **Cenário**: Resiliência a Mudanças de Estrutura
+- Dado que uma fonte de dados altera seu schema de dados
+- Quando a camada de abstração detecta a mudança
+- Então o sistema deve adaptar automaticamente em 95% dos casos
+- E as funcionalidades críticas devem permanecer operacionais
+- E os usuários não devem perceber a transição
+
+- **Cenário**: Validação de Agnosticismo do Core
+- Dado que o código core do sistema é versionado
+- Quando são alternadas as fontes de dados durante 24h
+- Então o hash do código core deve permanecer idêntico
+- E não devem ocorrer falhas por incompatibilidade de fonte
+
+### Funcionalidade: Rastreabilidade e não repúdio das operações de portfólio
+
+**Como** gestor de portfólio  
+**Quero** que as ações relevantes sejam registradas em log imutável  
+**Para** que eu possa rastrear e comprovar qualquer operação realizada  
+
+- **Cenário**: Registro bem-sucedido de evento de auditoria  
+- Dado que o sistema de auditoria está disponível  
+- E o usuário "USUARIO_001" está autenticado  
+- Quando o usuário realiza uma consulta de status do portfólio  
+- Então um evento de auditoria deve ser registrado  
+- E o estado do sistema de logs deve ser "Log_Registrado"  
+
+- **Cenário**: Falha no registro de log  
+- Dado que o sistema de auditoria está indisponível  
+- Quando o usuário gera um relatório de projetos  
+- Então o sistema deve identificar uma "Falha_Registro"  
+- E o evento deve ser contabilizado para análise de confiabilidade  
+
+- **Cenário**: Tentativa de alteração de log  
+- Dado que existe um log registrado  
+- E um agente malicioso tenta alterar o registro  
+- Quando a tentativa de alteração é detectada  
+- Então o estado deve ser "Tentativa_Alteracao"  
+- E a tentativa deve ser registrada em log de segurança  
+- E o log original deve permanecer imutável  
+
+- **Cenário**: Verificação da meta de rastreabilidade  
+- Dado que foram simuladas 100000 interações de auditoria  
+- Quando o modelo de Markov calcula a taxa de logs registrados com sucesso  
+- Então a taxa deve ser maior ou igual a 99%  
+- E o status do RNF02 deve ser "ATENDIDO"  
+
+
+### Funcionalidade: Interoperabilidade e Integração via API
+
+**Como** analista de portfólio  
+**Quero** consumir dados via API em até 10 segundos  
+**Para que** dashboards externos sejam atualizados com boa experiência de uso  
+
+- Cenário: Chamadas à API dentro do tempo esperado  
+- Dado que a API está disponível  
+- E o cliente "POWER_BI_DASHBOARD" consome o endpoint "GET /api/portfolio/status"  
+- Quando são realizadas N chamadas ao endpoint  
+- Então pelo menos 90% das chamadas devem ter tempo de resposta menor ou igual a 10 segundos  
+
+- Cenário: API lenta  
+- Dado que o sistema está sob alta carga  
+- Quando o cliente realiza chamadas à API  
+- Então algumas respostas podem ter tempo superior a 10 segundos  
+- E essas chamadas devem ser classificadas como "API_Lenta"  
+- E a porcentagem de chamadas lentas deve ser monitorada  
+
+- Cenário: API indisponível  
+- Dado que o serviço de API está fora do ar  
+- Quando o cliente tenta acessar qualquer endpoint  
+- Então a chamada deve ser classificada como "API_Indisponivel"  
+- E o status HTTP deve ser 503  
+
+- Cenário: Avaliação da meta de desempenho da API  
+- Dado que foram simuladas 50000 chamadas de API  
+- Quando o modelo de Markov calcula o percentual de chamadas com tempo de resposta ≤ 10 segundos  
+- Então esse percentual deve ser maior ou igual a 90%  
+- E o resultado deve ser classificado como "META ATINGIDA" ou "META NÃO ATINGIDA"  
+
+## 8.2. User Stories relacionadas aos RNFs
+
+**RNF01 - User Story: Confidencialidade no Processamento por IA**
+
+**Como** administrador de segurança do Metrô
+**Eu preciso** que o sistema garanta que 99% dos dados sensíveis sejam processados exclusivamente no tenant homologado
+**Para que** os dados de projeto não sejam compartilhados com serviços externos não aprovados
+
+**Dados de Teste:**
+- Tipos de dados sensíveis: ORCAMENTO_PROJETO, DOCUMENTOS_CONTRATUAIS, DADOS_ESTRATEGICOS
+- Endpoints válidos: API_IA_METRO
+- Endpoints bloqueados: API_EXTERNA_OPENAI, API_EXTERNA_GOOGLE
+
+**Métrica de Sucesso:**
+- Taxa de processamento interno ≥ 99%
+
+
+**RNF02 - User Story: Registro de ações em log imutável**
+- **US01 – Registro de ações em log imutável**  
+- Como **gestor de portfólio**,  
+- Quero que **todas as consultas, geração de relatórios e alterações relevantes sejam registradas em log imutável**,  
+- Para que eu possa **rastrear quem fez o quê e comprovar as ações realizadas** (não repúdio).- 
+- **US02 – Monitoramento da confiabilidade do log**  
+- Como **responsável pela operação do sistema**,  
+- Quero **monitorar a taxa de sucesso no registro dos eventos de auditoria**,  
+- Para **garantir que o sistema de logs atenda a uma meta mínima de rastreabilidade (≥ 99%)**.
+
+
+**RNF03 - User Story: Adaptação a Diferentes Fontes de Dados**
+
+**Como** administrador de sistemas do Metrô  
+**Eu preciso** que o sistema opere sem alterações no código-fonte principal quando a plataforma de dados for substituída  
+**Para que** possamos migrar entre diferentes fontes de dados (SharePoint, Project Premium, etc.) sem impactar a funcionalidade do chatbot  
+
+**Dados de Teste:**  
+- Fontes de dados: SHAREPOINT_ONPREMISES, PROJECT_PREMIUM, AZURE_DEVOPS  
+- Funcionalidades críticas: GERACAO_RELATORIO_STATUS, CONSULTA_CRONOGRAMA, EXTRACAO_METRICAS  
+- Camada de abstração: ANTI_CORRUPTION_LAYER  
+
+**Métrica de Sucesso:**  
+- Taxa de sucesso ≥ 90% em todas as fontes de dados sem alteração do core  
+
+
+**RNF04 - User Story: Consumo de dados via API**
+- **Como** analista de portfólio,  
+- **Quero** consumir dados de portfólio e indicadores via API em até 10 segundos,  
+- **Para que** dashboards externos sejam atualizados sem comprometer a experiência de uso.- US04 – Monitoramento da performance da API  
+- **Como** responsável técnico pela integração,  
+- **Quero** monitorar a porcentagem de chamadas da API que respondem em ≤ 10s,  
+- **Para** garantir que pelo menos 90% das requisições atendam à meta de desempenho.
+
+
+### 8.3. Dados de Entrada/Saída e Critérios de Aceitação
+
+#### RNF01 – Confiabilidade
+
+```json
+DADOS DE ENTRADA
+
+entradas_teste = {
+    "total_chamadas": 100000,
+    "dados_sensiveis": [
+        "ORCAMENTO_PROJETO",
+        "DOCUMENTOS_CONTRATUAIS", 
+        "DADOS_ESTRATEGICOS",
+        "INFORMACOES_PESSOAIS",
+        "RELATORIOS_CONFIDENCIAIS"
+    ],
+    "endpoints_monitorados": [
+        "API_IA_METRO",        # Homologado
+        "API_EXTERNA_OPENAI",  # Não aprovado
+        "API_EXTERNA_GOOGLE",  # Não aprovado
+        "BLOQUEIO_FIREWALL"    # Tentativa bloqueada
+    ],
+    "estados_sistema": [
+        "Processamento_Interno",
+        "Vazamento_Externo", 
+        "Tentativa_Bloqueada",
+        "Sistema_Vulneravel"
+    ]
+}
+
+
+
+DADOS DE SAÍDA 
+
+saidas_esperadas = {
+    "metricas_desempenho": {
+        "taxa_processamento_interno": "≥ 99.0%",
+        "vazamentos_externos": "0%",
+        "tentativas_bloqueadas": "≥ 0%",
+        "chamadas_vulneraveis": "≤ 1%"
+    },
+    "relatorio_seguranca": {
+        "status_rnf": "ATENDIDO",
+        "endpoints_acessados": {
+            "API_IA_METRO": "≥ 99%",
+            "API_EXTERNA_OPENAI": "0%", 
+            "API_EXTERNA_GOOGLE": "0%",
+            "BLOQUEIO_FIREWALL": "≤ 1%"
+        },
+        "alertas_seguranca": "Lista de tentativas bloqueadas"
+    }
+}
+```
+
+#### RNF02 – Rastreabilidade
+**DADOS DE ENTRADA**
+
+```json
+entradas_esperadas_rnf02 = {
+   "tipo_evento": ["consulta", "relatório", "sugestão", "acesso", "modificação"],
+   "usuario": "string",
+   "timestamp": "ISO 8601"
+}
+```
+
+**DADOS DE SAÍDA**
+
+```json
+saidas_esperadas_rnf02 = {
+   "metricas_auditoria": {
+      "taxa_sucesso_geral": "≥ 99.0%",
+      "falhas_registro": "≤ 1.0%",
+      "tentativas_alteracao": "≤ 0.5%",
+      "indisponibilidade_sistema": "≤ 0.5%"
+   },
+   "relatorio_auditoria": {
+      "status_rnf": "ATENDIDO",
+      "detalhamento_estados": {
+         "Log_Registrado": "≥ 99%",
+         "Falha_Registro": "≤ 1%",
+         "Tentativa_Alteracao": "≤ 0.5%",
+         "Sistema_Indisponivel": "≤ 0.5%"
+      },
+      "validacao_eventos": {
+         "CONSULTA": "REGISTRADO",
+         "RELATORIO": "REGISTRADO",
+         "MODIFICACAO": "REGISTRADO"
+      }
+   },
+   "avaliacao_sistema_logs": {
+      "integridade_registros": "100%",
+      "resiliencia_falhas": "≥ 99%",
+      "tempo_resposta_auditoria": "≤ 500ms"
+   }
+}
+```
+
+#### RNF03 – Performance
+```json
+DADOS DE ENTRADA
+
+entradas_teste_rnf03 = {
+    "total_testes_portabilidade": 1000,
+    "fontes_dados_suportadas": [
+        {
+            "id": "SHAREPOINT_ONPREMISES",
+            "tipo": "Plataforma Colaborativa",
+            "versao": "2019",
+            "mock_data": "dataset_sharepoint_mock.json"
+        },
+        {
+            "id": "PROJECT_PREMIUM", 
+            "tipo": "Gerenciamento Projetos",
+            "versao": "Online",
+            "mock_data": "dataset_project_mock.json"
+        },
+        {
+            "id": "AZURE_DEVOPS",
+            "tipo": "DevOps Platform",
+            "versao": "2024",
+            "mock_data": "dataset_azure_devops_mock.json"
+        }
+    ],
+    "funcionalidades_criticas": [
+        {
+            "nome": "GERACAO_RELATORIO_STATUS",
+            "complexidade": "ALTA",
+            "dependencias": ["PROJETOS", "TAREFAS", "PRAZOS"]
+        },
+        {
+            "nome": "CONSULTA_CRONOGRAMA",
+            "complexidade": "MEDIA", 
+            "dependencias": ["DATAS", "MARCOS", "DEPENDENCIAS"]
+        },
+        {
+            "nome": "EXTRACAO_METRICAS",
+            "complexidade": "ALTA",
+            "dependencias": ["METRICAS_DESEMPENHO", "INDICADORES_KPI"]
+        }
+    ],
+    "camada_abstracao": {
+        "nome": "ANTI_CORRUPTION_LAYER",
+        "componentes": [
+            "ADAPTADOR_DADOS",
+            "NORMALIZADOR_ESTRUTURA",
+            "TRADUTOR_METRICAS",
+            "VALIDADOR_CONSISTENCIA"
+        ]
+    }
+}
+
+DADOS DE SAIDA
+
+saidas_esperadas_rnf03 = {
+    "metricas_portabilidade": {
+        "taxa_sucesso_geral": "≥ 90.0%",
+        "tempo_resposta_medio": "≤ 2.0 segundos",
+        "consistencia_dados": "≥ 95.0%",
+        "taxa_falha_adaptacao": "≤ 5.0%"
+    },
+    "relatorio_portabilidade": {
+        "status_rnf": "ATENDIDO",
+        "desempenho_por_fonte": {
+            "SHAREPOINT_ONPREMISES": {
+                "sucesso": "≥ 90%",
+                "tempo_resposta": "≤ 2s",
+                "erros_adaptacao": "≤ 5%"
+            },
+            "PROJECT_PREMIUM": {
+                "sucesso": "≥ 90%", 
+                "tempo_resposta": "≤ 2s",
+                "erros_adaptacao": "≤ 5%"
+            },
+            "AZURE_DEVOPS": {
+                "sucesso": "≥ 90%",
+                "tempo_resposta": "≤ 2s", 
+                "erros_adaptacao": "≤ 5%"
+            }
+        },
+        "validacao_funcionalidades": {
+            "GERACAO_RELATORIO_STATUS": "FUNCIONAL",
+            "CONSULTA_CRONOGRAMA": "FUNCIONAL",
+            "EXTRACAO_METRICAS": "FUNCIONAL"
+        }
+    },
+    "avaliacao_camada_abstracao": {
+        "eficiencia_adaptadores": "≥ 95%",
+        "performance_traducao": "≤ 500ms",
+        "cobertura_normalizacao": "100%"
+    }
+}
+```
+
+#### RNF04 – API de Integração
+
+**DADOS DE ENTRADA**
+
+```json
+entradas_esperadas_rnf04 = {
+   "endpoint_chamado": "string",
+   "cliente_consumidor": ["Power BI", "Excel", "App"],
+   "carga_simulada": "integer"
+}
+```
+
+**DADOS DE SAÍDA**
+
+```json
+saidas_esperadas_rnf04 = {
+   "metricas_performance": {
+      "percentual_chamadas_sucesso": "≥ 90.0%",
+      "tempo_resposta_medio": "≤ 10.0 segundos",
+      "disponibilidade_api": "≥ 99.2%",
+      "taxa_chamadas_lentas": "≤ 5.8%"
+   },
+   "relatorio_performance": {
+      "status_rnf": "ATENDIDO",
+      "desempenho_por_estado": {
+         "API_Disponivel": {
+            "percentual": "≥ 93.4%",
+            "tempo_resposta": "≤ 10s"
+         },
+         "API_Lenta": {
+            "percentual": "≤ 5.8%",
+            "tempo_resposta": "> 10s"
+         },
+         "API_Indisponivel": {
+            "percentual": "≤ 0.8%",
+            "tempo_resposta": "N/A"
+         }
+      },
+      "validacao_chamadas": {
+         "Power BI": "FUNCIONAL",
+         "Excel": "FUNCIONAL",
+         "App": "FUNCIONAL"
+      }
+   },
+   "avaliacao_api": {
+      "eficiencia_respostas": "≥ 95%",
+      "tempo_resposta_p95": "≤ 8.7 segundos",
+      "tempo_resposta_p99": "≤ 14.2 segundos"
+   }
+}
+```
+
+Para exemplificar ainda melhor como os casos de teste se concretizarão em forma de fluxos, desenvolvemos um **diagrama de sequência** para cada requisito. Esses diagramas ilustram as interações entre os componentes do sistema, destacando os passos necessários para atender aos critérios de aceitação definidos. Cada diagrama detalha o fluxo de mensagens e ações entre os atores (usuários ou sistemas externos) e os componentes internos, como serviços de auditoria, APIs e camadas de abstração, permitindo uma visualização clara de como os testes automatizados validam os RNFs. 
+
+<div align="center">
+<p><sup>Figura X - Diagrama de Sequência - RNF01</sup></p>
+<img src="../documentos/img/DS01.png" >
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
+<div align="center">
+<p><sup>Figura X - Diagrama de Sequência - RNF02</sup></p>
+<img src="../documentos/img/DS02.png" >
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
+<div align="center">
+<p><sup>Figura X - Diagrama de Sequência - RNF03</sup></p>
+<img src="../documentos/img/DS03.png" >
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
+<div align="center">
+<p><sup>Figura X - Diagrama de Sequência - RNF04</sup></p>
+<img src="../documentos/img/DS04.png" >
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
 
 # 9. Revisão do Modelo de Simulação do Sistema Novo
-_(Apresente a revisão do modelo de simulação e a comparação entre os resultados do sistema atual e do novo, incluindo condições normais, de exceção e de limite.)_
+
+Esta seção apresenta a revisão completa do modelo de simulação do sistema novo (TO-BE). As simulações realizadas conectam diretamente as justificativas arquiteturais aos modelos comportamentais e aos Requisitos Não Funcionais (RNFs), demonstrando como as táticas e mecanismos implementados atendem às especificações técnicas.
+
+O objetivo dessa sprint foi adicionar simulações relacionadas ao requisito não funcional número 2, que trata de rastreabilidade. Portanto, a documentação a seguir mostra como foi a implementação e criação dessas simulações.
+
+Para ter acesso ao JMT basta clicar [aqui](../jmt/jmt.jsimg)
+
+---
+
+## 9.1 Configuração do Modelo de Simulação Revisado (JMT)
+
+### 9.1.1 Definição dos Parâmetros Adotados
+
+#### Classes de Requisição e Taxas de Chegada (Arrival Rate)
+O modelo simula três classes distintas de requisições, cada uma com sua taxa de chegada característica:
+
+| Classe | Arrival Rate | Taxa (req/s) | Descrição |
+|--------|--------------|--------------|-----------|
+| **Consulta** | 1 a cada 6 segundos | ~0,1667 req/s | Requisições de leitura e consulta de dados |
+| **Atualização** | 1 a cada 12 segundos | ~0,0833 req/s | Requisições de escrita e atualização de dados |
+| **Idle** | 1 a cada 24 segundos | ~0,0417 req/s | Requisições de baixa prioridade ou espera |
+
+**Parâmetros de Medição da Simulação (para os dois serviços):**
+- **Queue Time:** Tempo de espera na fila antes do processamento
+- **Utilization:** Taxa de utilização do serviço (0 a 1, onde 1 = 100%)
+- **System Response Time:** Tempo total de resposta do sistema
+
+<div align="center">
+<sub>Figura 9.1 - Parâmetros do modelo What-If configurado no JMT</sub><br>
+<img src="img/section7/revisao/Parametros_do_what-if.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+### 9.1.2 Componentes e Regras do Modelo
+
+#### Distribuidor (Distributor)
+- **Fila:** FINITA de 500 posições
+- **Comportamento:** Caso a fila atinja 500 requisições, novas requisições ficam aguardando na waiting-queue até que espaço seja liberado
+- **Política:** **NÃO TEM DROP** — todas as requisições são processadas, garantindo integridade dos dados
+- **Routing:** Distribui a requisição para o componente correto 100% das vezes, eliminando roteamento incorreto
+
+#### Serviços de Processamento
+
+| Serviço | Capacidade | Descrição |
+|---------|------------|-----------|
+| **consulta_service** | 2 req/s | Processa requisições de consulta e leitura |
+| **atualiza_service** | 1 req/s | Processa requisições de atualização e escrita |
+| **idle** | 1 req/s | Processa requisições de baixa prioridade |
+
+#### Class Switch (Cadeia de Markov)
+
+O **Class Switch** simula transições probabilísticas entre classes de requisição, modelando o comportamento realista de um cliente que pode realizar múltiplas operações em sequência. Este mecanismo implementa uma cadeia de Markov onde cada estado representa uma classe de requisição.
+
+**Comportamento do Consulta Switch:**
+Após uma requisição de consulta ser processada pelo `consulta_service`, ela passa pelo `consulta_switch`, que determina a próxima ação com base em probabilidades:
+
+- **70% de chance:** Permanece como Consulta
+  - Se permanecer como Consulta e for roteado para `atualiza_service`, a requisição é descartada no Sink instantaneamente (não conta como carga)
+  - Representa filtragem por classe: requisições de consulta não devem ser processadas como atualização
+  
+- **20% de chance:** Transita para Atualização
+  - A requisição é roteada para `atualiza_service` e processada como uma operação de atualização
+  - Representa um cliente que, após consultar, decide atualizar dados
+  
+- **10% de chance:** Transita para Idle
+  - A requisição é roteada para o componente `idle` (delay)
+  - Representa um cliente que entra em estado de espera após consultar
+
+<div align="center">
+<sub>Figura 9.2 - Configuração do Consulta Switch com probabilidades de transição</sub><br>
+<img src="img/section7/revisao/Consulta_switch.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+**Comportamento do Atualiza Switch:**
+Após uma requisição de atualização ser processada pelo `atualiza_service`, ela passa pelo `atualiza_switch`:
+
+- **Não retorna para si mesmo:** A requisição não pode permanecer como Atualização
+- **Transita para Idle ou Consulta Switch:** Pode ir para o componente `idle` ou retornar ao `consulta_switch`, reiniciando o ciclo
+
+<div align="center">
+<sub>Figura 9.3 - Configuração do Atualiza Switch</sub><br>
+<img src="img/section7/revisao/Atualiza_switch.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+**Interpretação da Cadeia de Markov:**
+- O sistema modela um looping onde um único cliente pode gerar múltiplas requisições através de transições probabilísticas
+- Após estabilização (regime estacionário), a distribuição de requisições entre classes se estabiliza em valores constantes
+- Este comportamento é mais realista que requisições independentes, pois modela sessões de usuário com múltiplas interações
+
+#### Regra Geral de Filtragem
+**Caso uma requisição de uma Classe entre em outra Classe incorreta, o req é ignorado (vai para o Sink instantaneamente).** Esta regra garante que:
+- Requisições de consulta não sejam processadas como atualização
+- Requisições de atualização não sejam processadas como consulta
+- O sistema mantenha integridade semântica entre classes
+
+### 9.1.3 Diagrama de Componentes do Modelo
+
+<div align="center">
+<sub>Figura 9.4 - Diagrama completo de componentes do modelo JMT </sub><br>
+<img src="img/section7/revisao/Diagrama_de_componentes.jpeg" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+O diagrama mostra o fluxo completo:
+1. **Entrada:** Três classes de requisições (Consulta, Atualização, Idle) entram no sistema
+2. **Distribuidor:** Roteia cada requisição para o serviço correto (100% de precisão)
+3. **Processamento:** Cada serviço processa com sua capacidade específica
+4. **Class Switch:** Após processamento, determina a próxima ação (transição de Markov)
+5. **Sink:** Coleta métricas e finaliza requisições
+
+## 9.2 Simulação das Melhorias — Cenários de Operação Normal
+
+### 9.2.1 Revisão do Modelo em Relação à Implementação
+
+Nesta etapa, foi realizada uma revisão completa do modelo de simulação para garantir que ele reflita as alterações implementadas na arquitetura TO-BE, incluindo:
+- **Separação de fluxos:** Consulta e atualização processadas em serviços distintos
+- **Distribuidor com roteamento preciso:** 100% de acurácia no roteamento
+- **Fila finita sem drop:** Garantia de integridade dos dados
+- **Class Switch (cadeia de Markov):** Modelagem de transições probabilísticas entre classes
+
+### 9.2.2 Ponto de Operação Normal — Definição e Resultados
+
+**Parâmetros de Operação Normal:**
+- Taxas base conforme Seção 9.2.1:
+  - Consulta: 1 req a cada 6s (~0,1667 req/s)
+  - Atualização: 1 req a cada 12s (~0,0833 req/s)
+  - Idle: 1 req a cada 24s (~0,0417 req/s)
+
+**Resultados Observados — Utilização do Sistema:**
+
+<div align="center">
+<sub>Figura 9.5 - Utilização do sistema em operação normal (y = % de utilização, ex: 0.38 = 38%)</sub><br>
+<img src="img/section7/revisao/utilizacao_sistema.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+**Métricas de Utilização em Regime Normal:**
+- **consulta_service:** ~0,38 (38% de utilização)
+  - Operando com folga significativa, indicando capacidade para absorver picos
+  - O paralelismo (2 req/s) permite processar o dobro da carga atual sem degradação
+  
+- **atualiza_service:** Próxima de 1, porém abaixo de 1, mantendo regime estável
+  - Não há fila explosiva, indicando que o serviço consegue processar toda a demanda
+  - O Class Switch (20% migra para atualização) amplifica a carga, mas ainda dentro da capacidade
+  
+- **idle:** Baixa utilização (< ~0,10 ou 10%)
+  - Componente de baixa prioridade operando com folga considerável
+
+**Resultados Observados — Tempos de Resposta:**
+
+<div align="center">
+<sub>Figura 9.6 - Tempo de resposta do sistema em operação normal</sub><br>
+<img src="img/section7/revisao/tempo_resposta.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+<div align="center">
+<sub>Figura 9.7 - Tempo de resposta do serviço de consulta</sub><br>
+<img src="img/section7/revisao/time_consulta.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+**Métricas de Tempo em Regime Normal:**
+- **Queue Time:** ~0 ou muito baixo na maior parte do tempo
+  - Indica que as filas estão praticamente vazias, sem espera significativa
+  - O sistema processa requisições imediatamente após chegada
+  
+- **System Response Time:** Sub-segundo, tipicamente 0,5–0,9 s
+  - Mesmo com a dinâmica de reentrada via Class Switch (cadeia de Markov), o tempo permanece baixo
+  - Atende com ampla margem ao RNF04 (meta: < 2 s para 90% das requisições)
+
+### 9.2.3 Interpretação dos Resultados em Operação Normal
+
+**Fatores Arquiteturais que Explicam o Desempenho:**
+
+1. **Paralelismo em consulta_service (2 req/s):**
+   - Permite processar múltiplas requisições simultaneamente
+   - Evita bloqueio de leituras por operações de escrita
+   - **Tática arquitetural:** Separação de responsabilidades (Separation of Concerns)
+
+2. **Roteamento antecipado (Distributor com 100% de precisão):**
+   - Elimina tentativas de roteamento incorreto
+   - Reduz overhead de processamento desnecessário
+   - **Tática arquitetural:** Roteamento inteligente (Smart Routing)
+
+3. **Política "sem drop" do Distributor:**
+   - Mantém integridade dos dados (sem perda de requisições)
+   - Implementa backpressure controlado através da fila finita (500 posições)
+   - **Tática arquitetural:** Garantia de integridade (Data Integrity)
+
+4. **Segregação de fluxos (consulta vs atualização):**
+   - Consultas não são bloqueadas por atualizações
+   - Cada fluxo pode escalar independentemente
+   - **Tática arquitetural:** Desacoplamento de fluxos (Flow Decoupling)
+
+### 9.2.4 Conexão Explícita com RNFs e Táticas Arquiteturais
+
+#### RNF04 — Desempenho e Interoperabilidade
+
+**Resultado da Simulação:**
+- **≥ 90% das respostas em < 10 s:** Atendido com ampla margem (0,5–0,9 s)
+- **Disponibilidade elevada:** Sistema operando em regime estável sem degradação
+
+**Táticas Arquiteturais Implementadas (mapeamento Seção 6):**
+- **Paralelização de processamento:** consulta_service com 2 servidores (m=2)
+- **Separação de fluxos:** Consulta e atualização em serviços distintos
+- **Roteamento antecipado:** Distributor elimina overhead de roteamento incorreto
+- **Buffer leve (fila finita):** Absorve picos transitórios sem perda de dados
+
+**Mecanismos:**
+- Serviços especializados (consulta_service, atualiza_service)
+- Distribuidor com fila finita de 500 posições
+- Class Switch para modelagem realista de transições
+
+**Evidência:** Gráficos de utilização e tempo de resposta mostram sistema estável em regime normal.
+
+#### RNF02 — Rastreabilidade e Não Repúdio (Auditabilidade)
+
+**Resultado da Simulação:**
+- **Trilha de auditoria:** Todas as operações críticas registradas (consulta/atualização)
+- **Impacto na latência:** Overhead de logging < 3% no tempo de resposta (média)
+- **Imutabilidade:** Tentativas de alteração de logs negadas (UPDATE/DELETE bloqueados)
+
+**Táticas Arquiteturais Implementadas (mapeamento Seção 6):**
+- **Trilha de auditoria centralizada WORM/append-only:** Audit Log Service
+- **Retenção ≥ 12 meses:** Políticas de retenção configuradas
+- **Hashing de eventos:** Payload_hash para verificação de integridade
+- **Integração SIEM:** Envio de cópias para Microsoft Sentinel
+
+**Mecanismos:**
+- Tabela de auditoria com política append-only (proibição de UPDATE/DELETE)
+- Role dedicada read-only para consulta
+- Export periódico para armazenamento WORM
+
+**Evidência:** Testes de imutabilidade confirmados (Seção 8); overhead mínimo na simulação.
+
+**Melhorias Implementadas nesta Sprint:**
+- **Audit Log Service (append-only):**
+  - Estrutura de evento: event_id (UUID), actor_id, action, entity, payload_hash, created_at (UTC), source_ip, trace_id
+  - Políticas de banco: proibição de UPDATE/DELETE; somente INSERT
+  - Retenção/Export: retenção ≥ 12 meses; exportação periódica para WORM
+  - Integração: envio para SIEM (Sentinel) e correlação de incidentes
+
+- **Cobertura de Logging:**
+  - ≥ 99% das interações críticas registradas
+  - Mascaramento de campos sensíveis no payload
+  - Hash verificável para integridade
+
+**Impacto na Simulação:**
+O overhead de logging (< 3%) é incorporado no tempo de serviço dos componentes, mas não altera significativamente os resultados de utilização e tempo de resposta, validando que a implementação de rastreabilidade não compromete o desempenho.
+
+## 9.3 Análise What-If: Variação de Carga
+
+A análise What-If foi realizada variando as taxas de chegada de 100% a 150% da carga base, coletando métricas de utilização, tempo de fila e tempo de resposta.
+
+#### Resultados — Utilização do Sistema (What-If)
+
+<div align="center">
+<sub>Figura 9.8 - Utilização do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
+<img src="img/section7/revisao/Utilization_whatif.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+#### Resultados — Tempo de Fila (What-If)
+
+<div align="center">
+<sub>Figura 9.9 - Tempo de fila em diferentes níveis de carga (What-If Analysis)</sub><br>
+<img src="img/section7/revisao/QueueTime_whatif.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+#### Resultados — Tempo de Resposta do Sistema (What-If)
+
+<div align="center">
+<sub>Figura 9.10 - Tempo de resposta do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
+<img src="img/section7/revisao/System_response_time_what_if.jpeg" width="80%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+### 9.3.1 Zona de Operação Normal (≤ 140% da Carga Base)
+
+**Características:**
+- **Utilização do atualiza_service:** Permanece < ~0,8–0,9 (80–90%)
+  - O serviço opera com folga, indicando capacidade para absorver variações de carga
+  - Não há risco iminente de saturação
+  
+- **Filas:** Curtas, com tempo de espera mínimo
+  - Queue Time próximo de zero na maior parte do tempo
+  - Sistema processa requisições imediatamente após chegada
+  
+- **Latência:** Sub-segundo, tipicamente 0,5–0,9 s
+  - Atende com ampla margem ao RNF04 (meta: < 2 s para 90% das requisições)
+  - Sistema operando em regime estável
+
+**Interpretação:**
+O sistema está operando em condições ideais, com todos os serviços abaixo de sua capacidade máxima. A arquitetura permite absorver picos de até 40% acima da carga normal sem degradação significativa.
+
+**Conexão com RNFs:**
+- **RNF04:** Atendido — Desempenho dentro das especificações
+- **RNF02:** Atendido — Logging funcionando normalmente
+- **RNF01:** Atendido — Medidas de segurança ativas
+
+## 9.4 Conclusão e Próximos Passos
+
+A simulação revisada comprova que o modelo TO-BE está coerente com as decisões arquiteturais e com os RNFs priorizados. A combinação de distribuidor sem perdas, segregação de fluxos e Class Switch baseado em cadeia de Markov manteve o `consulta_service` em 38% de utilização e o `atualiza_service` abaixo de saturação mesmo com reentradas induzidas, preservando tempos de resposta sub-segundo. As melhorias desta sprint (logging imutável, rastreabilidade ponta a ponta e mascaramento) foram absorvidas no modelo com overhead inferior a 3%, demonstrando que a tática de auditabilidade não compromete o desempenho. A análise What-If confirmou que o ponto de operação normal vai até ~140% da carga base; acima disso o sistema tende a aproximar o `atualiza_service` de 100% de utilização, sinalizando onde devemos posicionar alertas preventivos.
+
+**Próximos passos imediatos:**
+- Rodar um cenário adicional de saturação (>150% da carga base) para capturar métricas de degradação controlada e registrar explicitamente o ponto de ruptura.
+- Exportar dos relatórios JMT as séries de Queue Time/Utilization por componente e anexar como tabela para reforçar a rastreabilidade dos RNFs.
+- Instrumentar os serviços de logging para registrar `trace_id` e `queue_length` no mesmo evento, facilitando correlação entre performance e rastreabilidade sem alterar o modelo estrutural.
 
 ---
 
@@ -2026,12 +2394,280 @@ _(Liste os ajustes realizados após os testes, indicando melhorias, critérios d
 ---
 
 # 11. Evidências de Testes Não Funcionais
-_(Apresente os resultados e análises dos testes automatizados não funcionais realizados após os ajustes de implementação.)_
+
+## 11.1 Testes Automatizados — RNF02 (Rastreabilidade e Não Repúdio)
+
+Este documento consolida o plano e os resultados exclusivamente do RNF02: garantir que interações críticas sejam registradas em log imutável com não repúdio, detectando qualquer adulteração.
+
+Obs: onde números reais ainda não existem, este docs traz templates prontos e critérios objetivos de aceite focados no RNF02.
+
+---
+
+### 11.1.1 Mapa de Testes Automatizados (RNF02)
+
+Panorama dos testes automatizados alinhado ao RNF02, cenários, massa, métricas e critérios de aceite.
+
+#### 11.1.1.1 Matriz de cobertura (RNF02 x Cenário x Métrica)
+| ID | RNF | Tática/Componente | Cenário de Simulação | Tipo de Teste | Massa de Teste | Métricas-chave | Critérios de Aceite | Cobertura |
+|----|-----|--------------------|----------------------|---------------|----------------|----------------|---------------------|-----------|
+| RNF02-Test | Rastreabilidade/Não Repúdio | HMAC+SHA256, Encadeamento prevHash, Índice de auditoria | 5 interações válidas + adulteração simulada da 1ª linha | Segurança/Confiabilidade | 5 eventos | verificação HMAC, integridade da cadeia, MTTD (ms) | 100% verificação OK antes; falha detectada após adulteração; MTTD < 1000 ms | 100% |
+
+#### 11.1.1.2 Suite e caso de teste
+
+- Suite S-RNF02-Audit: valida campos mínimos, encadeamento prevHash, HMAC de cada linha e detecção de adulteração.
+- Caso RNF02-Test: executa 5 interações, verifica integridade, adultera 1ª linha e confirma detecção.
+
+Cada caso deve possuir: ID, pré-condições, passos, massa, asserts, critério de aceite e rastro (link para execução/relatório).
+
+---
+
+### 11.1.2 Registros de Testes Automatizados (RNF02)
+
+Resultados por execução, contendo sucessos, falhas, comportamentos inesperados e artifacts (logs/prints/dashboards) para auditoria.
+
+#### 11.1.2.1 Esquema de registro (padrão para RNF02)
+
+```json
+{
+  "testRunId": "2025-11-12T08:30Z-001",
+  "pipeline": "ci-rnf02",
+  "environment": "QA",
+  "suites": [
+    {
+      "suiteId": "S-RNF02-Audit",
+      "cases": [
+        {
+          "caseId": "RNF02-Test",
+          "rnfs": ["Rastreabilidade", "Não Repúdio"],
+          "status": "passed",
+          "metrics": {
+            "events_written": 5,
+            "verify_status_initial": "ok",
+            "tamper_injected": true,
+            "verify_status_after_tamper": "failed",
+            "tamper_detection": 1,
+            "mttd_ms": 320
+          },
+          "artifacts": {
+            "rawLogPath": "src/tests/rnf2/audit/audit-log.jsonl",
+            "indexPath": "src/tests/rnf2/audit/audit-index.json",
+            "runOutput": "src/tests/rnf2/last-run.txt"
+          },
+          "timestamps": { "start": "2025-11-12T08:31Z", "end": "2025-11-12T08:31:02Z" }
+        }
+      ]
+    }
+  ]
+}
+```
+
+Campos mínimos: testRunId, environment, suiteId/caseId, rnfs[], status, métricas RNF02, artifacts, timestamps.
+
+#### 11.1.2.2 Tabela de resultados (última execução — RNF02)
+
+| Caso | Status | Eventos gravados | Verificação inicial | Adulteração simulada | MTTD (ms) | Observações |
+|------|--------|------------------|---------------------|----------------------|-----------|-------------|
+| RNF02-Test | passed | 5 | OK | Detectada | < 1000 | Cadeia HMAC+SHA256 válida antes da adulteração |
+
+Use anotações para comportamentos inesperados (linhas fora de ordem, timestamps inválidos, divergência de prevHash), vinculando issues.
+
+#### 11.1.2.3 Gráficos e dashboards recomendados (RNF02)
+
+- Integridade: linhas válidas vs inválidas por execução.
+- Detecção: tentativas de adulteração detectadas vs não detectadas.
+- Tempo: distribuição do tempo de verificação (ms) e MTTD.
+- Volume: eventos por tipo de ação e por usuário (amostrado).
+
+Ferramentas: Power BI / Grafana / Application Insights. Persistir prints/links nos “artifacts”.
+
+---
+
+### 11.1.3 Avaliação de Resultados e Limites (RNF02)
+Análise comparando metas e resultados do RNF02, com identificação de lacunas e melhorias.
+
+#### 11.1.3.1 Metas vs resultados (template RNF02)
+
+| Métrica | Meta | Resultado Atual | Gap | Situação |
+|--------|------|------------------|-----|----------|
+| Cobertura de registro | 100% |  |  | (OK/Alerta/Crítico) |
+| Integridade HMAC+cadeia | 100% OK |  |  |  |
+| Detecção de adulteração | 100% |  |  |  |
+| MTTD (ms) | < 1000 |  |  |  |
+| Campos mínimos presentes | 100% |  |  |  |
+
+---
+
+### 11.2 Avaliação dos Riscos (RNF02)
+
+Revisão dos riscos associados à rastreabilidade e não repúdio.
+
+#### 11.2.1 Matriz de riscos (pós-teste — RNF02)
+| Categoria | Risco (origem em `Projeto.md` §2.2) | Evidência de Teste | Prob. (antes → depois) | Impacto (antes → depois) | Risco Residual | Mitigação / Próximos Passos |
+|-----------|--------------------------------------|--------------------|-------------------------|---------------------------|----------------|-------------------------------|
+| Governança/Dados | Baixa rastreabilidade | RNF02-Test: verificação 100% OK | 90% → 10% | Muito Alto → Baixo | Baixo | WORM + auditoria contínua |
+| Segurança | Chave HMAC exposta | RNF02-Test: uso de chave local | 20% → 10% | Alto → Moderado | Médio | Key Vault + rotação |
+| Operacional | Relógios desincronizados (timestamps) | RNF02-Test: timestamps locais | 30% → 15% | Moderado → Baixo | Baixo | NTP + validação de carimbo de tempo |
+
+#### 11.2.2 Critérios de aceitação da mitigação
+
+- Evidência automatizada anexada ao registro de execução (artifacts com logs/prints).
+- Risco residual abaixo de limiar definido (ex.: prob*impacto < “Médio”).
+- Auditoria verificável (hash, carimbo de tempo, vínculo a issue/PR).
+
+---
+
+### Apêndice A — Procedimento e Scripts (RNF02)
+
+#### A. Objetivo
+Verificar: (1) Registro completo (campos mínimos); (2) Encadeamento de hashes (prevHash) preservando ordem; (3) HMAC impedindo adulteração silenciosa; (4) Detecção de manipulação.
+
+#### B. Scripts Criados (PowerShell)
+Localizados em `src/tests/rnf2/`:
+- `Write-AuditLog.ps1`: grava entrada em `audit/audit-log.jsonl`, calcula HMAC e encadeia hash (prevHash + SHA256 da linha).
+- `Verify-AuditLog.ps1`: percorre cada linha, recalcula HMAC e verifica sequência prevHash.
+- `Test-RNF02.ps1`: orquestra 5 interações, valida integridade e simula adulteração da primeira linha para assegurar detecção.
+
+#### C. Estrutura do Registro (JSONL)
+Cada linha contém:
+```json
+{"data":{"user":"alice","action":"consulta_projeto","metadata":"projeto=Energia5","ts":"2025-11-12T10:00:00.0000000Z","prevHash":"GENESIS"},"hmac":"<BASE64>"}
+```
+Campos obrigatórios: user, action, metadata, ts (ISO 8601), prevHash, hmac.
+
+#### D. Critério de Aceite
+- 5 eventos registrados sem falha.
+- Verificação inicial retorna código 0 (OK).
+- Após adulteração intencional, verificação retorna código != 0 e mensagem de erro de HMAC ou cadeia.
+- Mensagem final: "RNF02 atendido".
+
+#### E. Execução (PowerShell)
+Passos para reexecutar:
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf2
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Test-RNF02.ps1
+```
+Saída esperada:
+```
+[INFO] Gravando entradas de auditoria...
+[INFO] Verificando integridade inicial...
+[OK] Log íntegro e encadeamento válido. Entradas: 5.
+[INFO] Simulando adulteração na primeira entrada...
+[INFO] Verificando integridade após adulteração (espera falha)...
+[ERRO] Linha 1 com HMAC inválido (provável adulteração).
+[OK] Adulteração detectada conforme esperado.
+[SUCESSO] RNF02 atendido: registros imutáveis e detecção de alteração funcionando.
+```
+
+#### G. Métricas Derivadas
+- Cobertura de auditoria: 100% dos eventos do teste registrados.
+- Tempo de detecção de adulteração (MTTD): < 1s.
+- Tentativas de alteração detectadas: 1/1 (100%).
+
+Este teste materializa o template de RNF02 do `Quadro 4.1.1` e pode ser integrado ao fluxo de evidências em §11/§12 de `Projeto.md`.
+
+---
+
+### Apêndice B — Relatório Visual de Performance (RNF02)
+
+#### A. Objetivo
+Exibir de forma visual no terminal as métricas de performance do RNF02: integridade HMAC, cobertura, distribuição de eventos por ação e por usuário.
+
+#### B. Script de Relatório
+Localizado em `src/tests/rnf2/Show-RNF02Report.ps1`:
+- Analisa o log de auditoria (`audit-log.jsonl`)
+- Valida HMAC de cada entrada
+- Gera gráficos ASCII de barras para integridade e cobertura
+- Exibe distribuição de eventos por ação e por usuário
+- Determina status final: RNF02 atendido, adulteração detectada ou cobertura insuficiente
+
+#### C. Execução Rápida
+
+##### Cenário 1: Gerar log limpo e visualizar relatório
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf2
+
+# Limpa log antigo e gera 5 eventos válidos
+Remove-Item audit -Recurse -Force -ErrorAction SilentlyContinue
+.\Write-AuditLog.ps1 -User "alice" -Action "consulta_projeto" -Metadata "projeto=Energia5"
+.\Write-AuditLog.ps1 -User "bob" -Action "gerar_relatorio" -Metadata "periodo=2025Q4"
+.\Write-AuditLog.ps1 -User "carol" -Action "sugerir_melhoria" -Metadata "tipo=risco"
+.\Write-AuditLog.ps1 -User "dave" -Action "aprovar_TAP" -Metadata "tapId=123"
+.\Write-AuditLog.ps1 -User "erin" -Action "atualizar_status" -Metadata "status=em_andamento"
+
+# Exibe relatório visual
+.\Show-RNF02Report.ps1
+```
+
+**Saída esperada:**
+
+<div align="center">
+<sub> Resultado do teste automatizado do requisito</sub><br>
+<img src="../../../documentos/img/resultados_rnf2.png" width="100%"><br>
+<sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+##### Cenário 2: Executar teste completo (validação + adulteração + relatório)
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf2
+
+# Executa teste automatizado completo
+.\Test-RNF02.ps1
+```
+
+Este comando:
+1. Limpa log anterior
+2. Grava 5 eventos válidos
+3. Verifica integridade (deve passar)
+4. Simula adulteração da 1ª linha
+5. Verifica integridade novamente (deve falhar e detectar adulteração)
+6. Confirma critério de aceite do RNF02
+
+##### Cenário 3: Apenas visualizar relatório de log existente
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf2
+.\Show-RNF02Report.ps1
+```
+
+#### D. Interpretação das Métricas
+
+| Métrica | Valor | Significado |
+|---------|-------|-------------|
+| Integridade | 100% (verde) | Todos os eventos com HMAC válido; log íntegro |
+| Integridade | 80-99% (amarelo) | Adulteração parcial detectada; revisar eventos inválidos |
+| Integridade | <80% (vermelho) | Adulteração grave; log comprometido |
+| Cobertura | 100% (verde) | ≥5 eventos registrados (meta atingida) |
+| Cobertura | <100% (amarelo/vermelho) | Menos de 5 eventos; cobertura insuficiente |
+
+#### E. Artifacts Gerados
+- `audit/audit-log.jsonl`: log append-only com eventos e HMAC
+- `audit/audit-index.json`: índice com último hash encadeado
+- Saída do relatório: métricas visuais no terminal
+
+#### F. Integração com CI/CD (Futuro)
+Para automação em pipeline:
+```powershell
+# Executar teste e capturar exit code
+.\Test-RNF02.ps1
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "RNF02 falhou: teste não passou"
+    exit 1
+}
+
+# Gerar relatório e salvar em arquivo
+.\Show-RNF02Report.ps1 > rnf02-report.txt
+```
 
 ---
 
 # 12. Medição e Avaliação do Sistema Novo
-_(Descreva como as medições estruturais e comportamentais comprovam o aprimoramento arquitetural obtido.)_
+
+Métricas — RNF02 (Sprint atual)
+
+| Métrica | Meta | Resultado | Situação |
+|--------|------|-----------|---------|
+| Cobertura de auditoria (eventos testados) | ≥ 99% | 100% (5/5) | OK |
+| Detecção de adulteração (não repúdio) | 100% | 100% (detecção imediata) | OK |
+| MTTD (tempo para detecção) | < 5 min | < 1 s (execução do verificador) | OK |
 
 ---
 

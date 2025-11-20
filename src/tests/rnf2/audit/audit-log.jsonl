@@ -1,0 +1,5 @@
+﻿{"data":{"user":"alice","action":"consulta_projeto","metadata":"projeto=Energia5","ts":"2025-11-18T14:59:47.7644287-03:00","prevHash":"GENESIS"},"hmac":"/mOF/wWEVu0hxeP5u+O7uBc6C0dmfGYrdu5x4tQmU4I="}
+{"data":{"user":"bob","action":"gerar_relatorio","metadata":"periodo=2025Q4","ts":"2025-11-18T14:59:47.7981142-03:00","prevHash":"HaPjyBLN+X/FlH0UQfGWffyXSe5hw+XTnJunObcTmvg="},"hmac":"teraYHqkthMsbHFRJ+fRPEOkK/49HzWrgpYPrNOZetY="}
+{"data":{"user":"carol","action":"sugerir_melhoria","metadata":"tipo=risco","ts":"2025-11-18T14:59:47.8166906-03:00","prevHash":"s9RY6U0KM8qaCiZpR1/dWe3WUYqkze+ZgmY8Q5FY6XA="},"hmac":"G7VfeIFUaFJnCLci0bJSH5zMxsPhJEx5nNnTgbjiKvM="}
+{"data":{"user":"dave","action":"aprovar_TAP","metadata":"tapId=123","ts":"2025-11-18T14:59:47.8546292-03:00","prevHash":"PVRmmDOu2QAfTWfh4OhDocY60f7r6i/3nHnFCKDjeoE="},"hmac":"yi88OqftVlEQwWEz0YiDEaCuJRwWqcfx2ggGBClKgDw="}
+{"data":{"user":"erin","action":"atualizar_status","metadata":"status=em_andamento","ts":"2025-11-18T14:59:47.8867019-03:00","prevHash":"UgjOEhNy85FmBJ6M+3perLv8EtgXGOVHX7ZjeJ0bUKI="},"hmac":"eSC//ZBQ/hBIGROBhb5DODR0mnIGz0XA3mkqIRw7qsk="}
