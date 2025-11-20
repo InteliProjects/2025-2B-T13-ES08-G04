@@ -761,488 +761,134 @@ O sistema atual não garante não repúdio devido à ausência de logs imutávei
 
 ---
 
-### RNF03 – Portabilidade e Flexibilidade (Adaptabilidade a Novas Fontes de Dados)
-
-Descrição do RNF:
-O sistema deve ser capaz de operar com ≥90% de seu código-fonte principal (core) inalterado quando a plataforma de dados de origem for substituída (ex: de SharePoint para Microsoft Project Premium ou outro sistema de gestão de portfólio).
-
-A. Entrada – Dados e Transações de Entrada:
-- Volume de fontes de dados: 3 fontes principais (SharePoint Lists, Miro, planilhas Excel compartilhadas).
-- Tipos de dados integrados:
-  - Dados estruturados: informações de TAP, status de projetos, cronogramas (~60% do volume).
-  - Dados semi-estruturados: mapas de benefícios no Miro, atas de reuniões (~30% do volume).
-  - Dados não estruturados: documentos Word/PowerPoint, anexos (~10% do volume).
-- Frequência de integração: atualização manual semanal/mensal; sincronização não automática.
-
-B. Saída – Registros de Transações Realizadas:
-- Transações corretas:
-  - Dados extraídos manualmente e consolidados em relatórios (~80% de sucesso, considerando esforço manual intenso).
-- Transações inadequadas/falhas de integração:
-  - Inconsistências entre fontes: ~10-15% dos dados apresentam divergências entre SharePoint, Miro e planilhas.
-  - Perda de dados durante migração manual: ~5% de informações perdidas ou não transferidas corretamente.
-  - Retrabalho devido a falta de padronização: ~20% do tempo gasto em reconciliação de dados.
-
-C. Controle do RNF – Mecanismos de Controle Existentes:
-
-| Mecanismo de Controle | Tipo | Efetividade | Vulnerabilidade Identificada |
-|-----------------------|------|-------------|------------------------------|
-| Integração entre sistemas | Manual | Muito Baixa (20%) | Ausência total de camada de abstração: integração feita por exportação/importação manual de dados; alto acoplamento com formato de cada ferramenta. |
-| Padronização de dados | Manual | Baixa (30%) | Cada ferramenta usa taxonomias e estruturas diferentes; sem modelo de dados unificado. |
-| ETL (Extract, Transform, Load) | Inexistente | 0% | Ausência total: não há pipeline automatizado de transformação e carga de dados entre sistemas. |
-| Anti-Corruption Layer (ACL) | Inexistente | 0% | Ausência total: lógica de negócio diretamente acoplada ao formato das fontes; mudança de ferramenta exige reescrita de código. |
-| Testes de portabilidade | Inexistente | 0% | Ausência total: não há validação automatizada de compatibilidade com novas fontes de dados. |
-
-Síntese da Vulnerabilidade:
-O sistema atual apresenta alto acoplamento com as ferramentas atuais (SharePoint, Miro, Excel). A ausência de uma camada de abstração (Anti-Corruption Layer) significa que qualquer substituição de ferramenta exigiria reescrita de >50% do código e processos. A integração manual gera inconsistências em 10-15% dos dados e consome tempo significativo da equipe do PMO.
-
----
-
-### RNF04 – Interoperabilidade (Integração com Ferramentas Externas via APIs)
-
-Descrição do RNF:
-O sistema deve expor dados de portfólio e análises através de APIs seguras (REST) para integração com ferramentas externas como Power BI, permitindo atualização em tempo real de dashboards gerenciais.
-
-A. Entrada – Dados e Transações de Entrada:
-- Volume de requisições de integração: ~50 requisições/mês (atualizações manuais de dashboards do Power BI).
-- Tipos de transações:
-  - Exportação manual de dados para Power BI: ~20 operações/mês.
-  - Atualização de dashboards via importação de planilhas: ~30 operações/mês.
-  - Tentativas de conexão direta ao SharePoint: limitadas pela API REST básica do SharePoint.
-
-B. Saída – Registros de Transações Realizadas:
-- Transações corretas:
-  - Dados exportados manualmente e importados no Power BI (~90% de sucesso, com esforço manual intenso).
-  - Dashboards atualizados com defasagem de 24-48 horas.
-- Transações inadequadas/falhas:
-  - Falhas de importação devido a formato inconsistente: ~10% das operações.
-  - Dados desatualizados nos dashboards: defasagem média de 2-3 dias úteis.
-  - Exposição de dados sem autenticação adequada: SharePoint REST API com controle básico de permissões.
-
-C. Controle do RNF – Mecanismos de Controle Existentes:
-
-| Mecanismo de Controle | Tipo | Efetividade | Vulnerabilidade Identificada |
-|-----------------------|------|-------------|------------------------------|
-| API REST do SharePoint | Sistêmico | Baixa (40%) | API limitada; sem contrato OpenAPI; documentação insuficiente; difícil personalização de endpoints. |
-| Autenticação OAuth 2.0 | Sistêmico | Média (60%) | Implementada de forma básica; sem rate limiting; sem controle granular de escopos de acesso. |
-| Sincronização em tempo real | Inexistente | 0% | Ausência total: atualizações são manuais e batch; defasagem média de 24-48 horas. |
-| API Gateway / Rate Limiting | Inexistente | 0% | Ausência total: sem proteção contra abuso de APIs; risco de sobrecarga. |
-| Documentação de APIs | Insuficiente | 20% | Documentação básica do SharePoint; sem exemplos práticos ou SDK; dificulta integração por terceiros. |
-| Transformação de dados (Anti-Corruption Layer) | Inexistente | 0% | Ausência total: Power BI consome dados no formato bruto do SharePoint; mudanças no schema quebram integrações. |
-
-Síntese da Vulnerabilidade:
-O sistema atual não possui APIs customizadas para exposição de dados de portfólio. A integração com Power BI depende de exportação manual ou consumo direto da API básica do SharePoint, resultando em:
-- Defasagem de dados: dashboards atualizados apenas a cada 24-48 horas.
-- Alto esforço manual: ~20 horas/mês gastas em exportação e importação de dados.
-- Falta de segurança granular: controle de acesso limitado; sem rate limiting ou monitoramento de abuso.
-- Baixa escalabilidade: arquitetura não suporta aumento de volume de integrações ou novos consumidores de APIs.
-
----
-
 ### Consolidação do Mapa de Vulnerabilidades
 
 | RNF | Entrada (Volume/Mês) | Saída (Taxa de Sucesso) | Controle Existente | Vulnerabilidade Principal | Impacto no Negócio |
 |-----|----------------------|-------------------------|--------------------|---------------------------|--------------------|
 | RNF01 – Segurança | ~1.400 acessos | 85-90% autorizados corretamente | Manual + Sistêmico parcial | Ausência de monitoramento de tráfego externo e egress filtering | Risco de vazamento de dados sensíveis; exposição a serviços não homologados. |
 | RNF02 – Rastreabilidade | ~1.400 transações | 50-60% rastreadas adequadamente | Sistêmico parcial (logs dispersos) | Ausência de logs centralizados e imutáveis | Impossibilidade de reconstrução confiável de eventos; risco de não repúdio. |
-| RNF03 – Portabilidade | 3 fontes de dados | 80-85% de consistência | Manual (integração ad-hoc) | Ausência de Anti-Corruption Layer e ETL automatizado | Alto custo de migração de ferramentas; acoplamento forte com tecnologias atuais. |
-| RNF04 – Interoperabilidade | ~50 requisições de integração | 90% de sucesso (com esforço manual) | Sistêmico básico (SharePoint API) | Ausência de APIs customizadas e sincronização em tempo real | Defasagem de dados (24-48h); alto esforço manual; baixa escalabilidade. |
-
-Conclusão da Seção 5.1:
-A análise evidencia que as vulnerabilidades do sistema atual decorrem, principalmente, da ausência ou deficiência de componentes arquiteturais críticos: monitoramento e controle de tráfego de rede (RNF01), sistema centralizado de auditoria com logs imutáveis (RNF02), camada de abstração e pipelines ETL (RNF03) e APIs customizadas e sincronização em tempo real (RNF04). Essas lacunas justificam a necessidade de evolução arquitetural proposta nas seções seguintes, que detalharão as táticas e componentes a serem implementados no sistema novo para mitigar essas vulnerabilidades.
 
 ---
 
 ## 5.2 Táticas Arquiteturais e Componentes Adotados
 
-Esta subseção descreve as táticas arquiteturais e componentes atualmente implementados no sistema do PMO do Metrô-SP para monitorar, atender (de forma preventiva e reativa) e recuperar os Requisitos Não Funcionais (RNFs) críticos. O objetivo é identificar onde existem mecanismos funcionais, onde há lacunas e como essas deficiências contribuem para as vulnerabilidades observadas.
-
-Para cada RNF, são apresentados três aspectos fundamentais:
-- A. Monitoramento: Como o nível de atendimento do RNF é acompanhado (manualmente ou sistematicamente).
-- B. Resolução (Preventiva e Reativa): Quais componentes existem para prevenir ou reagir a falhas no atendimento do RNF.
-- C. Recuperação: Quais mecanismos subsidiam a recuperação em caso de quebra de serviços.
-
----
+Esta subseção descreve as táticas arquiteturais e componentes atualmente implementados no sistema do PMO do Metrô-SP, organizados por Requisitos Não Funcionais (RNFs) críticos. A análise foca em como o sistema atual emprega táticas de controle em malha fechada: Resistir (prevenção), Detectar (monitoramento) e Recuperar (correção).
 
 ### RNF01 – Segurança (Confidencialidade e Integridade de Dados)
 
-A. Monitoramento do RNF
+#### A. Táticas de Resistência (Prevenção)
+*Objetivo: Impedir acessos não autorizados e garantir a integridade dos dados.*
 
-Componentes Existentes:
-1. Azure AD Sign-in Logs (Logs de Autenticação)
-   - Tipo: Sistêmico
-   - Descrição: Registra tentativas de login, sucessos e falhas de autenticação.
-   - Limitação: Logs disponíveis apenas no portal do Azure; não integrados a dashboards de monitoramento em tempo real; análise reativa e manual.
+*   Controle de Acesso Baseado em Papéis (RBAC): Utilização de grupos do SharePoint para segregar permissões entre líderes de projeto, analistas e diretoria.
+    *   *Limitação:* A gestão é manual e descentralizada, propensa a erros de configuração e "privilege creep".
+*   Autenticação Centralizada (Azure AD): Uso de credenciais corporativas para acesso ao ambiente.
+    *   *Limitação:* Ausência de políticas de Acesso Condicional ou MFA forçado para todos os níveis, mantendo vulnerabilidade a credenciais comprometidas.
+*   Restrições de Compartilhamento: Configurações do tenant para limitar o compartilhamento externo de documentos.
+    *   *Limitação:* Não impede a exfiltração de dados por usuários internos autorizados (falta de DLP).
 
-2. SharePoint Audit Logs (Logs de Auditoria do SharePoint)
-   - Tipo: Sistêmico
-   - Descrição: Registra acessos a sites, bibliotecas e documentos.
-   - Limitação: Logs dispersos por site; retenção limitada (90 dias); sem alertas automáticos para padrões suspeitos; análise reativa.
+#### B. Táticas de Detecção (Monitoramento)
+*Objetivo: Identificar violações de segurança e anomalias em tempo hábil.*
 
-3. Auditoria Manual de Permissões
-   - Tipo: Manual
-   - Descrição: Revisão trimestral de grupos de acesso e permissões atribuídas.
-   - Limitação: Realizada apenas a cada 3 meses; alta defasagem temporal; não detecta acessos indevidos em tempo real; esforço intensivo.
+*   Logs de Sign-in do Azure AD: Registro de tentativas de autenticação.
+    *   *Limitação:* Análise reativa e desconectada de outros eventos; ausência de correlação automática (SIEM).
+*   Logs de Auditoria do SharePoint: Registro de acesso e modificação de arquivos.
+    *   *Limitação:* Retenção limitada e falta de alertas em tempo real para comportamentos anômalos (ex: download em massa).
+*   Revisão Manual de Permissões: Auditorias periódicas de acesso.
+    *   *Limitação:* Periodicidade trimestral insuficiente para detectar incidentes ativos.
 
-Como é Feito o Monitoramento:
-- Manualmente: Equipe de TI revisa logs do Azure AD e SharePoint em casos de incidente reportado ou em auditorias trimestrais.
-- Sistemicamente (parcial): Logs são gerados automaticamente, mas não há sistema de correlação, alertas automáticos ou dashboards de segurança.
+#### C. Táticas de Recuperação
+*Objetivo: Restaurar o estado seguro e a disponibilidade após um incidente.*
 
-Vulnerabilidades no Monitoramento:
-- Ausência de SIEM: Não há ferramenta centralizada para correlacionar eventos de segurança e gerar alertas em tempo real.
-- Ausência de monitoramento de tráfego de rede: Não existe controle sobre dados sendo enviados para serviços externos (vazamento para APIs públicas de IA, armazenamento não homologado).
-- Detecção reativa: Problemas são identificados apenas após reportes de usuários ou em revisões periódicas, com atraso médio de 1-3 meses.
-
----
-
-B. Resolução do RNF (Preventiva e Reativa)
-
-Componentes Preventivos:
-1. Azure AD + RBAC (Role-Based Access Control)
-   - Tática: Controle de acesso baseado em papéis.
-   - Descrição: Usuários recebem permissões com base em seus perfis (líderes de projeto, analistas PMO, diretoria).
-   - Limitação: Configuração manual via grupos do SharePoint; alta taxa de erro (5-10%); sem hierarquização automática; não impede acesso de usuários com permissões mal configuradas.
-
-2. Autenticação via Azure AD (Single Sign-On)
-   - Tática: Autenticação centralizada.
-   - Descrição: Usuários autenticam com credenciais corporativas do Azure AD.
-   - Limitação: Ausência de MFA obrigatório para todos os perfis; vulnerável a comprometimento de credenciais.
-
-3. Políticas de Compartilhamento do SharePoint
-   - Tática: Restrições de compartilhamento externo.
-   - Descrição: SharePoint configurado para impedir compartilhamento de documentos com usuários externos ao domínio.
-   - Limitação: Configuração básica; não impede download local e redistribuição manual; sem DLP.
-
-Componentes Reativos:
-1. Revisão Manual de Logs (Pós-Incidente)
-   - Tática: Investigação forense manual.
-   - Descrição: Em caso de suspeita de acesso indevido, equipe de TI analisa logs do Azure AD e SharePoint.
-   - Limitação: Processo lento (24-48 horas); dependente de relatório do usuário; logs podem ter sido excluídos ou estarem incompletos.
-
-2. Revogação Manual de Permissões
-   - Tática: Remoção reativa de acessos indevidos.
-   - Descrição: Administradores removem manualmente permissões de usuários identificados como indevidos.
-   - Limitação: Ação manual; tempo de resposta de 4-8 horas; não automatizada.
-
-Vulnerabilidades na Resolução:
-- Ausência de IDS/IPS: Não há sistema para detectar ou bloquear automaticamente tentativas de acesso indevido.
-- Ausência de Egress Filtering: Não existe controle de saída de dados para serviços externos; dados podem ser enviados para APIs públicas de IA sem detecção.
-- Ausência de DLP: Não há proteção contra vazamento de dados sensíveis via download, cópia ou impressão.
-
----
-
-C. Recuperação em Caso de Quebra de Serviço
-
-Componentes de Recuperação:
-1. Backup Nativo do SharePoint Online
-   - Tática: Recuperação de dados deletados ou corrompidos.
-   - Descrição: SharePoint mantém backup automático com retenção de 93 dias (lixeira + segunda etapa).
-   - Limitação: Recuperação manual e granular (documento por documento); não protege contra comprometimento de contas de administrador; não garante integridade em caso de ataque ransomware.
-
-2. Restauração de Permissões (Manual)
-   - Tática: Recriação de grupos e permissões.
-   - Descrição: Em caso de quebra de segurança, administradores recriam manualmente grupos de acesso e atribuem permissões.
-   - Limitação: Processo lento (1-2 dias úteis); alto risco de erro; não há versionamento ou backup automatizado de configurações de permissões.
-
-3. Auditoria Forense Pós-Incidente
-   - Tática: Reconstrução de eventos.
-   - Descrição: Equipe de TI analisa logs para identificar extensão do comprometimento.
-   - Limitação: Logs retidos apenas por 90 dias; sem garantia de imutabilidade (podem ser deletados ou alterados); processo manual e demorado (3-5 dias úteis).
-
-Vulnerabilidades na Recuperação:
-- Ausência de Immutable Backups: Backups podem ser deletados por contas comprometidas.
-- Ausência de Disaster Recovery Plan automatizado: Não há playbook ou automação para recuperação rápida; tempo de recuperação estimado em 2-4 horas.
-- Ausência de Notificação Automática: Usuários afetados não são notificados automaticamente sobre comprometimento de dados.
+*   Revogação de Acesso: Remoção manual de permissões de usuários comprometidos.
+    *   *Limitação:* Processo manual e lento, dependente de notificação prévia.
+*   Restauração de Backup (SharePoint): Recuperação de itens deletados ou corrompidos via lixeira ou suporte Microsoft.
+    *   *Limitação:* Granularidade limitada e tempo de recuperação (RTO) elevado para grandes volumes de dados; sem garantia de integridade contra ataques de ransomware (backups não imutáveis).
 
 ---
 
 ### RNF02 – Rastreabilidade e Não Repúdio (Auditabilidade)
 
-A. Monitoramento do RNF
+#### A. Táticas de Resistência (Prevenção)
+*Objetivo: Garantir que ações críticas sejam registradas e validadas.*
 
-Componentes Existentes:
-1. SharePoint Version History (Histórico de Versões)
-   - Tipo: Sistêmico
-   - Descrição: Rastreia versões de documentos e listas, registrando quem modificou e quando.
-   - Limitação: Não captura o que foi modificado (apenas que houve modificação); difícil rastreamento de ações específicas; versionamento limitado a 500 versões por padrão.
+*   Versionamento Automático (SharePoint): Criação de novas versões de documentos a cada salvamento.
+    *   *Limitação:* Não captura a intenção da mudança nem impede alterações diretas sem fluxo de aprovação.
+*   Fluxos de Aprovação (Power Automate): Exigência de validação para documentos chave (ex: TAP).
+    *   *Limitação:* Cobre apenas uma fração dos artefatos; pode ser contornado por usuários com permissões de edição direta.
 
-2. Power Automate Run History (Histórico de Execução de Fluxos)
-   - Tipo: Sistêmico
-   - Descrição: Registra execuções de workflows automatizados (aprovações, notificações).
-   - Limitação: Retenção de apenas 28 dias; não captura ações manuais; logs não estruturados; sem exportação automatizada.
+#### B. Táticas de Detecção (Monitoramento)
+*Objetivo: Rastrear a autoria e a cronologia das ações.*
 
-3. Auditoria Manual de Documentos
-   - Tipo: Manual
-   - Descrição: Revisão manual de documentos em caso de suspeita de inconsistência.
-   - Limitação: Realizada apenas reativamente; não permite reconstrução confiável de eventos; alta dependência de memória humana.
+*   Histórico de Versões: Registro de "quem" e "quando" alterou um arquivo.
+    *   *Limitação:* Não detalha "o que" foi alterado dentro do conteúdo de arquivos complexos (ex: células específicas no Excel) e não consolida logs de diferentes fontes.
+*   Logs de Execução de Fluxos: Registro de aprovações e rejeições nos workflows.
+    *   *Limitação:* Logs técnicos de difícil interpretação para auditoria de negócio e com retenção curta (28 dias).
 
-Como é Feito o Monitoramento:
-- Sistemicamente (parcial): SharePoint e Power Automate geram logs automaticamente, mas não há consolidação centralizada ou análise proativa.
-- Manualmente: Equipe do PMO revisa manualmente históricos de versões em caso de dúvidas ou conflitos.
+#### C. Táticas de Recuperação
+*Objetivo: Reconstruir eventos passados e reverter estados inválidos.*
 
-Vulnerabilidades no Monitoramento:
-- Ausência de Trilha de Auditoria Centralizada: Logs dispersos entre SharePoint, Power Automate e ferramentas locais (Miro, Excel).
-- 30-50% das transações críticas não rastreadas: Edições no Miro e documentos Office não geram logs estruturados.
-- Ausência de Dashboard de Auditoria: Não há visualização consolidada de todas as ações críticas (consultas, modificações, aprovações).
+*   Rollback de Versão: Funcionalidade nativa para reverter um documento a um estado anterior.
+    *   *Limitação:* Reversão manual, item a item; risco de perda de dados legítimos inseridos após a versão restaurada.
+*   Auditoria Forense Manual: Análise de logs dispersos para investigar incidentes.
+    *   *Limitação:* Processo moroso e inconclusivo devido à falta de logs centralizados e imutáveis (WORM), impossibilitando o não-repúdio efetivo.
 
----
-
-B. Resolução do RNF (Preventiva e Reativa)
-
-Componentes Preventivos:
-1. Versionamento Automático do SharePoint
-   - Tática: Preservação de histórico de alterações.
-   - Descrição: Cada modificação em documentos e listas gera uma nova versão automaticamente.
-   - Limitação: Não impede alterações indevidas; apenas permite reversão manual; não registra contexto da mudança (motivo, justificativa).
-
-2. Workflow de Aprovação (Power Automate)
-   - Tática: Validação prévia de mudanças críticas.
-   - Descrição: Documentos críticos (ex: TAP) exigem aprovação formal antes de publicação.
-   - Limitação: Cobre apenas ~20% dos documentos; aprovações podem ser contornadas por edições diretas; não impede modificações pós-aprovação.
-
-Componentes Reativos:
-1. Restauração de Versão Anterior (SharePoint)
-   - Tática: Reversão de alterações indevidas.
-   - Descrição: Administradores podem restaurar versões anteriores de documentos.
-   - Limitação: Ação manual; tempo de resposta de 1-4 horas; não notifica automaticamente sobre necessidade de reversão.
-
-2. Análise Manual de Logs (Pós-Inconsistência)
-   - Tática: Investigação de inconsistências.
-   - Descrição: Equipe revisa históricos de versões e logs para identificar origem de erros.
-   - Limitação: Processo lento (2-3 dias úteis); dependente de interpretação humana; logs podem estar incompletos.
-
-Vulnerabilidades na Resolução:
-- Ausência de Log Imutável (WORM): Logs podem ser modificados ou excluídos por administradores; não garante não repúdio.
-- Ausência de Assinatura Digital: Documentos críticos não possuem assinatura digital; impossível garantir autoria e integridade.
-- Ausência de Alertas de Anomalia: Não há detecção automática de padrões suspeitos.
-
----
-
-C. Recuperação em Caso de Quebra de Serviço
-
-Componentes de Recuperação:
-1. Histórico de Versões (SharePoint)
-   - Tática: Reconstrução de estado anterior.
-   - Descrição: Permite restaurar documentos para versões anteriores (até 500 versões).
-   - Limitação: Recuperação manual e granular; não restaura automaticamente todas as dependências; versões antigas podem ter sido purgadas.
-
-2. Backup de Lixeira (SharePoint)
-   - Tática: Recuperação de itens deletados.
-   - Descrição: Itens deletados permanecem em lixeira por 93 dias.
-   - Limitação: Recuperação manual; não protege contra deleção maliciosa por administrador; não garante integridade de relações entre itens.
-
-3. Auditoria Forense Manual
-   - Tática: Reconstrução de eventos via análise de logs.
-   - Descrição: Equipe analisa logs dispersos para identificar quem modificou o quê e quando.
-   - Limitação: Processo lento (3-5 dias úteis); logs incompletos (30-50% de cobertura); sem garantia de reconstrução confiável.
-
-Vulnerabilidades na Recuperação:
-- Ausência de Point-in-Time Recovery: Não é possível restaurar o sistema para um estado específico no tempo de forma automatizada.
-- Ausência de Backup de Logs: Logs não são preservados de forma imutável; podem ser perdidos antes da investigação.
-- MTTR elevado: Tempo médio de recuperação estimado em 2-4 horas para documentos individuais; 1-2 dias úteis para reconstrução completa de eventos.
-
----
-
-### RNF03 – Portabilidade e Flexibilidade (Adaptabilidade a Novas Fontes de Dados)
-
-A. Monitoramento do RNF
-
-Componentes Existentes:
-1. Documentação Informal de Integrações
-   - Tipo: Manual
-   - Descrição: Planilhas e documentos descrevendo como dados são extraídos do SharePoint, Miro e Excel.
-   - Limitação: Documentação desatualizada; mantida apenas por membros-chave da equipe; sem versionamento ou validação formal.
-
-2. Testes Manuais de Migração
-   - Tipo: Manual
-   - Descrição: Quando há mudança de ferramenta, equipe realiza testes manuais de exportação/importação.
-   - Limitação: Não há suite automatizada de testes; validação superficial; alto risco de perda de dados não detectada.
-
-Como é Feito o Monitoramento:
-- Manualmente: Equipe identifica problemas de integração apenas quando surgem inconsistências ou erros reportados por usuários.
-- Ausência de monitoramento sistêmico: Não há métricas sobre acoplamento, dependências ou impacto de mudanças de ferramentas.
-
-Vulnerabilidades no Monitoramento:
-- Ausência de Testes de Portabilidade Automatizados: Não há validação contínua de compatibilidade com novas fontes de dados.
-- Ausência de Métricas de Acoplamento: Não é possível medir quantitativamente o grau de dependência de ferramentas específicas.
-- Documentação como Conhecimento Tácito: Dependência de conhecimento de indivíduos-chave.
-
----
-
-B. Resolução do RNF (Preventiva e Reativa)
-
-Componentes Preventivos:
-- Nenhum componente preventivo identificado.
-  - Vulnerabilidade crítica: Sistema atual não possui camada de abstração (Anti-Corruption Layer) ou padrões de design que isolem a lógica de negócio das fontes de dados.
-
-Componentes Reativos:
-1. Migração Manual de Dados
-   - Tática: Reescrita e adaptação manual de processos.
-   - Descrição: Quando há mudança de ferramenta, equipe exporta dados manualmente, transforma formato e importa no novo sistema.
-   - Limitação: Processo lento (estimado em 2-4 semanas para migração completa); alta taxa de erro (10-15%); perda de dados não estruturados.
-
-2. Reescrita de Integrações
-   - Tática: Desenvolvimento ad-hoc de novos conectores.
-   - Descrição: Equipe de TI desenvolve scripts ou fluxos do Power Automate específicos para nova ferramenta.
-   - Limitação: Tempo de desenvolvimento estimado em 1-3 meses; sem reutilização de código; sem testes automatizados.
-
-Vulnerabilidades na Resolução:
-- Ausência de Anti-Corruption Layer: Lógica de negócio diretamente acoplada ao formato das ferramentas atuais; mudança exige reescrita de >50% do código/processos.
-- Ausência de ETL Automatizado: Não há pipeline de transformação de dados que possa ser reconfigurado para novas fontes.
-- Ausência de Contrato de Dados: Não há especificação formal de estrutura de dados; cada integração é única e não reutilizável.
-
----
-
-C. Recuperação em Caso de Quebra de Serviço
-
-Componentes de Recuperação:
-1. Backup Manual de Dados de Origem
-   - Tática: Preservação de estado anterior.
-   - Descrição: Antes de migrações, equipe realiza backup manual (exportação para Excel/CSV).
-   - Limitação: Backup não estruturado; sem validação de integridade; recuperação manual e lenta (2-3 dias úteis).
-
-2. Rollback Manual
-   - Tática: Reversão para ferramenta anterior.
-   - Descrição: Em caso de falha crítica em migração, equipe retorna para ferramenta antiga.
-   - Limitação: Processo lento (1-2 semanas); perda de dados inseridos durante período de transição; impacto operacional alto.
-
-Vulnerabilidades na Recuperação:
-- Ausência de Estratégia de Migração Gradual: Migrações são "big bang"; alto risco de falha total.
-- Ausência de Validação Automatizada de Migração: Não há verificação de integridade, completude e consistência de dados migrados.
-- RPO elevado: Perda aceitável de dados estimada em 1-2 semanas.
-
----
-
-### RNF04 – Interoperabilidade (Integração com Ferramentas Externas via APIs)
-
-A. Monitoramento do RNF
-
-Componentes Existentes:
-1. Monitoramento Manual de Dashboards do Power BI
-   - Tipo: Manual
-   - Descrição: Equipe verifica visualmente se dashboards estão atualizados e se dados parecem consistentes.
-   - Limitação: Verificação não sistemática; dependente de usuários reportarem problemas; não detecta falhas silenciosas.
-
-2. Logs de Execução do Power Automate (Integrações)
-   - Tipo: Sistêmico
-   - Descrição: Fluxos de integração (SharePoint → Power BI) registram execuções e erros.
-   - Limitação: Logs retidos por 28 dias; sem alertas automáticos para falhas; análise reativa.
-
-Como é Feito o Monitoramento:
-- Manualmente: Equipe identifica problemas de integração quando usuários reportam dados desatualizados ou inconsistentes.
-- Sistemicamente (muito parcial): Power Automate gera logs de erro, mas não há dashboard de monitoramento ou sistema de alertas.
-
-Vulnerabilidades no Monitoramento:
-- Ausência de Health Check de APIs: Não há verificação proativa de disponibilidade e latência das integrações.
-- Ausência de Métricas de SLA: Não são medidos uptime, latência ou taxa de erro das integrações.
-- Detecção reativa: Problemas identificados apenas após impacto nos usuários (defasagem média de 1-3 dias).
-
----
-
-B. Resolução do RNF (Preventiva e Reativa)
-
-Componentes Preventivos:
-1. SharePoint REST API (Básica)
-   - Tática: Exposição de dados via API nativa.
-   - Descrição: SharePoint oferece API REST para consulta de listas e documentos.
-   - Limitação: API genérica; sem customização para modelo de negócio do PMO; sem contrato OpenAPI; sem versionamento; difícil de usar.
-
-2. Autenticação OAuth 2.0 (Básica)
-   - Tática: Controle de acesso às APIs.
-   - Descrição: Integrações exigem autenticação via Azure AD.
-   - Limitação: Sem rate limiting; sem controle granular de escopos; sem revogação automática de tokens expirados.
-
-Componentes Reativos:
-1. Reexecução Manual de Integrações (Power Automate)
-   - Tática: Tentativa de recuperação de falhas.
-   - Descrição: Administradores reexecutam manualmente fluxos que falharam.
-   - Limitação: Ação manual; tempo de resposta de 4-8 horas; não resolve causa raiz do problema.
-
-2. Exportação/Importação Manual (Fallback)
-   - Tática: Método alternativo de integração.
-   - Descrição: Em caso de falha da API, equipe exporta dados manualmente para Excel e importa no Power BI.
-   - Limitação: Processo lento (2-4 horas); alto risco de erro; não escalável.
-
-Vulnerabilidades na Resolução:
-- Ausência de API Gateway: Não há camada de gerenciamento de APIs (rate limiting, caching, transformação de dados).
-- Ausência de Circuit Breaker: Integrações não possuem mecanismo de proteção contra falhas em cascata.
-- Ausência de Retry Logic Automatizado: Falhas temporárias não são tratadas com retentativas automáticas; requerem intervenção manual.
-
----
-
-C. Recuperação em Caso de Quebra de Serviço
-
-Componentes de Recuperação:
-1. Cache Local do Power BI
-   - Tática: Dados em cache permitem visualização mesmo com API indisponível.
-   - Descrição: Power BI mantém cópia local dos dados importados.
-   - Limitação: Cache desatualizado (24-48 horas); usuários podem tomar decisões com dados obsoletos; sem notificação de desatualização.
-
-2. Reprocessamento Manual de Dados
-   - Tática: Recriação manual de datasets.
-   - Descrição: Equipe exporta dados manualmente do SharePoint e recria datasets no Power BI.
-   - Limitação: Processo lento (4-8 horas); alto risco de erro; impacto operacional (dashboards indisponíveis).
-
-Vulnerabilidades na Recuperação:
-- Ausência de Sincronização em Tempo Real: Não há mecanismo de event sourcing ou streaming para atualização contínua.
-- Ausência de Fallback Automatizado: Sistema não detecta automaticamente falha de integração e aciona método alternativo.
-- MTTR elevado: Tempo médio de recuperação estimado em 4-8 horas.
-
----
-
-Síntese da Seção 5.2
-
-A análise das táticas e componentes arquiteturais do sistema atual revela um padrão consistente de deficiências críticas:
-- Monitoramento: Principalmente manual; logs dispersos e não correlacionados.
-- Prevenção: Controles básicos (RBAC, versionamento); sem automação avançada.
-- Reação: Ações manuais com tempo de resposta de 4-8 horas.
-- Recuperação: Backups nativos sem imutabilidade; recuperação manual.
+A análise das táticas e componentes arquiteturais do sistema atual, focada em Segurança e Rastreabilidade, revela um padrão consistente de deficiências críticas:
+- Monitoramento (Detecção): Principalmente manual e reativo; logs dispersos e não correlacionados, dificultando a identificação tempestiva de incidentes.
+- Prevenção (Resistência): Controles básicos (RBAC, versionamento) dependentes de configuração manual e sem automação avançada para impedir violações.
+- Recuperação: Ações manuais com tempo de resposta elevado e backups que não garantem imutabilidade ou recuperação granular rápida.
 
 Impacto no Negócio:
-- Detecção tardia de problemas: Média de 1-3 dias para identificar falhas.
-- Tempo de recuperação elevado: MTTR de 2-4 horas para incidentes simples; 1-2 dias para incidentes complexos.
-- Alto esforço manual: Estimativa de 40-60 horas/mês gastas em atividades reativas.
-- Risco de não conformidade: Ausência de logs imutáveis e trilhas de auditoria completas compromete conformidade regulatória.
+- Risco de Segurança: Vulnerabilidade a acessos indevidos e vazamento de dados sem detecção imediata.
+- Falta de Conformidade: Ausência de logs imutáveis e trilhas de auditoria completas compromete a auditabilidade e o não-repúdio.
+- Ineficiência Operacional: Alto esforço manual para gestão de acessos e correções, desviando foco de atividades estratégicas.
 
-Essas deficiências justificam a necessidade de componentes arquiteturais novos (SIEM, Anti-Corruption Layer, API Gateway, logs imutáveis) que serão detalhados na Seção 6.
-
----
+Essas deficiências justificam a necessidade de componentes arquiteturais novos (como SIEM e logs imutáveis) que serão detalhados na Seção 6.
 
 ## 5.3 Análise de Causas e Impactos
 
-Esta subseção apresenta uma análise integrada das causas das vulnerabilidades encontradas nos RNFs do sistema atual e seus impactos sobre o negócio e o desempenho operacional. O objetivo é consolidar o diagnóstico arquitetural e estabelecer a base para as decisões de evolução do sistema.
+Uma análise integrada das causas das vulnerabilidades encontradas nos RNFs do sistema atual e seus impactos sobre o negócio e o desempenho operacional.
 
 A análise segue o framework ATAM (Architecture Tradeoff Analysis Method), relacionando:
 1. Causas Raiz: Componentes ausentes ou defeituosos que provocam as limitações.
 2. Impactos Técnicos: Efeitos diretos sobre atributos de qualidade (desempenho, segurança, confiabilidade).
 3. Impactos no Negócio: Consequências para os processos do PMO, tomada de decisão e resultados estratégicos.
 
----
-
-Análise por RNF
-
-RNF01 – Segurança (Confidencialidade e Integridade de Dados)
+### RNF01 – Segurança (Confidencialidade e Integridade de Dados)
 
 Causas Raiz Identificadas:
 
-1. Ausência de Monitoramento de Tráfego de Rede (Network Traffic Monitoring)
+- Ausência de Monitoramento de Tráfego de Rede (Network Traffic Monitoring)
    - Componente ausente: Sistema de detecção de tráfego de saída (egress filtering).
    - Causa: Não há visibilidade sobre dados sendo enviados para serviços externos.
    - Evidência: Impossibilidade de verificar se dados de projetos estão sendo transmitidos para APIs públicas de IA ou armazenamento não homologado.
 
-2. Ausência de SIEM (Security Information and Event Management)
+- Ausência de SIEM (Security Information and Event Management)
    - Componente ausente: Plataforma centralizada de correlação de eventos de segurança.
    - Causa: Logs dispersos (Azure AD, SharePoint) não são correlacionados; padrões suspeitos não são detectados.
    - Evidência: Tentativas de acesso indevido identificadas apenas reativamente, com atraso de 1-3 meses.
 
-3. Configuração Manual de Permissões
+- Configuração Manual de Permissões
    - Componente defeituoso: Processo manual via Power Automate e grupos do SharePoint.
    - Causa: Alta taxa de erro humano (5-10%); falta de hierarquização automática baseada em papéis.
    - Evidência: Auditorias trimestrais identificam consistentemente permissões mal configuradas.
 
-4. Ausência de MFA Obrigatório
+- Ausência de MFA Obrigatório
    - Componente ausente: Política de autenticação forte para todos os perfis.
    - Causa: Dependência exclusiva de senha; vulnerável a comprometimento de credenciais.
    - Evidência: Possibilidade de acesso indevido via credenciais roubadas.
+
+Impactos no Negócio:
+- Risco Regulatório e de Conformidade
+   - Descrição: Ausência de controles adequados pode violar LGPD e políticas internas.
+   - Consequência: Multas regulatórias; danos à reputação; perda de confiança de stakeholders.
+
+- Exposição de Informações Estratégicas
+   - Descrição: Orçamentos e cronogramas podem ser acessados por usuários não autorizados.
+   - Consequência: Perda de vantagem competitiva em licitações; impacto financeiro potencial.
+
+- Perda de Produtividade por Retrabalho
+   - Descrição: Permissões mal configuradas geram tickets de suporte; investigação consome horas.
+   - Consequência: Custo operacional e perda de eficiência.
 
 Impactos Técnicos:
 - Confidencialidade: Alto risco de vazamento de dados sensíveis.
@@ -1250,41 +896,26 @@ Impactos Técnicos:
 - Disponibilidade: Risco de bloqueio de acessos legítimos.
 - Auditabilidade: Detecção tardia de tentativas de invasão.
 
-Impactos no Negócio:
-1. Risco Regulatório e de Conformidade
-   - Descrição: Ausência de controles adequados pode violar LGPD e políticas internas.
-   - Consequência: Multas regulatórias; danos à reputação; perda de confiança de stakeholders.
-
-2. Exposição de Informações Estratégicas
-   - Descrição: Orçamentos e cronogramas podem ser acessados por usuários não autorizados.
-   - Consequência: Perda de vantagem competitiva em licitações; impacto financeiro potencial.
-
-3. Perda de Produtividade por Retrabalho
-   - Descrição: Permissões mal configuradas geram tickets de suporte; investigação consome horas.
-   - Consequência: Custo operacional e perda de eficiência.
-
----
-
-RNF02 – Rastreabilidade e Não Repúdio (Auditabilidade)
+### RNF02 – Rastreabilidade e Não Repúdio (Auditabilidade)
 
 Causas Raiz Identificadas:
 
-1. Ausência de Sistema Centralizado de Logs Imutáveis
+- Ausência de Sistema Centralizado de Logs Imutáveis
    - Componente ausente: Banco de dados de auditoria com política WORM.
    - Causa: Logs dispersos entre SharePoint, Power Automate e ferramentas locais; sem garantia de imutabilidade.
    - Evidência: Logs podem ser modificados ou excluídos por administradores.
 
-2. Cobertura Parcial de Transações (30-50% não rastreadas)
+- Cobertura Parcial de Transações (30-50% não rastreadas)
    - Componente ausente: Instrumentação de logging em todas as camadas.
    - Causa: Ferramentas locais e manuais não geram logs estruturados.
    - Evidência: Alterações em mapas de benefícios e documentos não são rastreadas.
 
-3. Retenção Insuficiente de Logs
+- Retenção Insuficiente de Logs
    - Componente defeituoso: Políticas de retenção padrão (28-90 dias).
    - Causa: Logs purgados antes de auditorias anuais.
    - Evidência: Auditorias dependem de memória humana.
 
-4. Ausência de Assinatura Digital em Documentos Críticos
+- Ausência de Assinatura Digital em Documentos Críticos
    - Componente ausente: Mecanismo de certificação digital.
    - Causa: Impossível garantir autoria e integridade de documentos críticos.
 
@@ -1295,74 +926,26 @@ Impactos Técnicos:
 - Conformidade: Não atendimento a requisitos de auditoria regulatória.
 
 Impactos no Negócio:
-1. Risco Jurídico e de Compliance
+   
+- Risco Jurídico e de Compliance
    - Descrição: Impossibilidade de comprovar autoria de decisões críticas.
    - Consequência: Vulnerabilidade em disputas judiciais; custos jurídicos.
 
-2. Perda de Governança Corporativa
+- Perda de Governança Corporativa
    - Descrição: Ausência de trilha auditável compromete prestação de contas.
    - Consequência: Dificuldade em demonstrar uso adequado de recursos públicos.
 
-3. Retrabalho em Investigações e Auditorias
+- Retrabalho em Investigações e Auditorias
    - Descrição: Investigações consomem dias úteis de análise manual.
    - Consequência: Custo operacional anual relevante.
 
-4. Impossibilidade de Análise de Tendências
+- Impossibilidade de Análise de Tendências
    - Descrição: Sem histórico confiável, não é possível identificar padrões.
    - Consequência: Oportunidades de melhoria perdidas.
 
----
+### Análise Consolidada de Trade-offs do Sistema Atual
 
-RNF03 – Portabilidade e Flexibilidade (Adaptabilidade a Novas Fontes de Dados)
-
-Causas Raiz Identificadas:
-1. Ausência de Anti-Corruption Layer
-2. Ausência de Pipeline ETL Automatizado
-3. Ausência de Contrato de Dados (Data Contract / API Schema)
-4. Ausência de Testes de Portabilidade Automatizados
-
-Impactos Técnicos:
-- Modificabilidade: Alto custo de mudança de ferramentas.
-- Manutenibilidade: Conhecimento concentrado em indivíduos-chave.
-- Interoperabilidade: Baixa capacidade de integração com novas ferramentas.
-- Confiabilidade: Inconsistências de dados entre fontes.
-
-Impactos no Negócio:
-- Custo Elevado de Evolução Tecnológica.
-- Risco de Vendor Lock-in.
-- Perda de Produtividade por Inconsistências de Dados.
-- Impedimento à Inovação e Transformação Digital.
-
----
-
-RNF04 – Interoperabilidade (Integração com Ferramentas Externas via APIs)
-
-Causas Raiz Identificadas:
-1. Ausência de APIs Customizadas para Modelo de Negócio do PMO
-2. Ausência de API Gateway
-3. Ausência de Sincronização em Tempo Real (Event Sourcing / Streaming)
-4. Ausência de Documentação de APIs (Contrato OpenAPI)
-
-Impactos Técnicos:
-- Interoperabilidade: Dificuldade de integração com novas ferramentas.
-- Desempenho: Defasagem de dados em dashboards.
-- Escalabilidade: Baixa capacidade de suportar aumento de volume.
-- Usabilidade: Dashboards desatualizados prejudicam tomada de decisão.
-
-Impactos no Negócio:
-- Decisões Estratégicas com Dados Desatualizados.
-- Alto Esforço Manual de Integração.
-- Baixa Agilidade em Resposta a Mudanças.
-- Risco de Falha em Escalabilidade.
-
----
-
-Análise Consolidada de Trade-offs do Sistema Atual
-
-Decisões arquiteturais priorizaram velocidade de implementação e baixo custo inicial, gerando dívida técnica arquitetural que impacta segurança, auditabilidade, flexibilidade e interoperabilidade. A correção exige implementação de componentes ausentes (SIEM, logs imutáveis, ACL, API Gateway) e priorização de ações com base em risco x impacto.
-
----
-
+Decisões arquiteturais priorizaram velocidade de implementação e baixo custo inicial, gerando dívida técnica arquitetural que impacta severamente a segurança e a auditabilidade. A correção exige implementação de componentes ausentes (SIEM, logs imutáveis) e priorização de ações com base em risco x impacto, focando na proteção e rastreabilidade dos dados críticos.
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
