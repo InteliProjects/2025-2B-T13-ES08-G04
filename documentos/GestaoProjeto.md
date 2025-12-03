@@ -42,21 +42,20 @@
 &emsp; Este documento tem como objetivo registrar e analisar o processo de desenvolvimento ao longo das cinco sprints do projeto, detalhando a evolução da equipe, os desafios enfrentados e os resultados obtidos.
 
 &emsp; Aqui são apresentadas as avaliações de desempenho do grupo, os riscos identificados, as medidas de mitigação aplicadas e, por fim, uma análise post mortem com os principais sucessos, oportunidades de melhoria e lições aprendidasota:** Insira informações sobreobjetivo do documento
-
 # 2. Avaliação das Sprints
 
-| Percepção/Aspecto | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Tipo |
-|:-----------------------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:----------:|
-| **Comunicação** | 8 | 9 | 7 | | | Percepção da Equipe |
-| **Gestão de Cards** | 6 | 8 | 7 | | | Percepção da Equipe |
-| **Correção de PR** | 8| 7 | 8 | | | Percepção da Equipe |
-| **Engajamento** |7 | 8 | 7| | | Percepção da Equipe |
-| **Qualidade das entregas** | 9| 8 |9 | | | Percepção da Equipe |
-| **Aprendizado** | 4 | 8 | 7 | | | Percepção da Equipe |
-| **Atrasos no projeto?** | Não| Não | Não | | | Gestão do Projeto |
-| **Retrabalhos no projeto?** | Não | Não | Não | | | Gestão do Projeto |
-| **Escopo das tasks bem fragmentado?**| Sim | Sim | Sim | | | Gestão do Projeto |
-| **Projeto entregue na data correta?**| Sim | Sim | Sim | | | Gestão do Projeto |
+| Percepção/Aspecto                  | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Tipo                 |
+|:-----------------------------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:--------------------:|
+| **Comunicação**                     | 8        | 9        | 7        | 7        |          | Percepção da Equipe  |
+| **Gestão de Cards**                 | 6        | 8        | 7        | 7        |          | Percepção da Equipe  |
+| **Correção de PR**                  | 8        | 7        | 8        | 8        |          | Percepção da Equipe  |
+| **Engajamento**                     | 7        | 8        | 7        | 7        |          | Percepção da Equipe  |
+| **Qualidade das entregas**          | 9        | 8        | 9        | 9        |          | Percepção da Equipe  |
+| **Aprendizado**                     | 4        | 8        | 7        | 7        |          | Percepção da Equipe  |
+| **Atrasos no projeto?**             | Não      | Não      | Não      | Não      |          | Gestão do Projeto    |
+| **Retrabalhos no projeto?**         | Não      | Não      | Não      | Não      |          | Gestão do Projeto    |
+| **Escopo das tasks bem fragmentado?**| Sim      | Sim      | Sim      | Sim      |          | Gestão do Projeto    |
+| **Projeto entregue na data correta?**| Sim      | Sim      | Sim      | Sim      |          | Gestão do Projeto    |
 
 &emsp; A tabela serve como um acompanhamento contínuo para todo o módulo, sendo atualizada a cada sprint para monitorar a evolução tanto da equipe quanto do projeto. A estrutura foi pensada para fornecer uma visão do progresso ao longo das cinco sprints que compõem o módulo, permitindo identificar tendências, pontos de melhoria e evoluções.
 
@@ -111,8 +110,14 @@
 &emsp;O aprendizado coletivo (nota 7) manteve-se em um nível sólido, indicando uma contínua busca por conhecimento, ainda que em um ritmo de consolidação em vez de crescimento acelerado. A comunicação (7) e o engajamento (7) apresentaram uma ligeira correção em relação à sprint anterior, refletindo um período onde a equipe focou mais na execução individual das tarefas. A gestão de cards (7) e a correção de PRs (8) mantiveram-se consistentes, mostrando que os processos estabelecidos estão funcionando de forma eficaz.
 
 ## 2.4 Sprint 4
-_conteúdo_
- **Nota:** Insira informações sobre mudanças realizadas.
+
+&emsp;A quarta sprint foi marcada por uma intensificação do foco em melhoria contínua dos processos internos. A equipe manteve o padrão de entregas dentro do prazo, sem atrasos ou retrabalhos, e com tasks bem fragmentadas. A qualidade das entregas permaneceu elevada, refletindo a consolidação das práticas técnicas e de revisão.
+
+&emsp;O engajamento do grupo se manteve estável, mas houve uma leve queda na comunicação (a nota caiu para 7), atribuída à priorização de tarefas individuais em detrimento de discussões coletivas. A gestão de cards e a correção de PRs seguiram consistentes, com pequenas oportunidades de ajuste identificadas para otimizar o fluxo de revisões.
+
+&emsp;No aspecto de aprendizado, a equipe buscou explorar novas abordagens e ferramentas, mantendo o índice em um patamar satisfatório. O risco de queda na proatividade foi monitorado, mas não se agravou, graças à adoção de iniciativas para estimular a troca de conhecimento e a participação ativa nas decisões do projeto.
+
+&emsp;Durante a sprint, o principal risco monitorado foi a possível acomodação da equipe diante da estabilidade dos processos. Para mitigar esse risco, foram promovidas sessões de brainstorming e revisões coletivas, incentivando a busca por melhorias e a experimentação de novas práticas. O acompanhamento próximo dos indicadores de engajamento e comunicação também contribuiu para manter o time alinhado e motivado.
 
 ## 2.5 Sprint 5
 _conteúdo_
@@ -126,11 +131,11 @@ _conteúdo_
 
 | Risco | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Categoria |
 |:-----:|:--------:|:--------:|:--------:|:--------:|:--------:|:---------:|
-| **Baixo índice de aprendizado** | 🔴 Alto | 🟢 Mitigado | 🟢 Controlado | | | Desenvolvimento |
-| **Gargalo em revisões de PR** | 🟢 Não identificado | 🔴 Alto | 🟡 Médio | | | Processo |
-| **Queda na proatividade e inovação** | 🟢 Não identificado | 🟢 Não identificado | 🟡 Médio | | | Equipe |
-| **Qualidade das entregas** | 🟢 Controlado | 🟡 Médio | 🟢 Controlado | | | Qualidade |
-| **Gestão de cards** | 🔴 Alto | 🟢 Mitigado | 🟢 Controlado | | | Processo |
+| **Baixo índice de aprendizado** | 🔴 Alto | 🟢 Mitigado | 🟢 Controlado | 🟢 Controlado |  | Desenvolvimento |
+| **Gargalo em revisões de PR** | 🟢 Não identificado | 🔴 Alto | 🟡 Médio | 🟢 Controlado |  | Processo |
+| **Queda na proatividade e inovação** | 🟢 Não identificado | 🟢 Não identificado | 🟡 Médio | 🟡 Médio |  | Equipe |
+| **Qualidade das entregas** | 🟢 Controlado | 🟡 Médio | 🟢 Controlado | 🟢 Controlado |  | Qualidade |
+| **Gestão de cards** | 🔴 Alto | 🟢 Mitigado | 🟢 Controlado | 🟢 Controlado |  | Processo |
 
 ### 3.1.1 Legenda de Status
 
@@ -167,7 +172,15 @@ _conteúdo_
 
 &emsp;O **aprendizado** (🟢 Controlado) e **gestão de cards** (🟢 Controlado) mantiveram-se em níveis satisfatórios. A **qualidade das entregas** (🟢 Controlado) retornou ao patamar excelente, indicando a eficácia das ações corretivas.
 
-### 3.2.4 Estratégia de Mitigação Contínua
+### 3.2.4 Sprint 4
+
+&emsp;Durante a quarta sprint, o principal risco monitorado foi a **queda na proatividade e inovação** (🟡 Médio), devido à estabilidade dos processos e possível acomodação da equipe. Para mitigar esse risco, foram promovidas sessões de brainstorming e revisões coletivas, incentivando a troca de conhecimento e a busca por melhorias contínuas.
+
+&emsp;O risco de **comunicação** foi observado com uma leve queda, mas não se agravou graças ao acompanhamento próximo dos indicadores e à promoção de discussões coletivas. Os riscos relacionados à **gestão de cards** e **correção de PRs** permaneceram controlados, com pequenas oportunidades de ajuste identificadas para otimizar o fluxo de trabalho.
+
+&emsp;A **qualidade das entregas** manteve-se em alto nível, sem impacto negativo dos riscos monitorados. O acompanhamento contínuo e as iniciativas de engajamento foram fundamentais para manter o time alinhado e motivado.
+
+### 3.2.5 Estratégia de Mitigação Contínua
 
 &emsp;A equipe mantém revisões quinzenais do mapa de riscos, com ajustes nas estratégias de mitigação conforme a evolução do projeto.
 
