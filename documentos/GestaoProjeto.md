@@ -113,7 +113,7 @@
 
 &emsp;A quarta sprint foi marcada por uma intensificação do foco em melhoria contínua dos processos internos. A equipe manteve o padrão de entregas dentro do prazo, sem atrasos ou retrabalhos, e com tasks bem fragmentadas. A qualidade das entregas permaneceu elevada, refletindo a consolidação das práticas técnicas e de revisão.
 
-&emsp;O engajamento do grupo se manteve estável, mas houve uma leve queda na comunicação (a nota caiu para 7), atribuída à priorização de tarefas individuais em detrimento de discussões coletivas. A gestão de cards e a correção de PRs seguiram consistentes, com pequenas oportunidades de ajuste identificadas para otimizar o fluxo de revisões.
+&emsp;O engajamento do grupo se manteve estável, mas houve o mantimento de uma nota 7 para comunicação, atribuída a uma não mitigação de priorização de tarefas individuais em detrimento de discussões coletivas. A gestão de cards e a correção de PRs seguiram consistentes, com pequenas oportunidades de ajuste identificadas para otimizar o fluxo de revisões.
 
 &emsp;No aspecto de aprendizado, a equipe buscou explorar novas abordagens e ferramentas, mantendo o índice em um patamar satisfatório. O risco de queda na proatividade foi monitorado, mas não se agravou, graças à adoção de iniciativas para estimular a troca de conhecimento e a participação ativa nas decisões do projeto.
 
