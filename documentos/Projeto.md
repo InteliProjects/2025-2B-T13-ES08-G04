@@ -2505,59 +2505,62 @@ Panorama dos testes automatizados alinhado ao RNF02, cenários, massa, métricas
 
 #### 11.2.1.2 Suite e caso de teste
 
-- Suite S-RNF02-Audit: valida campos mínimos, encadeamento prevHash, HMAC de cada linha e detecção de adulteração.
-- Caso RNF02-Test: executa 5 interações, verifica integridade, adultera 1ª linha e confirma detecção.
+- **Suite S-RNF02-Audit**: Conjunto de scripts para validação de rastreabilidade e não repúdio.
+  - **Script Principal**: `src/tests/rnf2/Test-RNF02.ps1` - Orquestra a estimulação (geração de logs), verificação e simulação de ataque.
+  - **Gerador de Logs**: `src/tests/rnf2/Write-AuditLog.ps1` - Escreve logs com HMAC e encadeamento de hash.
+  - **Validador**: `src/tests/rnf2/Verify-AuditLog.ps1` - Verifica a integridade criptográfica da cadeia de logs.
+  - **Relatório**: `src/tests/rnf2/Show-RNF02Report.ps1` - Exibe as métricas geradas.
 
-Cada caso deve possuir: ID, pré-condições, passos, massa, asserts, critério de aceite e rastro (link para execução/relatório).
+- **Caso RNF02-Test**:
+  1. **Estimulação**: Gera 5 eventos de auditoria conforme especificado nos requisitos (`consulta`, `relatório`, `sugestão`, `acesso`, `modificação`).
+  2. **Verificação Inicial**: Confirma que os logs estão íntegros (100%).
+  3. **Simulação de Ataque**: Adultera o primeiro registro do log para violar a imutabilidade.
+  4. **Verificação Pós-Ataque**: Confirma que o sistema detecta a adulteração.
 
 ---
 
 ### 11.2.2 Registros de Testes Automatizados (RNF02)
 
-Resultados por execução, contendo sucessos, falhas, comportamentos inesperados e artifacts (logs/prints/dashboards) para auditoria.
+Resultados da execução dos testes automatizados.
 
-#### 11.2.2.1 Esquema de registro (padrão para RNF02)
+#### 11.2.2.1 Esquema de registro (Métricas Geradas)
+
+O teste gera um arquivo `rnf02-metrics.json` com a seguinte estrutura, alinhada aos artefatos de saída esperados:
+
 ```json
 {
-  "testRunId": "2025-11-12T08:30Z-001",
-  "pipeline": "ci-rnf02",
-  "environment": "QA",
-  "suites": [
-    {
-      "suiteId": "S-RNF02-Audit",
-      "cases": [
-        {
-          "caseId": "RNF02-Test",
-          "rnfs": ["Rastreabilidade", "Não Repúdio"],
-          "status": "passed",
-          "metrics": {
-            "events_written": 5,
-            "verify_status_initial": "ok",
-            "tamper_injected": true,
-            "verify_status_after_tamper": "failed",
-            "tamper_detection": 1,
-            "mttd_ms": 320
-          },
-          "artifacts": {
-            "rawLogPath": "src/tests/rnf2/audit/audit-log.jsonl",
-            "indexPath": "src/tests/rnf2/audit/audit-index.json",
-            "runOutput": "src/tests/rnf2/last-run.txt"
-          },
-          "timestamps": { "start": "2025-11-12T08:31Z", "end": "2025-11-12T08:31:02Z" }
+    "metricas_auditoria": {
+        "taxa_sucesso_geral": "100%",
+        "falhas_registro": "0%",
+        "tentativas_alteracao": "1",
+        "deteccao_adulteracao": "100%"
+    },
+    "relatorio_auditoria": {
+        "status_rnf": "ATENDIDO",
+        "detalhamento_estados": {
+            "Log_Registrado": "5",
+            "Total_Esperado": "5"
+        },
+        "validacao_eventos": {
+            "CONSULTA": "REGISTRADO",
+            "RELATORIO": "REGISTRADO",
+            "SUGESTAO": "REGISTRADO",
+            "ACESSO": "REGISTRADO",
+            "MODIFICACAO": "REGISTRADO"
         }
-      ]
+    },
+    "avaliacao_sistema_logs": {
+        "integridade_registros": "100%",
+        "resiliencia_falhas": "100%"
     }
-  ]
 }
 ```
 
-Campos mínimos: testRunId, environment, suiteId/caseId, rnfs[], status, métricas RNF02, artifacts, timestamps.
-
 #### 11.2.2.2 Tabela de resultados (última execução — RNF02)
 
-| Caso | Status | Eventos gravados | Verificação inicial | Adulteração simulada | MTTD (ms) | Observações |
-|------|--------|------------------|---------------------|----------------------|-----------|-------------|
-| RNF02-Test | passed | 5 | OK | Detectada | < 1000 | Cadeia HMAC+SHA256 válida antes da adulteração |
+| Caso | Status | Eventos gravados | Verificação inicial | Adulteração simulada | Detecção | Observações |
+|------|--------|------------------|---------------------|----------------------|----------|-------------|
+| RNF02-Test | passed | 5 | 100% OK | Sim (1 evento) | 100% | Sistema detectou corretamente a quebra da cadeia de hash |
 
 ---
 
