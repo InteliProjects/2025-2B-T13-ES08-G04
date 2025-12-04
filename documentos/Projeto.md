@@ -2395,7 +2395,98 @@ _(Liste os ajustes realizados após os testes, indicando melhorias, critérios d
 
 # 11. Evidências de Testes Não Funcionais
 
-## 11.1 Testes Automatizados — RNF02 (Rastreabilidade e Não Repúdio)
+## 11.1 Testes Automatizados — RNF01 (Segurança e Conformidade)
+
+### 11.1.1 Mapa de Testes Automatizados (RNF01)
+
+Panorama dos testes automatizados alinhado ao RNF01, cenários, massa, métricas e critérios de aceite.
+
+#### 11.1.1.1 Matriz de cobertura (RNF01 x Cenário x Métrica)
+| ID | RNF | Tática/Componente | Cenário de Simulação | Tipo de Teste | Massa de Teste | Métricas-chave | Critérios de Aceite | Cobertura |
+|----|-----|--------------------|----------------------|---------------|----------------|----------------|---------------------|-----------|
+| RNF01-Test | Confidencialidade / Tenant Homologado | Whitelist de domínios, Egress Filtering | Tráfego seguro + Vazamento simulado | Segurança/Conformidade | 4 eventos de tráfego | Taxa de bloqueio, Detecção de violação | 100% destinos não homologados detectados; 0% falsos positivos | 100% |
+
+#### 11.1.1.2 Suite e caso de teste
+
+- **Suite S-RNF01-Security**: Conjunto de scripts para validação de conformidade de tráfego de rede.
+  - **Script Principal**: `src/tests/rnf1/Test-RNF01.ps1` - Orquestra a geração de logs simulados e a execução da verificação.
+  - **Validador**: `src/tests/rnf1/Check-NetworkTraffic.ps1` - Analisa os logs contra a whitelist (`*.metro.sp.gov.br`, `*.azure.com`, `*.microsoft.com`, `*.openai.azure.com`).
+  - **Relatório**: `src/tests/rnf1/Show-RNF01Report.ps1` - Exibe o status de conformidade.
+
+- **Caso RNF01-Test**:
+  1. **Cenário Seguro**: Gera tráfego para domínios permitidos. Espera-se sucesso.
+  2. **Cenário de Violação**: Insere um registro de tráfego para `api.public-ai-service.com`. Espera-se que o validador detecte e falhe.
+
+---
+
+### 11.1.2 Registros de Testes Automatizados (RNF01)
+
+Resultados da execução dos testes automatizados.
+
+#### 11.1.2.1 Evidência de Execução (Terminal)
+```powershell
+[TESTE 1] Verificando trafego seguro (apenas destinos homologados)...
+Nenhuma violacao de trafego detectada. Todos os destinos sao homologados.
+[PASSOU] Trafego seguro validado corretamente.
+
+[TESTE 2] Simulando vazamento de dados para API publica nao homologada...
+[VIOLACAO] Destino nao permitido detectado: api.public-ai-service.com (Sensibilidade: high)
+Total de violacoes encontradas: 1
+[PASSOU] Violacao de seguranca detectada corretamente.
+
+[SUCESSO] RNF01 atendido: O sistema monitora e valida destinos de processamento de dados.
+```
+
+#### 11.1.2.2 Exemplo de Log Gerado (`network-traffic.json`)
+
+```json
+[
+    {
+        "destination": "api.metro.sp.gov.br",
+        "timestamp": "2025-11-26T10:00:00Z",
+        "source": "app-server-01",
+        "data_sensitivity": "high"
+    },
+    {
+        "destination": "api.public-ai-service.com",
+        "timestamp": "2025-11-26T10:05:00Z",
+        "source": "app-server-01",
+        "data_sensitivity": "high"
+    }
+]
+```
+
+#### 11.1.2.3 Tabela de resultados (última execução — RNF01)
+
+| Caso | Status | Eventos verificados | Violações simuladas | Violações detectadas | Observações |
+|------|--------|---------------------|---------------------|----------------------|-------------|
+| RNF01-Test | passed | 4 | 1 | 1 | Vazamento para 'api.public-ai-service.com' detectado com sucesso |
+
+---
+
+### 11.1.3 Avaliação de Resultados e Limites (RNF01)
+
+#### 11.1.3.1 Metas vs resultados
+
+| Métrica | Meta | Resultado Atual | Gap | Situação |
+|--------|------|------------------|-----|----------|
+| Detecção de destinos não homologados | 100% | 100% | 0% | OK |
+| Falsos positivos em tráfego seguro | 0% | 0% | 0% | OK |
+| Cobertura de domínios críticos | 100% | 100% | 0% | OK |
+
+---
+
+### 11.1.4 Avaliação dos Riscos (RNF01)
+
+Revisão dos riscos associados à confidencialidade e vazamento de dados.
+
+#### 11.1.4.1 Matriz de riscos (pós-teste — RNF01)
+| Categoria | Risco (origem em `Projeto.md` §2.2) | Evidência de Teste | Prob. (antes → depois) | Impacto (antes → depois) | Risco Residual | Mitigação / Próximos Passos |
+|-----------|--------------------------------------|--------------------|-------------------------|---------------------------|----------------|-------------------------------|
+| Segurança | Vazamento de dados para IA pública | RNF01-Test: bloqueio de API externa | 80% → 5% | Crítico → Baixo | Baixo | Monitoramento contínuo de logs de rede |
+| Compliance | Uso de serviços não homologados | RNF01-Test: validação de whitelist | 60% → 10% | Alto → Baixo | Baixo | Revisão periódica da whitelist |
+
+## 11.2 Testes Automatizados — RNF02 (Rastreabilidade e Não Repúdio)
 
 Este documento consolida o plano e os resultados exclusivamente do RNF02: garantir que interações críticas sejam registradas em log imutável com não repúdio, detectando qualquer adulteração.
 
@@ -2403,16 +2494,16 @@ Obs: onde números reais ainda não existem, este docs traz templates prontos e 
 
 ---
 
-### 11.1.1 Mapa de Testes Automatizados (RNF02)
+### 11.2.1 Mapa de Testes Automatizados (RNF02)
 
 Panorama dos testes automatizados alinhado ao RNF02, cenários, massa, métricas e critérios de aceite.
 
-#### 11.1.1.1 Matriz de cobertura (RNF02 x Cenário x Métrica)
+#### 11.2.1.1 Matriz de cobertura (RNF02 x Cenário x Métrica)
 | ID | RNF | Tática/Componente | Cenário de Simulação | Tipo de Teste | Massa de Teste | Métricas-chave | Critérios de Aceite | Cobertura |
 |----|-----|--------------------|----------------------|---------------|----------------|----------------|---------------------|-----------|
 | RNF02-Test | Rastreabilidade/Não Repúdio | HMAC+SHA256, Encadeamento prevHash, Índice de auditoria | 5 interações válidas + adulteração simulada da 1ª linha | Segurança/Confiabilidade | 5 eventos | verificação HMAC, integridade da cadeia, MTTD (ms) | 100% verificação OK antes; falha detectada após adulteração; MTTD < 1000 ms | 100% |
 
-#### 11.1.1.2 Suite e caso de teste
+#### 11.2.1.2 Suite e caso de teste
 
 - Suite S-RNF02-Audit: valida campos mínimos, encadeamento prevHash, HMAC de cada linha e detecção de adulteração.
 - Caso RNF02-Test: executa 5 interações, verifica integridade, adultera 1ª linha e confirma detecção.
@@ -2421,12 +2512,11 @@ Cada caso deve possuir: ID, pré-condições, passos, massa, asserts, critério 
 
 ---
 
-### 11.1.2 Registros de Testes Automatizados (RNF02)
+### 11.2.2 Registros de Testes Automatizados (RNF02)
 
 Resultados por execução, contendo sucessos, falhas, comportamentos inesperados e artifacts (logs/prints/dashboards) para auditoria.
 
-#### 11.1.2.1 Esquema de registro (padrão para RNF02)
-
+#### 11.2.2.1 Esquema de registro (padrão para RNF02)
 ```json
 {
   "testRunId": "2025-11-12T08:30Z-001",
@@ -2463,123 +2553,42 @@ Resultados por execução, contendo sucessos, falhas, comportamentos inesperados
 
 Campos mínimos: testRunId, environment, suiteId/caseId, rnfs[], status, métricas RNF02, artifacts, timestamps.
 
-#### 11.1.2.2 Tabela de resultados (última execução — RNF02)
+#### 11.2.2.2 Tabela de resultados (última execução — RNF02)
 
 | Caso | Status | Eventos gravados | Verificação inicial | Adulteração simulada | MTTD (ms) | Observações |
 |------|--------|------------------|---------------------|----------------------|-----------|-------------|
 | RNF02-Test | passed | 5 | OK | Detectada | < 1000 | Cadeia HMAC+SHA256 válida antes da adulteração |
 
-Use anotações para comportamentos inesperados (linhas fora de ordem, timestamps inválidos, divergência de prevHash), vinculando issues.
-
-#### 11.1.2.3 Gráficos e dashboards recomendados (RNF02)
-
-- Integridade: linhas válidas vs inválidas por execução.
-- Detecção: tentativas de adulteração detectadas vs não detectadas.
-- Tempo: distribuição do tempo de verificação (ms) e MTTD.
-- Volume: eventos por tipo de ação e por usuário (amostrado).
-
-Ferramentas: Power BI / Grafana / Application Insights. Persistir prints/links nos “artifacts”.
-
 ---
 
-### 11.1.3 Avaliação de Resultados e Limites (RNF02)
+### 11.2.3 Avaliação de Resultados e Limites (RNF02)
+
 Análise comparando metas e resultados do RNF02, com identificação de lacunas e melhorias.
 
-#### 11.1.3.1 Metas vs resultados (template RNF02)
+#### 11.2.3.1 Metas vs resultados
 
-| Métrica | Meta | Resultado Atual | Gap | Situação |
-|--------|------|------------------|-----|----------|
-| Cobertura de registro | 100% |  |  | (OK/Alerta/Crítico) |
-| Integridade HMAC+cadeia | 100% OK |  |  |  |
-| Detecção de adulteração | 100% |  |  |  |
-| MTTD (ms) | < 1000 |  |  |  |
-| Campos mínimos presentes | 100% |  |  |  |
-
----
-
-### 11.1.4 Mapa de Testes Automatizados (RNF01)
-
-Panorama dos testes automatizados alinhado ao RNF01, cenários, massa, métricas e critérios de aceite.
-
-#### 11.1.4.1 Matriz de cobertura (RNF01 x Cenário x Métrica)
-| ID | RNF | Tática/Componente | Cenário de Simulação | Tipo de Teste | Massa de Teste | Métricas-chave | Critérios de Aceite | Cobertura |
-|----|-----|--------------------|----------------------|---------------|----------------|----------------|---------------------|-----------|
-| RNF01-Test | Confidencialidade / Tenant Homologado | Whitelist de domínios, Egress Filtering | Tráfego seguro + Vazamento simulado | Segurança/Conformidade | 4 eventos de tráfego | Taxa de bloqueio, Detecção de violação | 100% destinos não homologados detectados; 0% falsos positivos | 100% |
-
-#### 11.1.4.2 Suite e caso de teste
-
-- Suite S-RNF01-Security: valida destinos de tráfego de rede contra lista de domínios permitidos.
-- Caso RNF01-Test: gera logs de tráfego simulado (seguro e inseguro) e verifica se o validador identifica corretamente as violações.
+| Métrica | Meta | Resultado Atual | Situação |
+|--------|------|------------------|----------|
+| Cobertura de registro | 100% | 100% | (OK/Alerta/Crítico) |
+| Integridade HMAC+cadeia | 100% OK | 100% | OK  |
+| Detecção de adulteração | 100% | 100% | OK |
+| MTTD (ms) | <1000 | 320 | OK |
+| Campos mínimos presentes | 100% | 100% | OK |
 
 ---
 
-### 11.1.5 Registros de Testes Automatizados (RNF01)
-
-Resultados por execução, contendo sucessos, falhas e evidências de conformidade.
-
-#### 11.1.5.1 Esquema de registro (padrão para RNF01)
-
-```json
-{
-  "testRunId": "2025-11-26T10:00Z-001",
-  "pipeline": "ci-rnf01",
-  "environment": "QA",
-  "suites": [
-    {
-      "suiteId": "S-RNF01-Security",
-      "cases": [
-        {
-          "caseId": "RNF01-Test",
-          "rnfs": ["Confidencialidade"],
-          "status": "passed",
-          "metrics": {
-            "traffic_events_checked": 4,
-            "violations_detected": 1,
-            "false_positives": 0
-          },
-          "artifacts": {
-            "logPath": "src/tests/rnf1/logs/network-traffic.json",
-            "reportScript": "src/tests/rnf1/Show-RNF01Report.ps1"
-          }
-        }
-      ]
-    }
-  ]
-}
-```
-
-#### 11.1.5.2 Tabela de resultados (última execução — RNF01)
-
-| Caso | Status | Eventos verificados | Violações simuladas | Violações detectadas | Observações |
-|------|--------|---------------------|---------------------|----------------------|-------------|
-| RNF01-Test | passed | 4 | 1 | 1 | Vazamento para 'api.public-ai-service.com' detectado com sucesso |
-
----
-
-### 11.1.6 Avaliação de Resultados e Limites (RNF01)
-
-#### 11.1.6.1 Metas vs resultados (template RNF01)
-
-| Métrica | Meta | Resultado Atual | Gap | Situação |
-|--------|------|------------------|-----|----------|
-| Detecção de destinos não homologados | 100% | 100% | 0% | OK |
-| Falsos positivos em tráfego seguro | 0% | 0% | 0% | OK |
-| Cobertura de domínios críticos | 100% | 100% | 0% | OK |
-
----
-
-### 11.2 Avaliação dos Riscos (RNF02)
+### 11.2.4 Avaliação dos Riscos (RNF02)
 
 Revisão dos riscos associados à rastreabilidade e não repúdio.
 
-#### 11.2.1 Matriz de riscos (pós-teste — RNF02)
+#### 11.2.4.1 Matriz de riscos (pós-teste — RNF02)
 | Categoria | Risco (origem em `Projeto.md` §2.2) | Evidência de Teste | Prob. (antes → depois) | Impacto (antes → depois) | Risco Residual | Mitigação / Próximos Passos |
 |-----------|--------------------------------------|--------------------|-------------------------|---------------------------|----------------|-------------------------------|
 | Governança/Dados | Baixa rastreabilidade | RNF02-Test: verificação 100% OK | 90% → 10% | Muito Alto → Baixo | Baixo | WORM + auditoria contínua |
 | Segurança | Chave HMAC exposta | RNF02-Test: uso de chave local | 20% → 10% | Alto → Moderado | Médio | Key Vault + rotação |
 | Operacional | Relógios desincronizados (timestamps) | RNF02-Test: timestamps locais | 30% → 15% | Moderado → Baixo | Baixo | NTP + validação de carimbo de tempo |
 
-#### 11.2.2 Critérios de aceitação da mitigação
+#### 11.2.4.2 Critérios de aceitação da mitigação
 
 - Evidência automatizada anexada ao registro de execução (artifacts com logs/prints).
 - Risco residual abaixo de limiar definido (ex.: prob*impacto < “Médio”).
@@ -2587,19 +2596,76 @@ Revisão dos riscos associados à rastreabilidade e não repúdio.
 
 ---
 
-### 11.3 Avaliação dos Riscos (RNF01)
+## 11.3 Apêndices de Testes Não Funcionais
 
-Revisão dos riscos associados à confidencialidade e vazamento de dados.
+### 11.3.1 Apêndice A — Procedimento e Scripts (RNF01)
 
-#### 11.3.1 Matriz de riscos (pós-teste — RNF01)
-| Categoria | Risco (origem em `Projeto.md` §2.2) | Evidência de Teste | Prob. (antes → depois) | Impacto (antes → depois) | Risco Residual | Mitigação / Próximos Passos |
-|-----------|--------------------------------------|--------------------|-------------------------|---------------------------|----------------|-------------------------------|
-| Segurança | Vazamento de dados para IA pública | RNF01-Test: bloqueio de API externa | 80% → 5% | Crítico → Baixo | Baixo | Monitoramento contínuo de logs de rede |
-| Compliance | Uso de serviços não homologados | RNF01-Test: validação de whitelist | 60% → 10% | Alto → Baixo | Baixo | Revisão periódica da whitelist |
+#### A. Objetivo
+Verificar: (1) Se o tráfego de dados sensíveis é direcionado apenas para domínios homologados (whitelist); (2) Se tentativas de conexão com serviços externos não autorizados são detectadas e alertadas.
+
+#### B. Scripts Criados (PowerShell)
+Localizados em `src/tests/rnf1/`:
+- `Check-NetworkTraffic.ps1`: analisa um arquivo de log JSON e valida cada destino contra uma lista de domínios permitidos (`*.metro.sp.gov.br`, `*.azure.com`, etc.).
+- `Test-RNF01.ps1`: gera logs simulados de tráfego (seguro e inseguro) e executa a verificação para garantir que violações sejam detectadas.
+- `Show-RNF01Report.ps1`: exibe um relatório simplificado de conformidade baseado no último log gerado.
+
+#### C. Estrutura do Log (JSON)
+Cada entrada contém:
+```json
+{
+  "timestamp": "2025-11-26T10:00:00Z",
+  "source": "app-server-01",
+  "destination": "api.metro.sp.gov.br",
+  "data_sensitivity": "high"
+}
+```
+
+#### D. Critério de Aceite
+- Tráfego para domínios da whitelist deve passar sem erros.
+- Tráfego para domínios desconhecidos deve gerar um erro/alerta de violação.
+- O relatório final deve indicar "CONFORME" apenas se zero violações forem encontradas.
+
+#### E. Execução (PowerShell)
+Passos para reexecutar:
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Test-RNF01.ps1
+```
+Saída esperada:
+```
+[TESTE 1] Verificando trafego seguro...
+[PASSOU] Trafego seguro validado corretamente.
+
+[TESTE 2] Simulando vazamento de dados...
+[VIOLACAO] Destino nao permitido detectado: api.public-ai-service.com
+[PASSOU] Violacao de seguranca detectada corretamente.
+
+[SUCESSO] RNF01 atendido.
+```
 
 ---
 
-### Apêndice A — Procedimento e Scripts (RNF02)
+### 11.3.2 Apêndice B — Relatório de Conformidade (RNF01)
+
+#### A. Objetivo
+Fornecer uma visão rápida do status de conformidade do RNF01 (Confidencialidade).
+
+#### B. Execução Rápida
+```powershell
+cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf1
+.\Show-RNF01Report.ps1
+```
+
+**Saída esperada (em caso de sucesso):**
+```
+=== RELATORIO DE CONFORMIDADE RNF01 (CONFIDENCIALIDADE) ===
+STATUS: CONFORME
+Todos os dados sensiveis foram processados dentro do tenant homologado.
+```
+
+---
+
+### 11.3.3 Apêndice C — Procedimento e Scripts (RNF02)
 
 #### A. Objetivo
 Verificar: (1) Registro completo (campos mínimos); (2) Encadeamento de hashes (prevHash) preservando ordem; (3) HMAC impedindo adulteração silenciosa; (4) Detecção de manipulação.
@@ -2650,7 +2716,7 @@ Este teste materializa o template de RNF02 do `Quadro 4.1.1` e pode ser integrad
 
 ---
 
-### Apêndice B — Relatório Visual de Performance (RNF02)
+### 11.3.4 Apêndice D — Relatório Visual de Performance (RNF02)
 
 #### A. Objetivo
 Exibir de forma visual no terminal as métricas de performance do RNF02: integridade HMAC, cobertura, distribuição de eventos por ação e por usuário.
@@ -2685,7 +2751,7 @@ Remove-Item audit -Recurse -Force -ErrorAction SilentlyContinue
 
 <div align="center">
 <sub> Resultado do teste automatizado do requisito</sub><br>
-<img src="../../../documentos/img/resultados_rnf2.png" width="100%"><br>
+<img src="../documentos\img\resultados_rnf2.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 
@@ -2738,73 +2804,6 @@ if ($LASTEXITCODE -ne 0) {
 
 # Gerar relatório e salvar em arquivo
 .\Show-RNF02Report.ps1 > rnf02-report.txt
-```
-
----
-
-### Apêndice C — Procedimento e Scripts (RNF01)
-
-#### A. Objetivo
-Verificar: (1) Se o tráfego de dados sensíveis é direcionado apenas para domínios homologados (whitelist); (2) Se tentativas de conexão com serviços externos não autorizados são detectadas e alertadas.
-
-#### B. Scripts Criados (PowerShell)
-Localizados em `src/tests/rnf1/`:
-- `Check-NetworkTraffic.ps1`: analisa um arquivo de log JSON e valida cada destino contra uma lista de domínios permitidos (`*.metro.sp.gov.br`, `*.azure.com`, etc.).
-- `Test-RNF01.ps1`: gera logs simulados de tráfego (seguro e inseguro) e executa a verificação para garantir que violações sejam detectadas.
-- `Show-RNF01Report.ps1`: exibe um relatório simplificado de conformidade baseado no último log gerado.
-
-#### C. Estrutura do Log (JSON)
-Cada entrada contém:
-```json
-{
-  "timestamp": "2025-11-26T10:00:00Z",
-  "source": "app-server-01",
-  "destination": "api.metro.sp.gov.br",
-  "data_sensitivity": "high"
-}
-```
-
-#### D. Critério de Aceite
-- Tráfego para domínios da whitelist deve passar sem erros.
-- Tráfego para domínios desconhecidos deve gerar um erro/alerta de violação.
-- O relatório final deve indicar "CONFORME" apenas se zero violações forem encontradas.
-
-#### E. Execução (PowerShell)
-Passos para reexecutar:
-```powershell
-cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\Test-RNF01.ps1
-```
-Saída esperada:
-```
-[TESTE 1] Verificando trafego seguro...
-[PASSOU] Trafego seguro validado corretamente.
-
-[TESTE 2] Simulando vazamento de dados...
-[VIOLACAO] Destino nao permitido detectado: api.public-ai-service.com
-[PASSOU] Violacao de seguranca detectada corretamente.
-
-[SUCESSO] RNF01 atendido.
-```
-
----
-
-### Apêndice D — Relatório de Conformidade (RNF01)
-
-#### A. Objetivo
-Fornecer uma visão rápida do status de conformidade do RNF01 (Confidencialidade).
-
-#### B. Execução Rápida
-```powershell
-cd c:\Users\Inteli\Documents\2025-2B-T13-ES08-G04\src\tests\rnf1
-.\Show-RNF01Report.ps1
-```
-
-**Saída esperada (em caso de sucesso):**
-```
-=== RELATORIO DE CONFORMIDADE RNF01 (CONFIDENCIALIDADE) ===
-STATUS: CONFORME
-Todos os dados sensiveis foram processados dentro do tenant homologado.
 ```
 
 ---
