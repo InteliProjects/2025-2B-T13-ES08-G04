@@ -2423,6 +2423,22 @@ Panorama dos testes automatizados alinhado ao RNF01, cenários, massa, métricas
 
 Resultados da execução dos testes automatizados.
 
+**Passos para execução:**
+
+1. Abra o terminal (PowerShell).
+2. Navegue até o diretório de testes do RNF01 (a partir da raiz do projeto):
+   ```powershell
+   cd src/tests/rnf1
+   ```
+3. Execute o script de teste:
+   ```powershell
+   .\Test-RNF01.ps1
+   ```
+4. (Opcional) Visualize o relatório simplificado:
+   ```powershell
+   .\Show-RNF01Report.ps1
+   ```
+
 #### 11.1.2.1 Evidência de Execução (Terminal)
 ```powershell
 [TESTE 1] Verificando trafego seguro (apenas destinos homologados)...
@@ -2522,6 +2538,22 @@ Panorama dos testes automatizados alinhado ao RNF02, cenários, massa, métricas
 ### 11.2.2 Registros de Testes Automatizados (RNF02)
 
 Resultados da execução dos testes automatizados.
+
+**Passos para execução:**
+
+1. Abra o terminal (PowerShell).
+2. Navegue até o diretório de testes do RNF02 (a partir da raiz do projeto):
+   ```powershell
+   cd src/tests/rnf2
+   ```
+3. Execute o script de teste completo:
+   ```powershell
+   .\Test-RNF02.ps1
+   ```
+4. (Opcional) Visualize o relatório gráfico:
+   ```powershell
+   .\Show-RNF02Report.ps1
+   ```
 
 #### 11.2.2.1 Esquema de registro (Métricas Geradas)
 
