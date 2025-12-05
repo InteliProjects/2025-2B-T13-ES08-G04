@@ -75,9 +75,30 @@ Portanto, mesmo sem desenvolvimento funcional, a infraestrutura em nuvem é fund
 | Suporte e revisão de entregáveis    |         |         |
 | **Total Operacional**               |         | **R$ 12.500,00**   |
 
+## 4.1. Gastos de Manutenção (1 ano)
+
+&emsp;Após a fase inicial, é fundamental considerar os custos de manutenção para garantir a continuidade do suporte técnico, atualizações de ferramentas, infraestrutura e eventuais ajustes em artefatos arquiteturais. A seguir, apresenta-se uma estimativa anual de gastos de manutenção, considerando uma equipe reduzida para suporte, renovação de licenças e operação mínima da infraestrutura.
+
+| Item                                 | Qtde/Mês | Valor Mensal | Total Anual (R$) |
+|--------------------------------------|----------|--------------|------------------|
+| Suporte Técnico (20h/mês)            | 1        | R$ 2.500     | R$ 30.000        |
+| Renovação PyCharm Pro                | 1        | R$ 110       | R$ 1.320         |
+| Renovação GitHub Pro (privado)       | 4        | R$ 115,50    | R$ 5.544         |
+| Renovação Google Colab Pro           | 1        | R$ 109,90    | R$ 1.318,80      |
+| AWS EC2 (médio porte)                | 1        | R$ 250       | R$ 3.000         |
+| S3 Armazenamento                     | 1        | R$ 30        | R$ 360           |
+| CloudWatch Logging                   | 1        | R$ 100       | R$ 1.200         |
+| Gestão e Documentação Técnica        | 1        | R$ 500       | R$ 6.000         |
+| **Total Anual de Manutenção**        |          |              | **R$ 48.742,80** |
+
+**Observações:**
+- O suporte técnico contempla pequenas correções, esclarecimento de dúvidas e ajustes pontuais em artefatos.
+- As licenças e infraestrutura são mantidas em níveis mínimos para garantir a continuidade e segurança dos dados.
+- A gestão e documentação técnica asseguram a atualização dos registros e relatórios necessários para auditoria e compliance.
+
 ## 5. Impostos e Margem de Lucro
 
-- **Regime Tributário:** Simples Nacional — Alíquota estimada: **6%**
+- **Regime Tributário:** Embora a alíquota inicial do Simples Nacional seja de **6%**, para empresas prestadoras de serviços esse valor pode chegar a aproximadamente **12%** devido à inclusão de impostos como **ISS** e **COFINS**. O percentual exato depende do tipo de serviço e da legislação municipal. Visando precisão neste trabalho, será considerado o cenário com maior imposto.
 - **Margem de Lucro:** **20%**, considerando riscos técnicos, retrabalho em simulações e pesquisa de tecnologias.
 
 ## 6. Cálculo Consolidado e Conclusões
@@ -91,8 +112,9 @@ Portanto, mesmo sem desenvolvimento funcional, a infraestrutura em nuvem é fund
 | **Subtotal**            | **R$ 143.038,50**  |
 | Lucro (20%)             | R$ 28.607,70       |
 | Subtotal + Lucro        | R$ 171.646,20      |
-| Impostos (6%)           | R$ 10.298,77       |
-| **Total Final**         | **R$ 181.944,97**  |
+| Impostos (12%)           | R$ 20.597,54       |
+| **Total Final**         | **R$ 192.243,74**  |
+| **Total Final + Contrato de manutenção de 1 ano**         | **R$ 240.986,54**  |
 
 
 &emsp;A presente proposta orçamentária foi desenhada para refletir, de maneira realista e estratégica, os custos e esforços necessários para a **fase de concepção e validação arquitetural** do sistema para o PMO do Metrô-SP. A margem de lucro de 20% foi planejada para cobrir riscos técnicos, eventuais retrabalhos e o esforço adicional de documentação exigido por clientes públicos, assegurando estabilidade financeira ao projeto. As decisões tomadas refletem trade-offs conscientes, como o uso de simulações reais para RNFs em vez de testes apenas documentais, a escolha por infraestrutura leve ao invés de cloud robusta desde o início, e a preferência por uma equipe sênior enxuta em vez de uma equipe júnior maior, visando eficiência técnica e menor overhead. A arquitetura validada nesta fase está preparada para futuras expansões, incluindo integrações com Microsoft 365, Power BI, IA Copilot e automações, sempre com garantias de segurança, escalabilidade e rastreabilidade. O orçamento proposto está alinhado ao grau de especialização e robustez das entregas, antecipando riscos técnicos e servindo como investimento estratégico para que as próximas decisões de desenvolvimento sejam fundamentadas em uma base sólida e comprovada. Caso validado, o projeto poderá evoluir para sustentação técnica contínua, integração real com Power BI, SharePoint e Azure, pipelines CI/CD com testes automatizados de RNFs e conformidade com LGPD, incluindo o uso de logs imutáveis para auditoria.
