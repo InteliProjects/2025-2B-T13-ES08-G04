@@ -1,0 +1,26 @@
+[
+    {
+        "destination":  "api.metro.sp.gov.br",
+        "timestamp":  "2025-11-26T10:00:00Z",
+        "source":  "app-server-01",
+        "data_sensitivity":  "high"
+    },
+    {
+        "destination":  "openai.azure.com",
+        "timestamp":  "2025-11-26T10:01:00Z",
+        "source":  "app-server-01",
+        "data_sensitivity":  "high"
+    },
+    {
+        "destination":  "login.microsoft.com",
+        "timestamp":  "2025-11-26T10:02:00Z",
+        "source":  "app-server-01",
+        "data_sensitivity":  "medium"
+    },
+    {
+        "destination":  "api.public-ai-service.com",
+        "timestamp":  "2025-11-26T10:05:00Z",
+        "source":  "app-server-01",
+        "data_sensitivity":  "high"
+    }
+]

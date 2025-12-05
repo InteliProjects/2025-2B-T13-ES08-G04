@@ -1,0 +1,26 @@
+{
+    "metricas_auditoria":  {
+                               "falhas_registro":  "0%",
+                               "tentativas_alteracao":  "1",
+                               "taxa_sucesso_geral":  "100%",
+                               "deteccao_adulteracao":  "100%"
+                           },
+    "relatorio_auditoria":  {
+                                "validacao_eventos":  {
+                                                          "RELATORIO":  "REGISTRADO",
+                                                          "ACESSO":  "REGISTRADO",
+                                                          "SUGESTAO":  "REGISTRADO",
+                                                          "MODIFICACAO":  "REGISTRADO",
+                                                          "CONSULTA":  "REGISTRADO"
+                                                      },
+                                "status_rnf":  "ATENDIDO",
+                                "detalhamento_estados":  {
+                                                             "Total_Esperado":  "5",
+                                                             "Log_Registrado":  "5"
+                                                         }
+                            },
+    "avaliacao_sistema_logs":  {
+                                   "integridade_registros":  "100%",
+                                   "resiliencia_falhas":  "100%"
+                               }
+}
