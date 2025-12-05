@@ -4551,7 +4551,190 @@ Além das métricas de desempenho, o sistema novo atende integralmente ao RNF02 
 ---
 
 # 13. Tradeoffs Arquiteturais
-_(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto sobre os requisitos não funcionais e o negócio.)_
+
+Esta seção apresenta a análise dos tradeoffs (relação custo/benefício) resultantes das decisões arquiteturais tomadas para o sistema TO-BE, identificando os conflitos entre requisitos não funcionais e seus impactos sobre o desempenho, segurança, custos e operação do negócio. A análise é fundamentada em evidências quantitativas obtidas através de simulações e medições realizadas durante o projeto.
+
+---
+
+## 13.1 Mapeamento de Tradeoffs de Arquitetura de Acordo com Requisitos Conflitantes
+
+### 13.1.1 Análise de Conflitos Custo-Benefício
+
+#### Tradeoff 1: Desempenho versus Segurança versus Disponibilidade
+
+**Conflito Identificado:**
+A implementação de mecanismos robustos de segurança (RNF01) e a otimização de desempenho (RNF04) podem conflitar com requisitos de alta disponibilidade. Considerando que o sistema é utilizado principalmente no horário de trabalho, a disponibilidade foi priorizada em segundo plano, focando em desempenho e segurança.
+
+**Decisão Arquitetural:**
+- **Priorização:** Desempenho e Segurança (foco principal)
+- **Disponibilidade:** Configuração básica, adequada para uso em horário comercial
+- Implementação de logs imutáveis (append-only) com integração SIEM
+- Autenticação OAuth 2.0 e rate limiting em todas as APIs
+- Egress filtering e monitoramento de tráfego de rede
+- Arquitetura com paralelização e serviços especializados para desempenho
+
+**Custos (Overhead):**
+- **Overhead de segurança:** < 3% no tempo de resposta médio (medido em simulação)
+- **Latência adicional de autenticação:** ~100-200ms por requisição autenticada
+- **Complexidade operacional:** Necessidade de gestão de chaves (KMS/Key Vault), políticas de retenção e integração com SIEM
+- **Custo de infraestrutura:** Aumento estimado de 40-60% em relação ao AS-IS (múltiplos serviços, paralelização)
+
+**Benefícios:**
+- **Desempenho:** Redução de latência de 57,5 s (AS-IS) para 0,68 s (TO-BE) — **redução de 98,82%**
+- **Segurança:** Eliminação de vazamento de dados sensíveis para serviços externos
+- **Conformidade regulatória:** 100% das transações rastreáveis com não-repúdio
+- **Detecção proativa:** Alertas automáticos de segurança em < 30 segundos
+
+**Evidência Quantitativa:**
+Conforme simulação TO-BE (Seção 7.5), o sistema mantém tempo de resposta médio de **0,6766 s** mesmo com overhead de segurança, atendendo amplamente a meta de < 2 s do RNF04. A decisão de priorizar desempenho e segurança sobre disponibilidade é justificada pelo contexto de uso (horário comercial) e pelos ganhos quantitativos obtidos.
+
+---
+
+#### Tradeoff 2: Rastreabilidade versus Custo de Armazenamento
+
+**Conflito Identificado:**
+A implementação de logs imutáveis com retenção de 12 meses (RNF02) gera grande volume de dados armazenados, resultando em custos significativos de armazenamento. Este é um tradeoff deliberado: a rastreabilidade completa é essencial para conformidade e auditoria, mesmo com o custo associado.
+
+**Decisão Arquitetural:**
+- Tabela de auditoria com política append-only (WORM)
+- Retenção de ≥ 12 meses com exportação periódica para armazenamento de baixo custo
+- Hashing de eventos (payload_hash) para verificação de integridade
+- Integração com SIEM (Microsoft Sentinel) para correlação
+- Cobertura de ≥ 99% das interações críticas
+
+**Custos:**
+- **Custo de armazenamento:** Volume estimado de ~50-100 GB/ano de logs (dependendo do volume de transações)
+- **Custo de SIEM:** Licenciamento e processamento de eventos no Microsoft Sentinel
+- **Overhead de escrita:** Cada transação crítica gera registro de auditoria adicional
+
+**Benefícios:**
+- **Não-repúdio:** 100% das interações críticas rastreáveis com imutabilidade garantida
+- **Conformidade regulatória:** Atendimento a requisitos de auditoria para órgãos públicos
+- **Investigação forense:** Capacidade de reconstruir eventos passados com confiança
+- **Impacto mínimo no desempenho:** Overhead de logging < 3% no tempo de resposta médio
+
+**Evidência Quantitativa:**
+Conforme simulação TO-BE (Seção 9.2), o overhead de logging é **< 3% no tempo de resposta médio**, validando que a implementação de rastreabilidade não compromete o desempenho. O tradeoff é favorável: embora o custo de armazenamento seja significativo, o ganho em conformidade, capacidade de investigação e não-repúdio justifica o investimento.
+
+---
+
+### 13.1.2 Destaque dos Impactos nos Negócios
+
+#### Impactos Financeiros
+
+**Custos Adicionais:**
+- **Infraestrutura:** Aumento estimado de 40-60% (múltiplos serviços, paralelização)
+- **Armazenamento de logs:** ~50-100 GB/ano com retenção de 12 meses
+- **Licenciamento:** Custos adicionais com SIEM (Microsoft Sentinel)
+
+**Retorno sobre Investimento (ROI):**
+- **Redução de esforço manual:** Meta de redução de 60% em horas/homem na elaboração de relatórios
+- **Prevenção de incidentes de segurança:** Redução de riscos de vazamento de dados e custos associados a investigações e multas regulatórias
+- **Redução de retrabalho:** Eliminação de erros humanos na entrada de dados (taxa de erro reduzida de 5-10% para < 0,1%)
+
+**Análise:**
+Embora o investimento inicial seja maior, o ROI esperado é positivo considerando a redução de custos operacionais via automação e a prevenção de custos de incidentes de segurança e não-conformidade.
+
+---
+
+#### Impactos Operacionais
+
+**Melhorias em Eficiência:**
+- **Tempo de resposta:** Redução de 57,5s para 0,68s — **98,82% de melhoria**
+- **Capacidade de processamento:** Aumento de 200 para 500 usuários simultâneos sem degradação
+- **Segurança:** Tempo de detecção de incidentes reduzido de 1-3 meses para < 30 segundos
+
+**Complexidade Operacional:**
+- **Gestão de múltiplos serviços:** Necessidade de monitoramento e manutenção de mais componentes
+- **Gestão de segurança:** Requer equipe capacitada para gerenciar SIEM, políticas de acesso e auditoria
+- **Gestão de armazenamento:** Necessidade de políticas de retenção e exportação de logs
+
+**Análise:**
+O aumento de complexidade operacional é compensado por automação de tarefas repetitivas, monitoramento proativo com alertas automáticos e documentação que facilita manutenção e evolução.
+
+---
+
+## 13.2 Evidência dos Tradeoffs com Base em Medidas Realizadas
+
+### 13.2.1 Apresentação de Evidências dos Tradeoffs
+
+#### Evidência 1: Tradeoff Desempenho versus Segurança versus Disponibilidade
+
+**Medição Realizada:**
+Simulação comparativa AS-IS vs TO-BE com implementação de mecanismos de segurança (Seção 7.5 e 9.2).
+
+**Resultados Quantitativos:**
+
+| Métrica | AS-IS (100%) | TO-BE (100%) | Redução Relativa |
+|---------|--------------|--------------|------------------|
+| Mean Response Time | 57,4747 s | 0,6766 s | **-98,82%** |
+| Mean Customers | 95,8726 | 4,0598 | **-95,76%** |
+| Overhead de segurança | N/A (ausente) | < 3% | Impacto mínimo |
+
+**Interpretação:**
+A priorização de desempenho e segurança sobre disponibilidade resultou em ganhos significativos: redução de 98,82% no tempo de resposta e eliminação de backlog, mantendo overhead de segurança mínimo (< 3%). A decisão é justificada pelo contexto de uso (horário comercial) e pelos ganhos quantitativos obtidos.
+
+---
+
+#### Evidência 2: Tradeoff Rastreabilidade versus Custo de Armazenamento
+
+**Medição Realizada:**
+Simulação TO-BE com implementação de logs imutáveis e retenção de 12 meses (Seção 9.2).
+
+**Resultados:**
+- **Overhead de logging:** < 3% no tempo de resposta médio
+- **Cobertura de logging:** ≥ 99% das interações críticas registradas
+- **Impacto na utilização:** Utilização do sistema mantida em 38% (serviço de consulta)
+- **Custo de armazenamento:** Volume estimado de ~50-100 GB/ano
+
+**Interpretação:**
+A implementação de rastreabilidade completa (logs imutáveis, retenção de 12 meses) tem impacto mínimo no desempenho (< 3% de overhead), mas gera custos significativos de armazenamento. O tradeoff é favorável: o ganho em conformidade, capacidade de investigação e não-repúdio justifica o custo de armazenamento, sendo uma decisão arquitetural deliberada.
+
+---
+
+### 13.2.2 Discussão sobre Impactos no Sistema Antigo
+
+O sistema AS-IS priorizou **velocidade de implementação e baixo custo inicial**, gerando dívida técnica arquitetural que impacta severamente a segurança e a auditabilidade (Seção 5.3).
+
+**Decisão Arquitetural do AS-IS:**
+- Implementação rápida com ferramentas de escritório (SharePoint, Excel, Miro)
+- Processos manuais para gestão de permissões e consolidação de dados
+- Ausência de componentes de segurança avançada (SIEM, egress filtering)
+- Logs dispersos e retenção insuficiente (28-90 dias)
+
+**Consequências Medidas:**
+
+1. **Desempenho Degradado:**
+   - Tempo de resposta médio: **57,5 s** (vs meta de < 2s)
+   - Sistema operando próximo à saturação: **~96 clientes** em backlog persistente
+
+2. **Vulnerabilidades de Segurança:**
+   - Ausência de monitoramento de tráfego de rede (egress filtering)
+   - Taxa de erro em permissões: **5-10%** (configuração manual)
+   - Tentativas de acesso indevido detectadas com atraso de **1-3 meses**
+
+3. **Falta de Auditabilidade:**
+   - Cobertura parcial de transações: **30-50% não rastreadas**
+   - Retenção insuficiente: Logs purgados antes de auditorias anuais
+   - Ausência de logs imutáveis: Impossibilidade de garantir não-repúdio
+
+**Análise do Tradeoff:**
+A decisão de priorizar custo inicial resultou em custo operacional elevado, risco de segurança e risco de conformidade. O sistema TO-BE, ao priorizar desempenho, segurança e rastreabilidade (mesmo com custos adicionais), elimina essas vulnerabilidades e gera ganhos quantitativos significativos.
+
+---
+
+## 13.3 Síntese dos Tradeoffs Arquiteturais
+
+A análise dos tradeoffs arquiteturais revela que as decisões tomadas para o sistema TO-BE são **favoráveis ao negócio**, priorizando:
+
+1. **Desempenho e Segurança:** Redução de 98,82% no tempo de resposta com overhead de segurança mínimo (< 3%), priorizando esses atributos sobre disponibilidade (adequada para uso em horário comercial)
+
+2. **Rastreabilidade:** Implementação completa de logs imutáveis com retenção de 12 meses, gerando custos de armazenamento significativos, mas essenciais para conformidade e não-repúdio
+
+Os tradeoffs identificados são **quantitativamente justificados** através de simulações e medições, demonstrando que os custos adicionais (infraestrutura, armazenamento) são compensados por ganhos operacionais, redução de riscos e preparação estratégica para evolução futura.
+
+---
+
 
 # Referências
 
