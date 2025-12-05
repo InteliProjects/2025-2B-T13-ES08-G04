@@ -3453,7 +3453,6 @@ O HPA do Kubernetes escala automaticamente baseado em:
 
 O circuit breaker abre após 5 falhas consecutivas e tenta recuperação após 60 segundos.
 Configuração em `src/common/circuit_breaker.py`.
-```
 
 ---
 
@@ -3500,6 +3499,7 @@ Com base nos ajustes implementados, recomenda-se:
 "POST /api/atualizacao/projeto-456 HTTP/1.1" 429 0
 "rate_limit_zone=atualizacao_limit" "rate_limit_status=REJECT"
 "rate_limit_exceeded=burst_limit"
+
 ```
 
 **Interpretação:**
