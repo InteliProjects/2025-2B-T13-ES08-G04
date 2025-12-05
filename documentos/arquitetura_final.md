@@ -32,8 +32,6 @@ incluir Sumário
 Este documento consolida a **evolução arquitetural do sistema**, narrando como o projeto evoluiu ao longo das sprints — das motivações iniciais até os resultados medidos.
 O foco é evidenciar o **racional de decisões**, os **Requisitos Não Funcionais (RNFs)** controlados e os **impactos observados** com a nova arquitetura.
 
-> _As evidências podem incluir imagens, vídeos, gráficos, simulações, slides ou outros artefatos multimídia, sempre considerando a audiência técnica e executiva (Inteli e parceiro externo)._
-
 ---
 
 ## 1. Business Drivers
