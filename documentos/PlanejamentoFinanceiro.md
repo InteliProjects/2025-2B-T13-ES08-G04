@@ -56,12 +56,15 @@
 
 Portanto, mesmo sem desenvolvimento funcional, a infraestrutura em nuvem é fundamental para validar, documentar e garantir que a arquitetura proposta seja robusta, interoperável e pronta para futuras fases do projeto.
 
-| Recurso                | Custo Mensal | Total (2,5 meses) |
-|------------------------|--------------|-------------------|
-| AWS EC2 (médio porte)  | R$ 250       | R$ 625            |
-| S3 Armazenamento       | R$ 30        | R$ 75             |
-| CloudWatch Logging     | R$ 100       | R$ 250            |
-| **Total Infraestrutura** |              | **R$ 950,00**     |
+| Recurso                | Custo Mensal Estimado | Total (2,5 meses)      |
+|------------------------|-----------------------|------------------------|
+| AWS EC2 (2 instâncias médio porte, alta disponibilidade) | R$ 800               | R$ 2.000                |
+| S3 Armazenamento (1 TB, redundância)           | R$ 150                 | R$ 375                  |
+| CloudWatch Logging (monitoramento intensivo, 10.000 requisições/mês) | R$ 300                 | R$ 750                  |
+| **Total Infraestrutura**                       |                       | **R$ 3.125,00**         |
+
+**Observação:**  
+Os valores refletem um cenário realista para um ambiente de simulação e validação arquitetural com 170 usuários e até 10.000 requisições mensais, considerando requisitos de disponibilidade, segurança e rastreabilidade compatíveis com o contexto do Metrô-SP.
 
 
 ## 4. Despesas Operacionais
@@ -77,7 +80,7 @@ Portanto, mesmo sem desenvolvimento funcional, a infraestrutura em nuvem é fund
 
 ## 4.1. Gastos de Manutenção (1 ano)
 
-&emsp;Após a fase inicial, é fundamental considerar os custos de manutenção para garantir a continuidade do suporte técnico, atualizações de ferramentas, infraestrutura e eventuais ajustes em artefatos arquiteturais. A seguir, apresenta-se uma estimativa anual de gastos de manutenção, considerando uma equipe reduzida para suporte, renovação de licenças e operação mínima da infraestrutura.
+&emsp;Após a fase inicial, é fundamental considerar os custos de manutenção para garantir a continuidade do suporte técnico, atualizações de ferramentas, infraestrutura e eventuais ajustes em artefatos arquiteturais. A seguir, apresenta-se uma estimativa anual de gastos de manutenção, considerando uma equipe reduzida para suporte, renovação de licenças e operação mínima da infraestrutura, com base nos valores de infraestrutura já detalhados anteriormente.
 
 | Item                                 | Qtde/Mês | Valor Mensal | Total Anual (R$) |
 |--------------------------------------|----------|--------------|------------------|
@@ -85,13 +88,14 @@ Portanto, mesmo sem desenvolvimento funcional, a infraestrutura em nuvem é fund
 | Renovação PyCharm Pro                | 1        | R$ 110       | R$ 1.320         |
 | Renovação GitHub Pro (privado)       | 4        | R$ 115,50    | R$ 5.544         |
 | Renovação Google Colab Pro           | 1        | R$ 109,90    | R$ 1.318,80      |
-| AWS EC2 (médio porte)                | 1        | R$ 250       | R$ 3.000         |
-| S3 Armazenamento                     | 1        | R$ 30        | R$ 360           |
-| CloudWatch Logging                   | 1        | R$ 100       | R$ 1.200         |
+| AWS EC2 (2 instâncias médio porte)   | 2        | R$ 800       | R$ 9.600         |
+| S3 Armazenamento (1 TB)              | 1        | R$ 150       | R$ 1.800         |
+| CloudWatch Logging                   | 1        | R$ 300       | R$ 3.600         |
 | Gestão e Documentação Técnica        | 1        | R$ 500       | R$ 6.000         |
-| **Total Anual de Manutenção**        |          |              | **R$ 48.742,80** |
+| **Total Anual de Manutenção**        |          |              | **R$ 59.183,80** |
 
 **Observações:**
+- Os valores de AWS EC2, S3 e CloudWatch refletem a mesma configuração utilizada na fase inicial, garantindo continuidade e compatibilidade com os requisitos arquiteturais validados.
 - O suporte técnico contempla pequenas correções, esclarecimento de dúvidas e ajustes pontuais em artefatos.
 - As licenças e infraestrutura são mantidas em níveis mínimos para garantir a continuidade e segurança dos dados.
 - A gestão e documentação técnica asseguram a atualização dos registros e relatórios necessários para auditoria e compliance.
@@ -107,14 +111,14 @@ Portanto, mesmo sem desenvolvimento funcional, a infraestrutura em nuvem é fund
 |-------------------------|--------------------|
 | Equipe                  | R$ 128.750,00      |
 | Ferramentas             | R$ 838,50          |
-| Infraestrutura          | R$ 950,00          |
+| Infraestrutura          | R$ 3.125,00        |
 | Operações               | R$ 12.500,00       |
-| **Subtotal**            | **R$ 143.038,50**  |
-| Lucro (20%)             | R$ 28.607,70       |
-| Subtotal + Lucro        | R$ 171.646,20      |
-| Impostos (12%)           | R$ 20.597,54       |
-| **Total Final**         | **R$ 192.243,74**  |
-| **Total Final + Contrato de manutenção de 1 ano**         | **R$ 240.986,54**  |
+| **Subtotal**            | **R$ 145.213,50**  |
+| Lucro (20%)             | R$ 29.042,70       |
+| Subtotal + Lucro        | R$ 174.256,20      |
+| Impostos (12%)          | R$ 20.910,74       |
+| **Total Final**         | **R$ 195.166,94**  |
+| **Total Final + Contrato de manutenção de 1 ano** | **R$ 254.290,74**  |
 
 
 &emsp;A presente proposta orçamentária foi desenhada para refletir, de maneira realista e estratégica, os custos e esforços necessários para a **fase de concepção e validação arquitetural** do sistema para o PMO do Metrô-SP. A margem de lucro de 20% foi planejada para cobrir riscos técnicos, eventuais retrabalhos e o esforço adicional de documentação exigido por clientes públicos, assegurando estabilidade financeira ao projeto. As decisões tomadas refletem trade-offs conscientes, como o uso de simulações reais para RNFs em vez de testes apenas documentais, a escolha por infraestrutura leve ao invés de cloud robusta desde o início, e a preferência por uma equipe sênior enxuta em vez de uma equipe júnior maior, visando eficiência técnica e menor overhead. A arquitetura validada nesta fase está preparada para futuras expansões, incluindo integrações com Microsoft 365, Power BI, IA Copilot e automações, sempre com garantias de segurança, escalabilidade e rastreabilidade. O orçamento proposto está alinhado ao grau de especialização e robustez das entregas, antecipando riscos técnicos e servindo como investimento estratégico para que as próximas decisões de desenvolvimento sejam fundamentadas em uma base sólida e comprovada. Caso validado, o projeto poderá evoluir para sustentação técnica contínua, integração real com Power BI, SharePoint e Azure, pipelines CI/CD com testes automatizados de RNFs e conformidade com LGPD, incluindo o uso de logs imutáveis para auditoria.
