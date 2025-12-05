@@ -32,12 +32,9 @@ incluir Sumário
 Este documento consolida a **evolução arquitetural do sistema**, narrando como o projeto evoluiu ao longo das sprints — das motivações iniciais até os resultados medidos.
 O foco é evidenciar o **racional de decisões**, os **Requisitos Não Funcionais (RNFs)** controlados e os **impactos observados** com a nova arquitetura.
 
-> _As evidências podem incluir imagens, vídeos, gráficos, simulações, slides ou outros artefatos multimídia, sempre considerando a audiência técnica e executiva (Inteli e parceiro externo)._
-
 ---
 
 ## 1. Business Drivers
-_(Apresente o contexto e as motivações de negócio que originaram o projeto e direcionaram a evolução do sistema.)_
 
 - **Cenário do sistema atual:** _(Descreva brevemente o ponto de partida e os desafios enfrentados.)_
 - **Evidências:** _(Inclua prints, diagramas ou dados que ilustrem os desafios de crescimento, escalabilidade ou segurança.)_
@@ -46,7 +43,6 @@ _(Apresente o contexto e as motivações de negócio que originaram o projeto e 
 ---
 
 ## 2. Riscos e Oportunidades como Requisitos Não Funcionais
-_(Descreva como os riscos e oportunidades identificados foram transformados em requisitos não funcionais priorizados.)_
 
 - **Principais riscos e oportunidades:** _(Liste e contextualize os RNFs originados dessas análises.)_
 - **Evidências:** _(Inclua visualizações, tabelas ou artefatos de análise de risco.)_
@@ -55,7 +51,6 @@ _(Descreva como os riscos e oportunidades identificados foram transformados em r
 ---
 
 ## 3. Seleção e Foco dos RNFs
-_(Mostre o processo de escolha dos RNFs mais críticos e o porquê dessa priorização.)_
 
 - **RNFs selecionados:** _(Descreva os requisitos críticos abordados.)_
 - **Critérios de seleção:** _(Explique as motivações para o foco em determinados RNFs — desempenho, tolerância a falhas, privacidade, etc.)_
@@ -64,7 +59,6 @@ _(Mostre o processo de escolha dos RNFs mais críticos e o porquê dessa prioriz
 ---
 
 ## 4. Simulação do Sistema Atual
-_(Apresente evidências do comportamento do sistema antes da evolução.)_
 
 - **Cenários simulados:** _(Descreva os experimentos realizados e os resultados observados.)_
 - **Evidências:** _(Inclua gráficos de desempenho, diagramas de arquitetura antiga, logs ou resultados de simulação.)_
@@ -73,7 +67,6 @@ _(Apresente evidências do comportamento do sistema antes da evolução.)_
 ---
 
 ## 5. Decisões Arquiteturais e Simulação do Novo Sistema
-_(Mostre como as decisões arquiteturais foram implementadas e simuladas no novo contexto.)_
 
 - **Táticas e decisões aplicadas:** _(Liste as principais decisões e o racional por trás delas.)_
 - **Evidências:** _(Inclua diagramas atualizados, prints de execução, simulações ou comparativos.)_
@@ -161,10 +154,17 @@ A arquitetura TO-BE atende aos RNFs críticos definidos, fornecendo base para ev
 - Tabelas comparativas AS-IS vs TO-BE
 - Diagramas de arquitetura (componentes e fluxos)
 
+Por fim, segue o desenho da arquitetura final:
+
+<div align="center">
+<p><sup>Figura 6.3.1 - Arquitetura</sup></p>
+<img src="../documentos/img/arquitetura.png" alt="arquitetura">
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
 ---
 
 ## 7. Conclusão – Avaliação dos Resultados
-_(Reflita sobre os resultados alcançados e o impacto geral da evolução arquitetural.)_
 
 - **Síntese dos resultados:** _(Resumo dos ganhos e aprendizados obtidos ao longo das sprints.)_
 - **Tradeoffs e lições aprendidas:** _(Descreva as principais concessões e como elas foram gerenciadas.)_
