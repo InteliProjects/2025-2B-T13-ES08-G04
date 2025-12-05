@@ -161,6 +161,14 @@ A arquitetura TO-BE atende aos RNFs críticos definidos, fornecendo base para ev
 - Tabelas comparativas AS-IS vs TO-BE
 - Diagramas de arquitetura (componentes e fluxos)
 
+Por fim, segue o desenho da arquitetura final:
+
+<div align="center">
+<p><sup>Figura 6.3.1 - Arquitetura</sup></p>
+<img src="../documentos/img/arquitetura.png" alt="arquitetura">
+<p><sup>Material produzido pelos autores 2025</sup></p>
+</div>
+
 ---
 
 ## 7. Conclusão – Avaliação dos Resultados
