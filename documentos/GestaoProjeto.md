@@ -41,7 +41,7 @@
 # 1. Introdução
 &emsp; Este documento tem como objetivo registrar e analisar o processo de desenvolvimento ao longo das cinco sprints do projeto, detalhando a evolução da equipe, os desafios enfrentados e os resultados obtidos.
 
-&emsp; Aqui são apresentadas as avaliações de desempenho do grupo, os riscos identificados, as medidas de mitigação aplicadas e, por fim, uma análise post mortem com os principais sucessos, oportunidades de melhoria e lições aprendidasota:** Insira informações sobreobjetivo do documento
+&emsp; Aqui são apresentadas as avaliações de desempenho do grupo, os riscos identificados, as medidas de mitigação aplicadas e, por fim, uma análise post mortem com os principais sucessos, oportunidades de melhoria e lições aprendidas.
 # 2. Avaliação das Sprints
 
 | Percepção/Aspecto                  | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Tipo                 |
