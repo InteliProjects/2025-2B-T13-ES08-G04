@@ -4408,7 +4408,7 @@ Panorama dos testes automatizados alinhado ao RNF02, cenários, massa, métricas
 |----|-----|--------------------|----------------------|---------------|----------------|----------------|---------------------|-----------|
 | RNF02-Test | Rastreabilidade/Não Repúdio | HMAC+SHA256, Encadeamento prevHash, Índice de auditoria | 5 interações válidas + adulteração simulada da 1ª linha | Segurança/Confiabilidade | 5 eventos | verificação HMAC, integridade da cadeia, MTTD (ms) | 100% verificação OK antes; falha detectada após adulteração; MTTD < 1000 ms | 100% |
 
-#### 14.2.1.1 Suite e caso de teste
+#### 14.2.1.2 Suite e caso de teste
 
 - **Suite S-RNF02-Audit**: Conjunto de scripts para validação de rastreabilidade e não repúdio.
   - **Script Principal**: `src/tests/rnf2/Test-RNF02.ps1` - Orquestra a estimulação (geração de logs), verificação e simulação de ataque.
