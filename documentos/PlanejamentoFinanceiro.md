@@ -1,111 +1,97 @@
 # Orçamento Financeiro do Projeto
 
-&emsp;Este documento abrange o orçamento financeiro em relação à fase inicial do projeto — **proposição e validação de arquitetura de sistema** para o PMO do Metrô-SP. O foco é o desenvolvimento de artefatos de arquitetura e simulações de Requisitos Não Funcionais (RNFs), sem desenvolvimento funcional, neste caso.
+Este documento abrange o orçamento financeiro em relação à fase inicial do projeto — **proposição e validação de arquitetura de sistema** para o PMO do Metrô-SP. O foco é o desenvolvimento de artefatos de arquitetura e simulações de Requisitos Não Funcionais (RNFs), sem desenvolvimento funcional, neste caso.
 
+---
 
-## 1. Equipe Técnica (10 semanas)
+## 1. Componentes e Tecnologias Utilizadas
 
-&emsp;A estruturação da equipe técnica considerou a abrangência do projeto e referências salariais de mercado em relação à capital de São Paulo, como as fornecidas pelo [Glassdoor](https://www.glassdoor.com.br/Sal%C3%A1rios/). A composição da equipe técnica foi cuidadosamente definida para atender às demandas específicas do projeto, que envolve a proposição e validação de uma arquitetura de software flexível.
+A escolha dos componentes arquiteturais e ferramentas foi conduzida com base nos Requisitos Não Funcionais priorizados (RNF01 - Confidencialidade, RNF02 - Rastreabilidade, RNF04 - Performance e Escalabilidade), e na capacidade do sistema de escalar, garantir rastreabilidade, segurança e suporte a futuras integrações (como Copilot e SharePoint).
 
-- **Arquiteto de Software Sênior:** Responsável por desenhar a arquitetura de referência, definir padrões de integração, segurança, rastreabilidade e garantir aderência às normas ISO/IEC 25010 e 10746. Essencial para propor soluções robustas frente aos requisitos não funcionais críticos (confidencialidade, interoperabilidade, auditabilidade).
+### 1.1 Componentes Arquiteturais (TO-BE)
 
-- **Engenheiro de Dados Pleno:** Atua na modelagem de dados, integração entre fontes heterogêneas (SharePoint, Miro, Power BI), definição de pipelines ETL e simulação de fluxos de dados. Fundamental para garantir a centralização, qualidade e interoperabilidade dos dados, além de preparar a base para futuras aplicações de IA.
+| Componente         | Função                                                    | Justificativa de Escolha                           |
+|--------------------|------------------------------------------------------------|----------------------------------------------------|
+| Distributor        | Roteamento inteligente das requisições                     | Elimina gargalos de decisão no início do pipeline |
+| ConsultaService    | Serviço dedicado à leitura de dados                        | Permite paralelismo e desacoplamento               |
+| AtualizacaoService | Serviço focado em escrita e atualizações                   | Garante consistência e integridade das alterações |
+| Cluster Idle       | Capacidade ociosa para amortecer picos de carga            | Sustentação de cargas em horário de pico          |
 
-- **Analista de Requisitos / PO:** Responsável por mapear, detalhar e validar requisitos funcionais e não funcionais junto aos stakeholders, além de documentar processos e apoiar a priorização de entregas. Garante alinhamento entre as necessidades do negócio e as soluções técnicas propostas.
+**Princípios aplicados:** separação de responsabilidades, desacoplamento de fluxos, paralelização, integridade de dados e rastreabilidade via logs centralizados.
 
-- **Especialista DevOps (infra leve):** Foca na automação de ambientes de simulação, versionamento de artefatos, monitoramento e suporte à execução de testes de desempenho e segurança. Viabiliza a rápida iteração e validação dos mecanismos arquiteturais, mesmo sem deploy em produção.
+**Justificativa das escolhas dos componentes:**
+Cada componente arquitetural foi selecionado para garantir que o sistema atenda aos requisitos não funcionais priorizados. O Distributor elimina gargalos ao distribuir requisições de forma inteligente, enquanto a separação entre ConsultaService e AtualizacaoService permite que operações de leitura e escrita sejam otimizadas e escaladas independentemente, aumentando a performance e a integridade dos dados. O Cluster Idle foi incluído para garantir resiliência em momentos de pico, evitando degradação do serviço. Essas escolhas refletem práticas modernas de arquitetura, como desacoplamento, paralelização e foco em rastreabilidade.
 
-&emsp;Essa configuração enxuta e sênior assegura eficiência, reduz overhead e maximiza a qualidade das entregas, alinhando-se ao escopo estratégico e técnico do projeto.
+### 1.2 Tecnologias e Ferramentas de Apoio
+
+| Ferramenta / Plataforma        | Aplicação                                         | Justificativa de Escolha                              |
+|-------------------------------|---------------------------------------------------|-------------------------------------------------------|
+| **Python** (com bibliotecas científicas) | Modelagem de Cadeias de Markov, testes RNFs       | Flexibilidade, ampla comunidade e poder analítico     |
+| **JMT** (Java Modeling Tools) | Simulação de desempenho e escalabilidade via redes de filas | Padrão acadêmico e gratuito                          |
+| **Google Colab Pro**          | Execução de simulações em nuvem com GPU            | Acessibilidade e desempenho com baixo custo           |
+| **GitHub Pro (privado)**      | Versionamento de artefatos técnicos e simulações   | Rastreabilidade e colaboração segura                  |
+| **PyCharm Pro**               | IDE profissional para projeto Python               | Otimização de produtividade e suporte técnico         |
+| **AWS EC2 + S3 + CloudWatch** | Infraestrutura leve para execução e logging        | Reflete ambiente real de operação em produção         |
+
+**Resumo:** a combinação de ferramentas pagas e open-source proporciona equilíbrio entre performance, custo e controle técnico. Toda simulação de RNFs (como confidencialidade ≥ 99% ou tempo de resposta < 2s) foi baseada nessas ferramentas.
+
+**Justificativa das escolhas de tecnologias e ferramentas:**
+As ferramentas foram escolhidas para garantir flexibilidade, robustez e alinhamento com práticas de mercado. Python, com suas bibliotecas científicas, permite modelagem e simulação avançada, enquanto o JMT é referência acadêmica para simulação de redes de filas. O Google Colab Pro oferece infraestrutura de alto desempenho a baixo custo, facilitando experimentação. GitHub Pro garante rastreabilidade e segurança dos artefatos. PyCharm Pro foi selecionado para maximizar a produtividade da equipe técnica. A infraestrutura AWS simula um ambiente próximo ao real, permitindo que os resultados das simulações sejam mais aderentes ao contexto de produção.
+
+---
+
+## 2. Custo de Implementação e Estimativas
+
+### 2.1 Equipe Técnica
 
 | Cargo                                 | Período   | Salário Mensal | Total (R$)   |
-|----------------------------------------|-----------|----------------|--------------|
-| Arquiteto de Software Sênior           | 2,5 meses | R$ 17.000      | R$ 42.500    |
-| Engenheiro de Dados Pleno              | 2,5 meses | R$ 12.000      | R$ 30.000    |
-| Analista de Requisitos / PO            | 2,5 meses | R$ 7.500       | R$ 18.750    |
-| Especialista DevOps (infra leve)       | 2,5 meses | R$ 10.000      | R$ 25.000    |
-| Gestor de Projetos (Project Manager)   | 2,5 meses | R$ 5.000       | R$ 12.500    |
-| **Total**                              |           |                | **R$ 128.750** |
+|--------------------------------------|-----------|----------------|--------------|
+| Arquiteto de Software Sênior         | 2,5 meses | R$ 17.000      | R$ 42.500    |
+| Engenheiro de Dados Pleno            | 2,5 meses | R$ 12.000      | R$ 30.000    |
+| Analista de Requisitos / PO          | 2,5 meses | R$ 7.500       | R$ 18.750    |
+| Especialista DevOps (infra leve)     | 2,5 meses | R$ 10.000      | R$ 25.000    |
+| Gestor de Projetos                   | 2,5 meses | R$ 5.000       | R$ 12.500    |
+| **Total Equipe**                     |           |                | **R$ 128.750** |
 
+### 2.2 Licenças e Ferramentas
 
-## 2. Licenças, Ferramentas e Simuladores
+**Justificativa da composição da equipe:**
+Os cargos e salários foram definidos para cobrir todas as competências essenciais à fase de arquitetura e simulação. O Arquiteto de Software lidera as decisões técnicas, enquanto o Engenheiro de Dados garante a modelagem e análise quantitativa. O Analista de Requisitos/PO assegura o alinhamento com as necessidades do negócio. O Especialista DevOps prepara e mantém a infraestrutura de simulação, e o Gestor de Projetos coordena entregas e comunicação. A duração de 2,5 meses reflete o escopo restrito à proposição e validação arquitetural, sem desenvolvimento funcional.
 
-&emsp;As ferramentas selecionadas para esta fase do projeto refletem o foco em simulação, modelagem e validação arquitetural. A prioridade foi dada a soluções open-source e licenças essenciais para garantir produtividade, colaboração e precisão nas simulações dos Requisitos Não Funcionais (RNFs), especialmente para experimentos com Cadeias de Markov e integração de dados.
+| Item                        | Qtde | Valor Mensal | Total (2,5 meses) |
+|-----------------------------|------|--------------|-------------------|
+| PyCharm Pro                 | 1    | R$ 110,00    | R$ 275,00         |
+| GitHub Pro (privado)        | 4    | R$ 115,50    | R$ 288,75         |
+| Google Colab Pro            | 1    | R$ 109,90    | R$ 274,75         |
+| Simuladores JMT / Python    | —    | Open-source  | R$ 0,00           |
+| **Total Ferramentas**       |      |              | **R$ 838,50**     |
 
-| Item                        | Qtde | Valor Mensal | Total 2,5 meses |
-|-----------------------------|------|--------------|-----------------|
-| PyCharm Pro                 | 1    | R$ 110,00    | R$ 275,00       |
-| GitHub Pro (privado)        | 4    | R$ 115,50    | R$ 288,75       |
-| Google Colab Pro            | 1    | R$ 109,90    | R$ 274,75       |
-| Simuladores JMT / Python    | —    | Open-source  | R$ 0,00         |
-| **Total Ferramentas**       |      |              | **R$ 838,50**   |
+### 2.3 Infraestrutura Técnica (Simulação e Logging)
 
-**Justificativa:**  
-- O uso de PyCharm Pro e Google Colab Pro viabiliza o desenvolvimento e execução eficiente de simulações comportamentais e experimentos de RNFs, conforme detalhado na seção de simulação do Projeto.md.
-- GitHub Pro (privado) garante versionamento seguro e colaboração entre os membros da equipe, alinhado à necessidade de rastreabilidade e controle de versões dos artefatos arquiteturais.
-- Simuladores JMT e bibliotecas Python são open-source, reduzindo custos e permitindo flexibilidade para modelagem de cenários críticos, como recomendado na abordagem de validação arquitetural do projeto.
+**Justificativa das licenças e ferramentas:**
+Foram priorizadas ferramentas que maximizam produtividade e segurança, com o menor custo possível. PyCharm Pro e Google Colab Pro são essenciais para desenvolvimento e simulação eficiente. O uso de GitHub Pro privado garante confidencialidade e rastreabilidade dos artefatos. Simuladores JMT e Python são open-source, reduzindo custos sem comprometer a qualidade técnica.
 
+| Recurso                                      | Mensal | Total (2,5 meses) |
+|----------------------------------------------|--------|-------------------|
+| AWS EC2 (2 instâncias médio porte)            | R$ 800 | R$ 2.000          |
+| S3 Armazenamento (1 TB)                       | R$ 150 | R$ 375            |
+| CloudWatch Logging (10.000 requisições/mês)   | R$ 300 | R$ 750            |
+| **Total Infraestrutura**                      |        | **R$ 3.125,00**   |
 
-## 3. Infraestrutura Técnica
+### 2.4 Despesas Operacionais (coordenação e garantia de entrega)
 
-&emsp;Embora o objetivo desta fase seja a proposição e validação da arquitetura — e não o desenvolvimento funcional ou deploy em produção — a utilização de recursos de armazenamento em nuvem (como AWS S3) é relevante por diversos motivos arquiteturais:
-
-- Simulação realista de fluxos e RNFs: Permite validar cenários de desempenho, segurança e rastreabilidade em ambientes que refletem a operação futura, inclusive testes de logging, versionamento e integração de dados.
-- Modelagem de integração e interoperabilidade: Facilita a experimentação de APIs, pipelines ETL e mecanismos de auditoria, essenciais para garantir que a arquitetura proposta seja compatível com plataformas cloud e ferramentas corporativas.
-- Documentação e reprodutibilidade: Garante que artefatos, logs e resultados de simulação fiquem centralizados, versionados e acessíveis para auditoria e revisão técnica.
-- Preparação para escalabilidade: Antecipar requisitos de armazenamento, monitoramento e automação em nuvem permite que a arquitetura seja validada para cenários reais de crescimento e integração futura.
-
-Portanto, mesmo sem desenvolvimento funcional, a infraestrutura em nuvem é fundamental para validar, documentar e garantir que a arquitetura proposta seja robusta, interoperável e pronta para futuras fases do projeto.
-
-| Recurso                | Custo Mensal Estimado | Total (2,5 meses)      |
-|------------------------|-----------------------|------------------------|
-| AWS EC2 (2 instâncias médio porte, alta disponibilidade) | R$ 800               | R$ 2.000                |
-| S3 Armazenamento (1 TB, redundância)           | R$ 150                 | R$ 375                  |
-| CloudWatch Logging (monitoramento intensivo, 10.000 requisições/mês) | R$ 300                 | R$ 750                  |
-| **Total Infraestrutura**                       |                       | **R$ 3.125,00**         |
-
-**Observação:**  
-Os valores refletem um cenário realista para um ambiente de simulação e validação arquitetural com 170 usuários e até 10.000 requisições mensais, considerando requisitos de disponibilidade, segurança e rastreabilidade compatíveis com o contexto do Metrô-SP.
-
-
-## 4. Despesas Operacionais
-
-&emsp;As despesas operacionais abrangem atividades essenciais para o controle, acompanhamento e qualidade das entregas durante a fase inicial do projeto. Essas atividades podem ser realizadas por um **Gestor de Projetos** (Project Manager), profissional responsável por coordenar a execução do cronograma, organizar reuniões técnicas, supervisionar a documentação e garantir a validação dos entregáveis junto aos stakeholders, assim como explicado no tópico de equipe Técnica.
+**Justificativa da infraestrutura técnica:**
+Optou-se por uma infraestrutura enxuta, porém realista, baseada em serviços AWS. EC2 permite simulações de carga e performance em ambiente controlado, S3 oferece armazenamento seguro e escalável para logs e resultados, e CloudWatch centraliza o monitoramento e logging, facilitando a rastreabilidade e análise posterior. Os valores refletem o uso temporário e controlado, adequado à fase de simulação.
 
 | Item                                | Mensal  | Total (2,5 meses) |
 |-------------------------------------|---------|-------------------|
-| Gestão e Documentação Técnica       |         |                   |
-| Reuniões Técnicas e Validação       | R$ 5.000| R$ 12.500         |
-| Suporte e revisão de entregáveis    |         |         |
-| **Total Operacional**               |         | **R$ 12.500,00**   |
+| Gestão e reuniões técnicas          | R$ 5.000| R$ 12.500         |
+| **Total Operacional**               |         | **R$ 12.500,00**  |
 
-## 4.1. Gastos de Manutenção (1 ano)
+### 2.5 Subtotal e Carga Tributária
 
-&emsp;Após a fase inicial, é fundamental considerar os custos de manutenção para garantir a continuidade do suporte técnico, atualizações de ferramentas, infraestrutura e eventuais ajustes em artefatos arquiteturais. A seguir, apresenta-se uma estimativa anual de gastos de manutenção, considerando uma equipe reduzida para suporte, renovação de licenças e operação mínima da infraestrutura, com base nos valores de infraestrutura já detalhados anteriormente.
-
-| Item                                 | Qtde/Mês | Valor Mensal | Total Anual (R$) |
-|--------------------------------------|----------|--------------|------------------|
-| Suporte Técnico (20h/mês)            | 1        | R$ 2.500     | R$ 30.000        |
-| Renovação PyCharm Pro                | 1        | R$ 110       | R$ 1.320         |
-| Renovação GitHub Pro (privado)       | 4        | R$ 115,50    | R$ 5.544         |
-| Renovação Google Colab Pro           | 1        | R$ 109,90    | R$ 1.318,80      |
-| AWS EC2 (2 instâncias médio porte)   | 2        | R$ 800       | R$ 9.600         |
-| S3 Armazenamento (1 TB)              | 1        | R$ 150       | R$ 1.800         |
-| CloudWatch Logging                   | 1        | R$ 300       | R$ 3.600         |
-| Gestão e Documentação Técnica        | 1        | R$ 500       | R$ 6.000         |
-| **Total Anual de Manutenção**        |          |              | **R$ 59.183,80** |
-
-**Observações:**
-- Os valores de AWS EC2, S3 e CloudWatch refletem a mesma configuração utilizada na fase inicial, garantindo continuidade e compatibilidade com os requisitos arquiteturais validados.
-- O suporte técnico contempla pequenas correções, esclarecimento de dúvidas e ajustes pontuais em artefatos.
-- As licenças e infraestrutura são mantidas em níveis mínimos para garantir a continuidade e segurança dos dados.
-- A gestão e documentação técnica asseguram a atualização dos registros e relatórios necessários para auditoria e compliance.
-
-## 5. Impostos e Margem de Lucro
-
-- **Regime Tributário:** Embora a alíquota inicial do Simples Nacional seja de **6%**, para empresas prestadoras de serviços esse valor pode chegar a aproximadamente **12%** devido à inclusão de impostos como **ISS** e **COFINS**. O percentual exato depende do tipo de serviço e da legislação municipal. Visando precisão neste trabalho, será considerado o cenário com maior imposto.
-- **Margem de Lucro:** **20%**, considerando riscos técnicos, retrabalho em simulações e pesquisa de tecnologias.
-
-## 6. Cálculo Consolidado e Conclusões
+**Justificativa das despesas operacionais:**
+O valor destinado à gestão e reuniões técnicas cobre a necessidade de coordenação entre as diferentes frentes do projeto, garantindo alinhamento, controle de riscos e qualidade das entregas. A presença de um gestor dedicado e a realização de reuniões frequentes são fundamentais para o sucesso da fase de arquitetura.
 
 | Categoria               | Valor (R$)         |
 |-------------------------|--------------------|
@@ -117,8 +103,27 @@ Os valores refletem um cenário realista para um ambiente de simulação e valid
 | Lucro (20%)             | R$ 29.042,70       |
 | Subtotal + Lucro        | R$ 174.256,20      |
 | Impostos (12%)          | R$ 20.910,74       |
-| **Total Final**         | **R$ 195.166,94**  |
-| **Total Final + Contrato de manutenção de 1 ano** | **R$ 254.290,74**  |
+| **Total MVP**           | **R$ 195.166,94**  |
 
 
-&emsp;A presente proposta orçamentária foi desenhada para refletir, de maneira realista e estratégica, os custos e esforços necessários para a **fase de concepção e validação arquitetural** do sistema para o PMO do Metrô-SP. A margem de lucro de 20% foi planejada para cobrir riscos técnicos, eventuais retrabalhos e o esforço adicional de documentação exigido por clientes públicos, assegurando estabilidade financeira ao projeto. As decisões tomadas refletem trade-offs conscientes, como o uso de simulações reais para RNFs em vez de testes apenas documentais, a escolha por infraestrutura leve ao invés de cloud robusta desde o início, e a preferência por uma equipe sênior enxuta em vez de uma equipe júnior maior, visando eficiência técnica e menor overhead. A arquitetura validada nesta fase está preparada para futuras expansões, incluindo integrações com Microsoft 365, Power BI, IA Copilot e automações, sempre com garantias de segurança, escalabilidade e rastreabilidade. O orçamento proposto está alinhado ao grau de especialização e robustez das entregas, antecipando riscos técnicos e servindo como investimento estratégico para que as próximas decisões de desenvolvimento sejam fundamentadas em uma base sólida e comprovada. Caso validado, o projeto poderá evoluir para sustentação técnica contínua, integração real com Power BI, SharePoint e Azure, pipelines CI/CD com testes automatizados de RNFs e conformidade com LGPD, incluindo o uso de logs imutáveis para auditoria.
+### 2.6 Manutenção Anual Pós-MVP
+
+| Item                               | Valor Anual (R$) |
+|------------------------------------|------------------|
+| Suporte Técnico (20h/mês)          | R$ 30.000        |
+| Licenças e Ferramentas             | R$ 8.182,80      |
+| Infraestrutura AWS (EC2, S3, Logs) | R$ 15.000        |
+| Gestão e Documentação Técnica      | R$ 6.000         |
+| **Total Manutenção Anual**         | **R$ 59.183,80** |
+
+
+### 2.7 Conclusão Orçamentária
+
+**Justificativa do orçamento consolidado:**
+O orçamento apresentado cobre todas as etapas essenciais para a entrega de uma arquitetura robusta, validada quantitativamente e documentada para stakeholders. A composição dos custos reflete a preocupação com qualidade técnica, rastreabilidade, segurança e preparação para futuras expansões (como integração com Azure e Copilot). O investimento contempla não apenas a entrega inicial (MVP), mas também a sustentabilidade do sistema por meio de manutenção anual, garantindo suporte, atualização de ferramentas e infraestrutura adequada. Todas as escolhas foram fundamentadas em critérios técnicos, custo-benefício e alinhamento com os objetivos estratégicos do projeto.
+
+- **Total Fase MVP:** R$ 195.166,94
+- **Total com 1 ano de manutenção:** **R$ 254.290,74**
+
+Este orçamento cobre a concepção da arquitetura, sua validação com simulações quantitativas, documentação para stakeholders e preparação para fases futuras como deploy funcional, integração com Azure e uso de Copilot. Representa um investimento técnico estratégico e fundamentado.
+
