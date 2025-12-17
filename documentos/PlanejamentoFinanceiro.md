@@ -7,15 +7,12 @@
 
 &emsp;A estruturação da equipe técnica considerou a abrangência do projeto e referências salariais de mercado em relação à capital de São Paulo, como as fornecidas pelo [Glassdoor](https://www.glassdoor.com.br/Sal%C3%A1rios/). A composição da equipe técnica foi cuidadosamente definida para atender às demandas específicas do projeto, que envolve a proposição e validação de uma arquitetura de software flexível.
 
-- **Arquiteto de Software Sênior:** Responsável por desenhar a arquitetura de referência, definir padrões de integração, segurança, rastreabilidade e garantir aderência às normas ISO/IEC 25010 e 10746. Essencial para propor soluções robustas frente aos requisitos não funcionais críticos (confidencialidade, interoperabilidade, auditabilidade).
+- **Arquiteto de Software Sênior:** Desenho da arquitetura de referência e integração, garantindo segurança (RNF01) e auditabilidade (RNF02) em conformidade com ISO/IEC 25010 e 10746.
+- **Engenheiro de Dados Pleno:** Modelagem de dados e pipelines ETL para centralização e interoperabilidade entre SharePoint, Miro e Power BI, preparando a base para IA.
+- **Analista de Requisitos / PO:** Mapeamento e validação de requisitos funcionais e não funcionais, assegurando alinhamento estratégico com o negócio.
+- **Especialista DevOps (infra leve):** Automação de ambientes de simulação e suporte à validação de testes de desempenho e segurança.
 
-- **Engenheiro de Dados Pleno:** Atua na modelagem de dados, integração entre fontes heterogêneas (SharePoint, Miro, Power BI), definição de pipelines ETL e simulação de fluxos de dados. Fundamental para garantir a centralização, qualidade e interoperabilidade dos dados, além de preparar a base para futuras aplicações de IA.
-
-- **Analista de Requisitos / PO:** Responsável por mapear, detalhar e validar requisitos funcionais e não funcionais junto aos stakeholders, além de documentar processos e apoiar a priorização de entregas. Garante alinhamento entre as necessidades do negócio e as soluções técnicas propostas.
-
-- **Especialista DevOps (infra leve):** Foca na automação de ambientes de simulação, versionamento de artefatos, monitoramento e suporte à execução de testes de desempenho e segurança. Viabiliza a rápida iteração e validação dos mecanismos arquiteturais, mesmo sem deploy em produção.
-
-&emsp;Essa configuração enxuta e sênior assegura eficiência, reduz overhead e maximiza a qualidade das entregas, alinhando-se ao escopo estratégico e técnico do projeto.
+&emsp;Equipe sênior e enxuta para maximizar eficiência e reduzir overhead de gestão.
 
 | Cargo                                 | Período   | Salário Mensal | Total (R$)   |
 |----------------------------------------|-----------|----------------|--------------|
@@ -40,21 +37,18 @@
 | **Total Ferramentas**       |      |              | **R$ 838,50**   |
 
 **Justificativa:**  
-- O uso de PyCharm Pro e Google Colab Pro viabiliza o desenvolvimento e execução eficiente de simulações comportamentais e experimentos de RNFs, conforme detalhado na seção de simulação do Projeto.md.
-- GitHub Pro (privado) garante versionamento seguro e colaboração entre os membros da equipe, alinhado à necessidade de rastreabilidade e controle de versões dos artefatos arquiteturais.
-- Simuladores JMT e bibliotecas Python são open-source, reduzindo custos e permitindo flexibilidade para modelagem de cenários críticos, como recomendado na abordagem de validação arquitetural do projeto.
+- **PyCharm/Colab Pro:** Essenciais para desenvolvimento e execução eficiente das simulações de RNFs.
+- **GitHub Pro:** Versionamento privado e seguro para rastreabilidade dos artefatos.
+- **JMT/Open-source:** Ferramentas gratuitas para modelagem de desempenho (Filas/Markov), otimizando custos.
 
 
 ## 3. Infraestrutura Técnica
 
-&emsp;Embora o objetivo desta fase seja a proposição e validação da arquitetura — e não o desenvolvimento funcional ou deploy em produção — a utilização de recursos de armazenamento em nuvem (como AWS S3) é relevante por diversos motivos arquiteturais:
+&emsp;Mesmo sem desenvolvimento funcional, a infraestrutura em nuvem é crítica para validar a arquitetura em condições realistas:
 
-- Simulação realista de fluxos e RNFs: Permite validar cenários de desempenho, segurança e rastreabilidade em ambientes que refletem a operação futura, inclusive testes de logging, versionamento e integração de dados.
-- Modelagem de integração e interoperabilidade: Facilita a experimentação de APIs, pipelines ETL e mecanismos de auditoria, essenciais para garantir que a arquitetura proposta seja compatível com plataformas cloud e ferramentas corporativas.
-- Documentação e reprodutibilidade: Garante que artefatos, logs e resultados de simulação fiquem centralizados, versionados e acessíveis para auditoria e revisão técnica.
-- Preparação para escalabilidade: Antecipar requisitos de armazenamento, monitoramento e automação em nuvem permite que a arquitetura seja validada para cenários reais de crescimento e integração futura.
-
-Portanto, mesmo sem desenvolvimento funcional, a infraestrutura em nuvem é fundamental para validar, documentar e garantir que a arquitetura proposta seja robusta, interoperável e pronta para futuras fases do projeto.
+1.  **Simulação de Fluxos:** Validação de desempenho e logging em ambiente similar ao de produção.
+2.  **Interoperabilidade:** Testes de integração de APIs e pipelines de dados.
+3.  **Auditoria:** Centralização segura de logs e artefatos de validação.
 
 | Recurso                | Custo Mensal Estimado | Total (2,5 meses)      |
 |------------------------|-----------------------|------------------------|
@@ -121,4 +115,6 @@ Os valores refletem um cenário realista para um ambiente de simulação e valid
 | **Total Final + Contrato de manutenção de 1 ano** | **R$ 254.290,74**  |
 
 
-&emsp;A presente proposta orçamentária foi desenhada para refletir, de maneira realista e estratégica, os custos e esforços necessários para a **fase de concepção e validação arquitetural** do sistema para o PMO do Metrô-SP. A margem de lucro de 20% foi planejada para cobrir riscos técnicos, eventuais retrabalhos e o esforço adicional de documentação exigido por clientes públicos, assegurando estabilidade financeira ao projeto. As decisões tomadas refletem trade-offs conscientes, como o uso de simulações reais para RNFs em vez de testes apenas documentais, a escolha por infraestrutura leve ao invés de cloud robusta desde o início, e a preferência por uma equipe sênior enxuta em vez de uma equipe júnior maior, visando eficiência técnica e menor overhead. A arquitetura validada nesta fase está preparada para futuras expansões, incluindo integrações com Microsoft 365, Power BI, IA Copilot e automações, sempre com garantias de segurança, escalabilidade e rastreabilidade. O orçamento proposto está alinhado ao grau de especialização e robustez das entregas, antecipando riscos técnicos e servindo como investimento estratégico para que as próximas decisões de desenvolvimento sejam fundamentadas em uma base sólida e comprovada. Caso validado, o projeto poderá evoluir para sustentação técnica contínua, integração real com Power BI, SharePoint e Azure, pipelines CI/CD com testes automatizados de RNFs e conformidade com LGPD, incluindo o uso de logs imutáveis para auditoria.
+&emsp;A proposta orçamentária reflete os custos para a **concepção e validação da arquitetura** do PMO do Metrô-SP. A margem de 20% cobre riscos técnicos e esforços de documentação.
+
+&emsp;Priorizou-se uma **equipe sênior enxuta** e ferramentas focadas em simulação, equilibrando custo e qualidade técnica. A infraestrutura leve proposta é suficiente para validar os RNFs críticos (segurança, desempenho, auditabilidade) sem o custo de um ambiente de produção completo. O resultado é um investimento estratégico que entrega uma base sólida, auditável e pronta para futuras integrações (IA, Power BI), mitigando riscos antes do desenvolvimento massivo.

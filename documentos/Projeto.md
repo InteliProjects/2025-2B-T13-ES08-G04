@@ -40,6 +40,7 @@
     - [Matriz de Riscos](#matriz-de-riscos)
     - [Riscos ligados ao sistema](#riscos-ligados-ao-sistema)
     - [Oportunidades de melhoria dos SLAs](#oportunidades-de-melhoria-dos-slas)
+  - [2.3 Referência de Planejamento Financeiro](#23-referência-de-planejamento-financeiro)
 - [3. Visão de Modelo Comportamental (Simulação do Sistema Atual)](#3-visão-de-modelo-comportamental-simulação-do-sistema-atual)
   - [3.1 Estrutura Estática do Modelo](#31-estrutura-estática-do-modelo)
     - [Elementos do sistema envolvidos nos RNFs selecionados](#elementos-do-sistema-envolvidos-nos-rnfs-selecionados)
@@ -75,7 +76,10 @@
 - [10. Ajustes na Implementação](#10-ajustes-na-implementação)
 - [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
 - [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
+  - [12.5 Benefícios Entregues](#125-benefícios-entregues)
 - [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
+- [14. Evidências de Testes Não Funcionais](#14-evidências-de-testes-não-funcionais)
+- [15. Aperfeiçoamentos Futuros](#15-aperfeiçoamentos-futuros)
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -385,6 +389,12 @@ Redução de 75% no tempo de resolução de incidentes e aumento de 80% na auton
 ---
 
 &emsp;Essas melhorias nos SLAs refletem diretamente os ganhos esperados com a nova arquitetura proposta, alinhando-se aos objetivos estratégicos do Metrô-SP de transformação digital, eficiência operacional e governança de dados. A implementação desses níveis de serviço aprimorados permitirá que a organização opere com maior agilidade, segurança e confiabilidade, posicionando o PMO corporativo como referência em gestão de portfólios no setor de transporte público.
+
+---
+
+## 2.3 Referência de Planejamento Financeiro
+
+O planejamento financeiro detalhado, incluindo custos de equipe, infraestrutura e manutenção, encontra-se documentado no artefato dedicado [PlanejamentoFinanceiro.md](./PlanejamentoFinanceiro.md). A análise de viabilidade demonstra um ROI positivo baseado na redução de custos operacionais e mitigação de riscos de segurança e conformidade.
 
 ---
 
@@ -4317,6 +4327,24 @@ Conforme simulação TO-BE (Seção 7.5), o sistema mantém tempo de resposta m�
 
 ---
 
+## 12.5 Benefícios Entregues
+
+A implementação da arquitetura TO-BE resultou em benefícios diretos e mensuráveis para o negócio, validados através das simulações e métricas coletadas:
+
+### Benefícios de Performance
+- **Redução drástica de latência:** O tempo médio de resposta caiu de **57s (AS-IS)** para **0.68s (TO-BE)**, representando uma melhoria de **98.8%**.
+- **Eliminação de gargalos:** O backlog de clientes foi reduzido em **95.7%**, garantindo fluidez operacional constante.
+
+### Benefícios de Segurança e Conformidade
+- **Proteção de Dados:** 100% das tentativas de envio de dados para serviços externos não homologados foram bloqueadas.
+- **Auditabilidade Total:** Implementação de logs imutáveis garantiu **100% de rastreabilidade** das operações críticas.
+
+### Benefícios Operacionais
+- **Escalabilidade:** O sistema demonstrou capacidade de absorver picos de carga de até **40%** sem degradação perceptível.
+- **Estabilidade:** A eliminação de pontos únicos de falha aumentou a resiliência geral da solução.
+
+---
+
 #### Tradeoff 2: Rastreabilidade versus Custo de Armazenamento
 
 **Conflito Identificado:**
@@ -4912,6 +4940,22 @@ if ($LASTEXITCODE -ne 0) {
 # Gerar relatório e salvar em arquivo
 .\Show-RNF02Report.ps1 > rnf02-report.txt
 ```
+
+# 15. Aperfeiçoamentos Futuros
+
+Para garantir a evolução contínua e a sustentabilidade da arquitetura proposta, recomenda-se a implementação dos seguintes melhoramentos nas próximas fases do projeto:
+
+## 15.1 Integração Contínua e Deploy (CI/CD)
+Implementação de pipelines automatizados (GitHub Actions ou Azure DevOps) para execução de testes unitários, testes de integração e verificação de RNFs a cada commit. Isso garantirá que novos incrementos não degradem a performance ou a segurança do sistema.
+
+## 15.2 Auto-Scaling Dinâmico
+Configuração de regras de escalonamento automático (HPA - Horizontal Pod Autoscaler) baseadas em métricas de CPU e memória. Embora a arquitetura atual soporte a carga prevista, o auto-scaling permitirá otimização de custos em horários de baixo tráfego e resiliência em picos inesperados.
+
+## 15.3 Governança de IA Avançada
+Implementação de guardrails semânticos para o Copilot, filtrando inputs e outputs para garantir alinhamento com as políticas de conduta do Metrô-SP e prevenir alucinações ou vazamento de informações contextuais sensíveis.
+
+## 15.4 Refinamento da Interface de Usuário
+Evolução do frontend Next.js para incluir dashboards interativos em tempo real, permitindo que gestores visualizem os KPIs de auditoria e performance diretamente na aplicação, sem depender de ferramentas externas.
 
 # Referências
 
