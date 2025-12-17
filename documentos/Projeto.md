@@ -386,6 +386,28 @@ Redução de 75% no tempo de resolução de incidentes e aumento de 80% na auton
 
 &emsp;Essas melhorias nos SLAs refletem diretamente os ganhos esperados com a nova arquitetura proposta, alinhando-se aos objetivos estratégicos do Metrô-SP de transformação digital, eficiência operacional e governança de dados. A implementação desses níveis de serviço aprimorados permitirá que a organização opere com maior agilidade, segurança e confiabilidade, posicionando o PMO corporativo como referência em gestão de portfólios no setor de transporte público.
 
+### Estratégias de Mitigação e Oportunidades como Requisitos Não Funcionais
+
+A análise de riscos e oportunidades fundamentou a seleção dos Requisitos Não Funcionais (RNFs) como mecanismos diretos de mitigação. Não é apenas de proteger o sistema, mas de encontrar novas capacidades de negócio.
+
+#### Transformando Riscos em Requisitos
+O maior risco identificado no sistema atual não é a falha técnica, mas sim a falta de governança sobre os dados (risco de vazamento e inconsistência). Em contrapartida, a maior oportunidade é a inteligência de dados (IA e automação).
+
+- Risco de Vazamento para a Segurança (RNF01): O risco de exposição de dados sensíveis em ferramentas não homologadas foi convertido no RNF01. A estratégia não é apenas bloquear, mas garantir um caminho seguro para o uso de IA, permitindo inovar sem comprometer o compliance.
+
+- Risco de Inconsistência para a Auditabilidade (RNF02): A dificuldade de rastrear alterações manuais (quem mudou o quê?) foi convertida no RNF02. A estratégia é implementar logs imutáveis que servem tanto para segurança quanto para análise de processo.
+
+#### Evidências da Estratégia
+As simulações realizadas comprovam que a abordagem baseada em RNFs mitiga os riscos identificados:
+
+-  Mitigação de Vazamento de Dados (RNF01):
+    - Cenário: Tentativa de envio de dados sensíveis para APIs públicas usadas.
+    - Evidência: O monitoramento de tráfego (`network-traffic.json`) demonstrou a capacidade de distinguir e bloquear destinos não homologados (`api.public-ai-service.com`) enquanto permite tráfego seguro para, por exemplo, o Azure OpenAI (`openai.azure.com`).
+
+-  Garantia de Rastreabilidade (RNF02):
+    - Cenário: Tentativa de alteração maliciosa de registros históricos.
+    - Evidência: Os testes de auditoria (`rnf02-metrics.json`) confirmaram 100% de detecção de adulteração e 0% de falhas no registro de eventos críticos, transformando o sistema atual em um ambiente transparente.
+
 ---
 
 # 3. Visão de Modelo Comportamental (Simulação do Sistema Atual)
