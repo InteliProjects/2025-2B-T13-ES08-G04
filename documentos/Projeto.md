@@ -390,6 +390,28 @@ Redução de 75% no tempo de resolução de incidentes e aumento de 80% na auton
 
 &emsp;Essas melhorias nos SLAs refletem diretamente os ganhos esperados com a nova arquitetura proposta, alinhando-se aos objetivos estratégicos do Metrô-SP de transformação digital, eficiência operacional e governança de dados. A implementação desses níveis de serviço aprimorados permitirá que a organização opere com maior agilidade, segurança e confiabilidade, posicionando o PMO corporativo como referência em gestão de portfólios no setor de transporte público.
 
+### Estratégias de Mitigação e Oportunidades como Requisitos Não Funcionais
+
+A análise de riscos e oportunidades fundamentou a seleção dos Requisitos Não Funcionais (RNFs) como mecanismos diretos de mitigação. Não é apenas de proteger o sistema, mas de encontrar novas capacidades de negócio.
+
+#### Transformando Riscos em Requisitos
+O maior risco identificado no sistema atual não é a falha técnica, mas sim a falta de governança sobre os dados (risco de vazamento e inconsistência). Em contrapartida, a maior oportunidade é a inteligência de dados (IA e automação).
+
+- Risco de Vazamento para a Segurança (RNF01): O risco de exposição de dados sensíveis em ferramentas não homologadas foi convertido no RNF01. A estratégia não é apenas bloquear, mas garantir um caminho seguro para o uso de IA, permitindo inovar sem comprometer o compliance.
+
+- Risco de Inconsistência para a Auditabilidade (RNF02): A dificuldade de rastrear alterações manuais (quem mudou o quê?) foi convertida no RNF02. A estratégia é implementar logs imutáveis que servem tanto para segurança quanto para análise de processo.
+
+#### Evidências da Estratégia
+As simulações realizadas comprovam que a abordagem baseada em RNFs mitiga os riscos identificados:
+
+-  Mitigação de Vazamento de Dados (RNF01):
+    - Cenário: Tentativa de envio de dados sensíveis para APIs públicas usadas.
+    - Evidência: O monitoramento de tráfego (`network-traffic.json`) demonstrou a capacidade de distinguir e bloquear destinos não homologados (`api.public-ai-service.com`) enquanto permite tráfego seguro para, por exemplo, o Azure OpenAI (`openai.azure.com`).
+
+-  Garantia de Rastreabilidade (RNF02):
+    - Cenário: Tentativa de alteração maliciosa de registros históricos.
+    - Evidência: Os testes de auditoria (`rnf02-metrics.json`) confirmaram 100% de detecção de adulteração e 0% de falhas no registro de eventos críticos, transformando o sistema atual em um ambiente transparente.
+
 ---
 
 ## 2.3 Referência de Planejamento Financeiro
@@ -630,12 +652,23 @@ Os RNFs a seguir são definidos para endereçar diretamente essas vulnerabilidad
 
 ## 4.2 Justificativas e Melhorias Esperadas
 
+### 4.2.1 Seleção dos RNFs críticos
 
-1) Seleção dos RNFs críticos
-- RNF01 — Segurança (Confidencialidade / Integridade): proteger dados sensíveis dentro do tenant homologado do Metrô e eliminar vazamento para serviços externos.
-- RNF02 — Rastreabilidade e Não Repúdio (Auditabilidade / Confiabilidade): garantir logs imutáveis para prestação de contas, investigação e conformidade.
-- RNF04 — Interoperabilidade (APIs seguras): permitir integração com Power BI e automação de relatórios, reduzindo trabalho manual.
-(Observação: RNF03 — Portabilidade será tratado como requisito de arquitetura/abstração, suportando a migração de fontes sem alterar o core.)
+A seleção dos Requisitos Não Funcionais (RNFs) não foi arbitrária, mas sim uma resposta aos *Business Drivers* de governança e inovação. O foco recaiu sobre Segurança (RNF01) e Auditabilidade (RNF02) como pilares para a adoção de IA, como comentado pelo parceiro.
+
+#### 4.2.1.1 Por que estes RNFs?
+
+- **RNF01 (Confidencialidade):** Sem segurança, não há IA no governo. A adoção de agentes inteligentes exige a garantia absoluta de que dados estratégicos do Metrô não alimentarão modelos públicos. Este RNF é o "guardião" que viabiliza o projeto.
+- **RNF02 (Rastreabilidade):** Confiança é bom, controle é melhor. Em um ambiente onde decisões envolvem milhões em orçamento público, saber quem perguntou o que para a IA e qual foi a resposta é importante para compliance e não-repúdio, além de permitir auditorias futuras.
+
+#### 4.2.1.2 Evidências da Seleção
+A análise dos testes de validação confirma que a priorização destes RNFs gerou os controles necessários:
+
+- Evidência de Segurança (RNF01): Os logs de tráfego (`network-traffic.json`) mostram que o sistema bloqueou 100% das tentativas de conexão com APIs não homologadas (`api.public-ai-service.com`).
+
+- Evidência de Auditabilidade (RNF02): O relatório de métricas (`rnf02-metrics.json`) aponta que o sistema manteve a integridade dos logs mesmo sob ataque simulado (`tentativas_alteracao: 1`, `deteccao_adulteracao: 100%`).
+
+> *Observação:* RNF03 - Portabilidade será tratado como requisito de arquitetura/abstração, suportando a migração de fontes sem alterar o core e o RNF04 - Interoperabilidade atua como facilitador, logo RNF01 e RNF02 são os alicerces de confiança da solução.
 
 A. Controle de riscos e mitigação
 - RNF01 (Segurança)
@@ -644,13 +677,9 @@ A. Controle de riscos e mitigação
 - RNF02 (Auditabilidade)
   - Medidas: log centralizado com política append‑only (WORM/ledger), retenção e controles RBAC; integração com SIEM para correlação e alertas.
   - Como corrige o AS‑IS: substitui registros manuais e dispersos por trilhas auditáveis e inalteráveis, permitindo reconstrução de eventos e não‑repúdio.
-- RNF04 (Interoperabilidade)
-  - Medidas: contratos de API (OpenAPI), autenticação OAuth2/managed identity, rate limiting, transformação via Anti‑Corruption Layer e pipeline de normalização de dados.
-  - Como corrige o AS‑IS: remove silos (Miro/Excel) com endpoints padronizados que suportam consumo automático por BI e ferramentas de relatório.
 
 B. Melhorias em usabilidade e experiência (ganhos esperados)
 - Redução do esforço manual: workflows automatizados (ETL/API) substituem tarefas repetitivas — menos entrada manual em planilhas e Miro, menor chance de erro humano.
-- Acesso unificado e auto‑serviço: dashboards e APIs seguras permitem que gestores consultem indicadores sem intervenção do time técnico.
 - Confiança nos dados: validações, políticas de integridade e logs imutáveis aumentam a credibilidade dos relatórios usados em decisões estratégicas.
 - Prontidão para IA conversacional: dados estruturados e acessíveis via APIs seguras permitem integrar agentes internos de IA sem comprometer confidencialidade.
 
@@ -658,7 +687,6 @@ C. Indicadores e evidências de melhoria (métricas sugeridas)
 - Esforço manual: redução de horas/homem na elaboração/atualização de mapas de benefícios — meta: -60% (medir horas/mês pré e pós implantação).
 - Tempo de preparação de relatórios: redução média por ciclo semestral/anual — meta: -50 a -70% (medir tempo médio por relatório).
 - Disponibilidade de API: SLA objetivo 99.9% (monitoramento via uptime checks).
-- Integridade / divergências: redução de inconsistências detectadas entre fontes — meta: -80% (contagem de divergências/periodo).
 - Cobertura de auditoria: 100% das interações críticas registradas com [usuário, timestamp, ação]; testes de imutabilidade (tentativa de UPDATE/DELETE negada).
 - MTTR de incidentes de dados: redução de tempo médio para detecção/resolução — meta: -50% (medir via SIEM/ITSM).
 - Preparação para IA: percentagem de dados essenciais estruturados e acessíveis por API — meta: >90%.
@@ -666,15 +694,9 @@ C. Indicadores e evidências de melhoria (métricas sugeridas)
 D. Validação e testes
 - Testes de penetração e revisão de fornecedores para RNF01.
 - Execução de casos de auditoria e tentativas controladas de alteração para validar RNF02.
-- Conexão do Power BI a endpoints de teste, execução de consultas e validação de autenticação/latência para RNF04.
 - Medições antes/depois documentadas (baseline e follow‑up) para todas as métricas listadas.
 
-Síntese: a priorização de RNF01, RNF02 e RNF04 responde diretamente aos business drivers (governança de dados, eficiência operacional, interoperabilidade e preparação para IA), controla os riscos identificados no AS‑IS e gera indicadores mensuráveis que comprovam ganhos em usabilidade, confiabilidade e velocidade de entrega de informação.
-
----
-
-## 4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetura
-_(Sintetize os requisitos funcionais e não funcionais que nortearão o projeto da nova arquitetura.)_
+A priorização de RNF01 e RNF02 responde diretamente aos business drivers, controla os riscos identificados no AS‑IS e gera indicadores mensuráveis que comprovam ganhos em usabilidade, confiabilidade e velocidade de entrega de informação.
 
 ---
 
