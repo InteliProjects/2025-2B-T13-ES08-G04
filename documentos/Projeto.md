@@ -74,9 +74,8 @@
   - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
 - [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
 - [10. Ajustes na Implementação](#10-ajustes-na-implementação)
-- [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
+- [11. Evidências dos Ajustes Implementados](#11-evidências-dos-ajustes-implementados)
 - [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
-  - [12.5 Benefícios Entregues](#125-benefícios-entregues)
 - [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
 - [14. Evidências de Testes Não Funcionais](#14-evidências-de-testes-não-funcionais)
 - [15. Aperfeiçoamentos Futuros](#15-aperfeiçoamentos-futuros)
@@ -1313,22 +1312,104 @@ P99 de resposta                 : 14,2 s
 ---
 
 ## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-_(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planejados.)_
+
+A nova arquitetura foi desenhada para responder diretamente às vulnerabilidades identificadas no diagnóstico do sistema atual. Abaixo, consolidamos os RNFs aprimorados, detalhando como o fluxo de dados é controlado para garantir segurança, auditabilidade e eficiência.
+
+### RNF01 – Segurança (Confidencialidade e Integridade)
+*   **Entrada:** Dados sensíveis de projetos (orçamentos, cronogramas) e prompts de usuários para a IA.
+*   **Saída:** Respostas processadas dentro do perímetro seguro; bloqueio de tentativas de exfiltração.
+*   **Mecanismo de Controle:**
+    *   **Tenant Isolation:** Processamento de IA restrito ao ambiente Azure do Metrô.
+    *   **Egress Filtering:** Bloqueio de chamadas para APIs não homologadas.
+    *   **Criptografia:** Dados encriptados em repouso e em trânsito (TLS 1.3).
+
+### RNF02 – Rastreabilidade e Não Repúdio
+*   **Entrada:** Transações críticas (aprovações, alterações de escopo, consultas estratégicas).
+*   **Saída:** Registros de auditoria estruturados (JSON) contendo `[timestamp, actor, action, resource, hash]`.
+*   **Mecanismo de Controle:**
+    *   **WORM Storage:** Armazenamento *Write Once, Read Many* para garantir imutabilidade.
+    *   **Assinatura Digital:** Hashing dos logs para verificação de integridade.
+
+### RNF03 – Portabilidade e Flexibilidade
+*   **Entrada:** Dados provenientes de fontes heterogêneas (SharePoint, Project Online, Excel).
+*   **Saída:** Entidades de domínio normalizadas consumíveis pelo Core da aplicação.
+*   **Mecanismo de Controle:**
+    *   **Anti-Corruption Layer (ACL):** Camada de tradução que isola o modelo de domínio das especificidades das fontes externas.
+
+### RNF04 – Interoperabilidade e Desempenho
+*   **Entrada:** Requisições de ferramentas de BI (Power BI) e clientes web.
+*   **Saída:** Dados estruturados via API REST em tempo inferior a 2 segundos (para 90% das requisições).
+*   **Mecanismo de Controle:**
+    *   **API Gateway:** Gerenciamento de tráfego, *rate limiting* e autenticação centralizada.
+    *   **Cache Distribuído:** Armazenamento temporário de consultas frequentes para redução de latência.
 
 ---
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
-_(Apresente as táticas e os componentes técnicos que garantem o atendimento dos RNFs.)_
+
+Para atender aos RNFs mapeados, a arquitetura TO-BE adota um conjunto de táticas e componentes técnicos específicos, organizados por disciplina.
+
+### Segurança e Confidencialidade
+*   **Tática:** *Limit Exposure* (Limitar Exposição) e *Encrypt Data* (Criptografar Dados).
+*   **Componentes:**
+    *   **Azure OpenAI Service (Private Endpoint):** Garante que o tráfego da IA não trafegue pela internet pública.
+    *   **Azure Key Vault:** Gestão centralizada de chaves e segredos, evitando credenciais *hardcoded*.
+    *   **Network Security Groups (NSG):** Regras de firewall para *egress filtering*.
+
+### Auditabilidade e Monitoramento
+*   **Tática:** *Audit Trail* (Trilha de Auditoria) e *Non-Repudiation* (Não Repúdio).
+*   **Componentes:**
+    *   **Audit Service:** Microserviço dedicado à recepção e persistência de logs de auditoria.
+    *   **Immutable Database (ex: Azure SQL Ledger ou Blob Storage com Immutability Policy):** Garante que os registros não possam ser alterados ou deletados.
+    *   **SIEM (Microsoft Sentinel):** Correlação de eventos e detecção de anomalias em tempo real.
+
+### Interoperabilidade e Desempenho
+*   **Tática:** *Introduce Intermediary* (Introduzir Intermediário) e *Resource Pooling* (Agrupamento de Recursos).
+*   **Componentes:**
+    *   **API Gateway (Azure API Management):** Ponto único de entrada, aplicando políticas de *throttling* e validação de tokens JWT.
+    *   **Redis Cache:** Cache de segundo nível para aliviar a carga no banco de dados principal e acelerar respostas de leitura.
+    *   **Message Broker (RabbitMQ/Service Bus):** Desacoplamento de operações de escrita pesada (processamento assíncrono).
+
+### Portabilidade
+*   **Tática:** *Abstraction* (Abstração) e *Wrapper* (Empacotador).
+*   **Componentes:**
+    *   **Anti-Corruption Layer (ACL):** Módulos adaptadores que convertem dados do SharePoint/Project para o modelo canônico do sistema.
 
 ---
 
 ## 6.3 Justificativas Arquiteturais e Racional das Decisões
-_(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
+
+As decisões arquiteturais foram tomadas visando equilibrar a necessidade de modernização com a segurança exigida por uma empresa pública.
+
+1.  **Adoção de API Gateway e ACL:**
+    *   *Vulnerabilidade Anterior:* Conexões diretas e despadronizadas (Excel/Miro) geravam silos de dados e dificuldade de integração.
+    *   *Racional:* O API Gateway centraliza a governança, permitindo que o Power BI e outras ferramentas consumam dados de forma segura e controlada. A ACL permite que o Metrô substitua o SharePoint pelo Project Online no futuro sem reescrever o núcleo do sistema, protegendo o investimento (RNF03).
+
+2.  **Logs Imutáveis e Centralizados:**
+    *   *Vulnerabilidade Anterior:* Logs dispersos e mutáveis impediam auditorias confiáveis.
+    *   *Racional:* A implementação de armazenamento WORM é a única forma de garantir tecnicamente o não repúdio (RNF02), essencial para a transparência pública.
+
+3.  **Processamento de IA em Tenant Isolado:**
+    *   *Vulnerabilidade Anterior:* Risco de uso de ferramentas de IA públicas (Shadow IT) com dados sensíveis.
+    *   *Racional:* Trazer a IA para dentro do perímetro de segurança (Azure OpenAI) habilita a inovação sem expor segredos industriais ou dados estratégicos (RNF01).
+
+4.  **Arquitetura Orientada a Serviços (Microservices/SOA):**
+    *   *Vulnerabilidade Anterior:* Monólito lógico no SharePoint dificultava a escalabilidade.
+    *   *Racional:* Separar serviços de leitura (Consulta) e escrita (Atualização) permite escalar recursos de forma independente, atendendo aos requisitos de desempenho (RNF04) sob alta carga.
 
 ---
 
 ## 6.4 Consolidação Técnica da Solução
-_(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
+
+A arquitetura TO-BE representa uma evolução significativa em relação ao estado atual. Ao substituir processos manuais e ferramentas isoladas por uma plataforma integrada e governada, o sistema novo eleva o nível de maturidade do PMO do Metrô-SP.
+
+**Impactos na Qualidade do Sistema:**
+*   **Segurança:** Transição de um modelo de "segurança por obscuridade" para "segurança por design", com controles ativos de perímetro e dados.
+*   **Confiabilidade:** A rastreabilidade total (100% das ações críticas) fornece a base para conformidade regulatória e confiança nos dados.
+*   **Eficiência:** A automação via APIs e IA reduz o tempo de ciclo de relatórios e libera a equipe para atividades analíticas.
+*   **Evolubilidade:** O desacoplamento via ACL e API Gateway prepara o terreno para futuras integrações e substituições tecnológicas sem trauma.
+
+Em suma, a solução técnica não apenas resolve os problemas operacionais imediatos, mas estabelece uma fundação robusta para a transformação digital contínua da gestão de portfólio.
 
 ---
 
@@ -3499,6 +3580,8 @@ Com base nos ajustes implementados, recomenda-se:
 
 ---
 
+# 11 Evidência dos Ajustes Implementados
+
 ## 11.1 Testes de Carga e Estresse (Pós-Ajustes)
 
 ### 11.1.1 Cenário: Carga Normal com Rate Limiting Adaptativo
@@ -4309,46 +4392,6 @@ Além das métricas de desempenho, o sistema novo atende integralmente ao RNF02 
 
 ---
 
-# 13. Tradeoffs Arquiteturais
-
-Esta seção apresenta a análise dos tradeoffs (relação custo/benefício) resultantes das decisões arquiteturais tomadas para o sistema TO-BE, identificando os conflitos entre requisitos não funcionais e seus impactos sobre o desempenho, segurança, custos e operação do negócio. A análise é fundamentada em evidências quantitativas obtidas através de simulações e medições realizadas durante o projeto.
-
----
-
-## 13.1 Mapeamento de Tradeoffs de Arquitetura de Acordo com Requisitos Conflitantes
-
-### 13.1.1 Análise de Conflitos Custo-Benefício
-
-#### Tradeoff 1: Desempenho versus Segurança versus Disponibilidade
-
-**Conflito Identificado:**
-A implementação de mecanismos robustos de segurança (RNF01) e a otimização de desempenho (RNF04) podem conflitar com requisitos de alta disponibilidade. Considerando que o sistema é utilizado principalmente no horário de trabalho, a disponibilidade foi priorizada em segundo plano, focando em desempenho e segurança.
-
-**Decisão Arquitetural:**
-- **Priorização:** Desempenho e Segurança (foco principal)
-- **Disponibilidade:** Configuração básica, adequada para uso em horário comercial
-- Implementação de logs imutáveis (append-only) com integração SIEM
-- Autenticação OAuth 2.0 e rate limiting em todas as APIs
-- Egress filtering e monitoramento de tráfego de rede
-- Arquitetura com paralelização e serviços especializados para desempenho
-
-**Custos (Overhead):**
-- **Overhead de segurança:** < 3% no tempo de resposta médio (medido em simulação)
-- **Latência adicional de autenticação:** ~100-200ms por requisição autenticada
-- **Complexidade operacional:** Necessidade de gestão de chaves (KMS/Key Vault), políticas de retenção e integração com SIEM
-- **Custo de infraestrutura:** Aumento estimado de 40-60% em relação ao AS-IS (múltiplos serviços, paralelização)
-
-**Benefícios:**
-- **Desempenho:** Redução de latência de 57,5 s (AS-IS) para 0,68 s (TO-BE) — **redução de 98,82%**
-- **Segurança:** Eliminação de vazamento de dados sensíveis para serviços externos
-- **Conformidade regulatória:** 100% das transações rastreáveis com não-repúdio
-- **Detecção proativa:** Alertas automáticos de segurança em < 30 segundos
-
-**Evidência Quantitativa:**
-Conforme simulação TO-BE (Seção 7.5), o sistema mantém tempo de resposta médio de **0,6766 s** mesmo com overhead de segurança, atendendo amplamente a meta de < 2 s do RNF04. A decisão de priorizar desempenho e segurança sobre disponibilidade é justificada pelo contexto de uso (horário comercial) e pelos ganhos quantitativos obtidos.
-
----
-
 ## 12.5 Benefícios Entregues
 
 A implementação da arquitetura TO-BE resultou em benefícios diretos e mensuráveis para o negócio, validados através das simulações e métricas coletadas:
@@ -4392,6 +4435,46 @@ A implementação de logs imutáveis com retenção de 12 meses (RNF02) gera gra
 
 **Evidência Quantitativa:**
 Conforme simulação TO-BE (Seção 9.2), o overhead de logging é **< 3% no tempo de resposta médio**, validando que a implementação de rastreabilidade não compromete o desempenho. O tradeoff é favorável: embora o custo de armazenamento seja significativo, o ganho em conformidade, capacidade de investigação e não-repúdio justifica o investimento.
+
+---
+
+# 13. Tradeoffs Arquiteturais
+
+Esta seção apresenta a análise dos tradeoffs (relação custo/benefício) resultantes das decisões arquiteturais tomadas para o sistema TO-BE, identificando os conflitos entre requisitos não funcionais e seus impactos sobre o desempenho, segurança, custos e operação do negócio. A análise é fundamentada em evidências quantitativas obtidas através de simulações e medições realizadas durante o projeto.
+
+---
+
+## 13.1 Mapeamento de Tradeoffs de Arquitetura de Acordo com Requisitos Conflitantes
+
+### 13.1.1 Análise de Conflitos Custo-Benefício
+
+#### Tradeoff 1: Desempenho versus Segurança versus Disponibilidade
+
+**Conflito Identificado:**
+A implementação de mecanismos robustos de segurança (RNF01) e a otimização de desempenho (RNF04) podem conflitar com requisitos de alta disponibilidade. Considerando que o sistema é utilizado principalmente no horário de trabalho, a disponibilidade foi priorizada em segundo plano, focando em desempenho e segurança.
+
+**Decisão Arquitetural:**
+- **Priorização:** Desempenho e Segurança (foco principal)
+- **Disponibilidade:** Configuração básica, adequada para uso em horário comercial
+- Implementação de logs imutáveis (append-only) com integração SIEM
+- Autenticação OAuth 2.0 e rate limiting em todas as APIs
+- Egress filtering e monitoramento de tráfego de rede
+- Arquitetura com paralelização e serviços especializados para desempenho
+
+**Custos (Overhead):**
+- **Overhead de segurança:** < 3% no tempo de resposta médio (medido em simulação)
+- **Latência adicional de autenticação:** ~100-200ms por requisição autenticada
+- **Complexidade operacional:** Necessidade de gestão de chaves (KMS/Key Vault), políticas de retenção e integração com SIEM
+- **Custo de infraestrutura:** Aumento estimado de 40-60% em relação ao AS-IS (múltiplos serviços, paralelização)
+
+**Benefícios:**
+- **Desempenho:** Redução de latência de 57,5 s (AS-IS) para 0,68 s (TO-BE) — **redução de 98,82%**
+- **Segurança:** Eliminação de vazamento de dados sensíveis para serviços externos
+- **Conformidade regulatória:** 100% das transações rastreáveis com não-repúdio
+- **Detecção proativa:** Alertas automáticos de segurança em < 30 segundos
+
+**Evidência Quantitativa:**
+Conforme simulação TO-BE (Seção 7.5), o sistema mantém tempo de resposta médio de **0,6766 s** mesmo com overhead de segurança, atendendo amplamente a meta de < 2 s do RNF04. A decisão de priorizar desempenho e segurança sobre disponibilidade é justificada pelo contexto de uso (horário comercial) e pelos ganhos quantitativos obtidos.
 
 ---
 
