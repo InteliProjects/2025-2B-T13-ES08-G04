@@ -36,9 +36,29 @@ O foco é evidenciar o **racional de decisões**, os **Requisitos Não Funcionai
 
 ## 1. Business Drivers
 
-- **Cenário do sistema atual:** _(Descreva brevemente o ponto de partida e os desafios enfrentados.)_
-- **Evidências:** _(Inclua prints, diagramas ou dados que ilustrem os desafios de crescimento, escalabilidade ou segurança.)_
-- **Pitch:** _(Resuma como os business drivers justificaram a necessidade de evolução arquitetural.)_
+- **Cenário do sistema atual:**
+  Imagine um time de PMO altamente capacitado, responsável pela governança de projetos de infraestrutura crítica que impactam milhões de vidas diariamente. No entanto, em vez de se dedicarem à estratégia, esses gestores gastam horas preciosas consolidando planilhas fragmentadas, copiando dados do **Miro** para o **SharePoint** e corrigindo inconsistências manuais em relatórios de **Power BI**.
+  Hoje, a gestão de portfólio do Metrô-SP opera em um modelo dependente de ferramentas em silos. A falta de uma fonte única de verdade transforma reuniões de decisão em debates sobre "qual planilha está certa", com tempos de resposta para consultas simples podendo levar quase um minuto. A operação é funcional, mas frágil: depende do esforço heroico das pessoas para manter a integridade dos dados, limitando a capacidade de escala e impedindo a adoção de tecnologias modernas como IA.
+
+- **Evidências:**
+  Os dados coletados durante a fase de diagnóstico revelam o gargalo oculto na operação:
+
+  | Indicador | Situação Atual (AS-IS) | Impacto no Negócio |
+  | :--- | :--- | :--- |
+  | **Tempo de Resposta** | ~57 segundos | Decisões paralisadas durante reuniões executivas. |
+  | **Backlog de Requisições** | ~96 clientes na fila | Sistema engasga em momentos críticos de fechamento mensal. |
+  | **Risco Operacional** | 70% chance de erro humano | Inserção manual de dados compromete a confiabilidade dos relatórios. |
+
+  Abaixo, a Matriz de Riscos evidencia como a dependência manual (falha humana) e a falta de rastreabilidade representam as maiores ameaças à governança atual:
+
+  <div align="center">
+  <img src="img/matriz_risco.png" alt="Matriz de Riscos evidenciando falha humana como crítico" width="70%">
+  <p><sup>Figura 1.1 - Matriz de Riscos do cenário atual</sup></p>
+  </div>
+
+- **Pitch:**
+  A evolução arquitetural não é apenas uma "atualização técnica", mas um imperativo de negócio. Os business drivers — **Governança de Dados**, **Eficiência Operacional** e **Preparação para IA** — deixam claro que o modelo atual atingiu seu teto de crescimento.
+  Para entregar a visão de 2025, precisamos sair de um sistema que apenas "armazena arquivos" para uma plataforma que "entende o negócio". A nova arquitetura remove as barreiras manuais, garantindo a integridade necessária para auditorias públicas e a velocidade (sub-segundo) exigida para integrar assistentes de Inteligência Artificial, transformando o PMO de um "coletor de dados" em um "centro de inteligência".
 
 ---
 

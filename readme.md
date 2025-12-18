@@ -7,7 +7,7 @@
   </tr>
 </table>
 
-# Nome do Projeto: <nome do projeto>
+# Nome do Projeto: Arquitetura de Referência para PMO do Metrô-SP
 
 ## Nome do Grupo: Tucuruvi
 
@@ -34,11 +34,11 @@
 
 ## 📝 Descrição
 
-<Descrição do Desafio>.
+Este projeto especifica e valida uma arquitetura de referência para modernizar a gestão de portfólio do Metrô-SP, integrando automação, auditabilidade e preparação para Agentes de IA, garantindo segurança e conformidade com as diretrizes da organização.
 
 ## 📝 LINKS
 
-<a href="/documentos/Index.md">Link para a documentação geral</a> do projeto.
+<a href="documentos/Projeto.md">Link para a documentação geral</a> do projeto.
 
 ## 📁 Estrutura de pastas
 
@@ -51,7 +51,9 @@
   &emsp;| Index.md<br>
   &emsp;| Projeto.md<br>
 |--> src<br>
-  &emsp;|--> dir<br>
+  &emsp;|--> tests<br>
+  &emsp;&emsp;|--> rnf1<br>
+  &emsp;&emsp;|--> rnf2<br>
 | readme.md<br>
 
 
@@ -76,22 +78,27 @@ Em seguida siga as instruções presentes em nosso <a href="/documentos/manual-i
 
 ## 🗃 Histórico de lançamentos
 
-* 0.1.0 - 24/10/2024
-    * [sprint 1] Arquitetura do Sistema Atual
-    * [sprint 1] Arquitetura do Sistema Novo
-    * [sprint 1] Visão Modelo Comportamental
-* 0.2.0 - DD/MM/2024
-    * Artefato
-    * Artefato
-* 0.3.0 - DD/MM/2024
-    * Artefato
-    * Artefato
-* 0.4.0 - DD/MM/2024
-    * Artefato
-    * Artefato
-* 0.5.0 - DD/MM/2024
-    * Artefato
-    * Artefato
+* 0.1.0 - 24/10/2025
+    * [Sprint 1] Arquitetura do Sistema Atual
+    * [Sprint 1] Arquitetura do Sistema Novo
+    * [Sprint 1] Visão Modelo Comportamental
+* 0.2.0 - 07/11/2025
+    * [Sprint 2] Diagnóstico ATAM (Sistema Atual)
+    * [Sprint 2] Especificação da Solução Técnica (Sistema Novo)
+    * [Sprint 2] Simulação do Sistema Novo
+* 0.3.0 - 21/11/2025
+    * [Sprint 3] Implementação dos Mecanismos Arquiteturais
+    * [Sprint 3] Testes Automatizados de RNFs
+    * [Sprint 3] Revisão do Modelo de Simulação
+* 0.4.0 - 05/12/2025
+    * [Sprint 4] Evidências de Testes Não Funcionais
+    * [Sprint 4] Medição e Avaliação do Sistema Novo
+    * [Sprint 4] Análise de Tradeoffs Arquiteturais
+* 0.5.0 - 18/12/2025
+    * [Sprint 5] Consolidação da Arquitetura TO-BE
+    * [Sprint 5] Análise Financeira e de ROI
+    * [Sprint 5] Validação de RNFs (Segurança e Auditabilidade)
+    * [Sprint 5] Refinamento da Documentação Geral
 
 ## 📋 Licença/License
 

@@ -40,6 +40,7 @@
     - [Matriz de Riscos](#matriz-de-riscos)
     - [Riscos ligados ao sistema](#riscos-ligados-ao-sistema)
     - [Oportunidades de melhoria dos SLAs](#oportunidades-de-melhoria-dos-slas)
+  - [2.3 Referência de Planejamento Financeiro](#23-referência-de-planejamento-financeiro)
 - [3. Visão de Modelo Comportamental (Simulação do Sistema Atual)](#3-visão-de-modelo-comportamental-simulação-do-sistema-atual)
   - [3.1 Estrutura Estática do Modelo](#31-estrutura-estática-do-modelo)
     - [Elementos do sistema envolvidos nos RNFs selecionados](#elementos-do-sistema-envolvidos-nos-rnfs-selecionados)
@@ -73,9 +74,11 @@
   - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
 - [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
 - [10. Ajustes na Implementação](#10-ajustes-na-implementação)
-- [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
+- [11. Evidências dos Ajustes Implementados](#11-evidências-dos-ajustes-implementados)
 - [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
 - [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
+- [14. Evidências de Testes Não Funcionais](#14-evidências-de-testes-não-funcionais)
+- [15. Aperfeiçoamentos Futuros](#15-aperfeiçoamentos-futuros)
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -220,7 +223,7 @@ a falha humana na inserção de dados, a inconsistência entre cronogramas e rel
 ### Matriz de Riscos
 
 <div align="center">
-<p><sup>Figura X - Matriz de Riscos: Probabilidade x Impacto</sup></p>
+<p><sup>Figura 1 - Matriz de Riscos: Probabilidade x Impacto</sup></p>
 <img src="../documentos/img/matriz_risco.png" alt="Matriz de Riscos - Probabilidade x Impacto">
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
@@ -385,6 +388,34 @@ Redução de 75% no tempo de resolução de incidentes e aumento de 80% na auton
 ---
 
 &emsp;Essas melhorias nos SLAs refletem diretamente os ganhos esperados com a nova arquitetura proposta, alinhando-se aos objetivos estratégicos do Metrô-SP de transformação digital, eficiência operacional e governança de dados. A implementação desses níveis de serviço aprimorados permitirá que a organização opere com maior agilidade, segurança e confiabilidade, posicionando o PMO corporativo como referência em gestão de portfólios no setor de transporte público.
+
+### Estratégias de Mitigação e Oportunidades como Requisitos Não Funcionais
+
+A análise de riscos e oportunidades fundamentou a seleção dos Requisitos Não Funcionais (RNFs) como mecanismos diretos de mitigação. Não é apenas de proteger o sistema, mas de encontrar novas capacidades de negócio.
+
+#### Transformando Riscos em Requisitos
+O maior risco identificado no sistema atual não é a falha técnica, mas sim a falta de governança sobre os dados (risco de vazamento e inconsistência). Em contrapartida, a maior oportunidade é a inteligência de dados (IA e automação).
+
+- Risco de Vazamento para a Segurança (RNF01): O risco de exposição de dados sensíveis em ferramentas não homologadas foi convertido no RNF01. A estratégia não é apenas bloquear, mas garantir um caminho seguro para o uso de IA, permitindo inovar sem comprometer o compliance.
+
+- Risco de Inconsistência para a Auditabilidade (RNF02): A dificuldade de rastrear alterações manuais (quem mudou o quê?) foi convertida no RNF02. A estratégia é implementar logs imutáveis que servem tanto para segurança quanto para análise de processo.
+
+#### Evidências da Estratégia
+As simulações realizadas comprovam que a abordagem baseada em RNFs mitiga os riscos identificados:
+
+-  Mitigação de Vazamento de Dados (RNF01):
+    - Cenário: Tentativa de envio de dados sensíveis para APIs públicas usadas.
+    - Evidência: O monitoramento de tráfego (`network-traffic.json`) demonstrou a capacidade de distinguir e bloquear destinos não homologados (`api.public-ai-service.com`) enquanto permite tráfego seguro para, por exemplo, o Azure OpenAI (`openai.azure.com`).
+
+-  Garantia de Rastreabilidade (RNF02):
+    - Cenário: Tentativa de alteração maliciosa de registros históricos.
+    - Evidência: Os testes de auditoria (`rnf02-metrics.json`) confirmaram 100% de detecção de adulteração e 0% de falhas no registro de eventos críticos, transformando o sistema atual em um ambiente transparente.
+
+---
+
+## 2.3 Referência de Planejamento Financeiro
+
+O planejamento financeiro detalhado, incluindo custos de equipe, infraestrutura e manutenção, encontra-se documentado no artefato dedicado [PlanejamentoFinanceiro.md](./PlanejamentoFinanceiro.md). A análise de viabilidade demonstra um ROI positivo baseado na redução de custos operacionais e mitigação de riscos de segurança e conformidade.
 
 ---
 
@@ -620,12 +651,23 @@ Os RNFs a seguir são definidos para endereçar diretamente essas vulnerabilidad
 
 ## 4.2 Justificativas e Melhorias Esperadas
 
+### 4.2.1 Seleção dos RNFs críticos
 
-1) Seleção dos RNFs críticos
-- RNF01 — Segurança (Confidencialidade / Integridade): proteger dados sensíveis dentro do tenant homologado do Metrô e eliminar vazamento para serviços externos.
-- RNF02 — Rastreabilidade e Não Repúdio (Auditabilidade / Confiabilidade): garantir logs imutáveis para prestação de contas, investigação e conformidade.
-- RNF04 — Interoperabilidade (APIs seguras): permitir integração com Power BI e automação de relatórios, reduzindo trabalho manual.
-(Observação: RNF03 — Portabilidade será tratado como requisito de arquitetura/abstração, suportando a migração de fontes sem alterar o core.)
+A seleção dos Requisitos Não Funcionais (RNFs) não foi arbitrária, mas sim uma resposta aos *Business Drivers* de governança e inovação. O foco recaiu sobre Segurança (RNF01) e Auditabilidade (RNF02) como pilares para a adoção de IA, como comentado pelo parceiro.
+
+#### 4.2.1.1 Por que estes RNFs?
+
+- **RNF01 (Confidencialidade):** Sem segurança, não há IA no governo. A adoção de agentes inteligentes exige a garantia absoluta de que dados estratégicos do Metrô não alimentarão modelos públicos. Este RNF é o "guardião" que viabiliza o projeto.
+- **RNF02 (Rastreabilidade):** Confiança é bom, controle é melhor. Em um ambiente onde decisões envolvem milhões em orçamento público, saber quem perguntou o que para a IA e qual foi a resposta é importante para compliance e não-repúdio, além de permitir auditorias futuras.
+
+#### 4.2.1.2 Evidências da Seleção
+A análise dos testes de validação confirma que a priorização destes RNFs gerou os controles necessários:
+
+- Evidência de Segurança (RNF01): Os logs de tráfego (`network-traffic.json`) mostram que o sistema bloqueou 100% das tentativas de conexão com APIs não homologadas (`api.public-ai-service.com`).
+
+- Evidência de Auditabilidade (RNF02): O relatório de métricas (`rnf02-metrics.json`) aponta que o sistema manteve a integridade dos logs mesmo sob ataque simulado (`tentativas_alteracao: 1`, `deteccao_adulteracao: 100%`).
+
+> *Observação:* RNF03 - Portabilidade será tratado como requisito de arquitetura/abstração, suportando a migração de fontes sem alterar o core e o RNF04 - Interoperabilidade atua como facilitador, logo RNF01 e RNF02 são os alicerces de confiança da solução.
 
 A. Controle de riscos e mitigação
 - RNF01 (Segurança)
@@ -634,13 +676,9 @@ A. Controle de riscos e mitigação
 - RNF02 (Auditabilidade)
   - Medidas: log centralizado com política append‑only (WORM/ledger), retenção e controles RBAC; integração com SIEM para correlação e alertas.
   - Como corrige o AS‑IS: substitui registros manuais e dispersos por trilhas auditáveis e inalteráveis, permitindo reconstrução de eventos e não‑repúdio.
-- RNF04 (Interoperabilidade)
-  - Medidas: contratos de API (OpenAPI), autenticação OAuth2/managed identity, rate limiting, transformação via Anti‑Corruption Layer e pipeline de normalização de dados.
-  - Como corrige o AS‑IS: remove silos (Miro/Excel) com endpoints padronizados que suportam consumo automático por BI e ferramentas de relatório.
 
 B. Melhorias em usabilidade e experiência (ganhos esperados)
 - Redução do esforço manual: workflows automatizados (ETL/API) substituem tarefas repetitivas — menos entrada manual em planilhas e Miro, menor chance de erro humano.
-- Acesso unificado e auto‑serviço: dashboards e APIs seguras permitem que gestores consultem indicadores sem intervenção do time técnico.
 - Confiança nos dados: validações, políticas de integridade e logs imutáveis aumentam a credibilidade dos relatórios usados em decisões estratégicas.
 - Prontidão para IA conversacional: dados estruturados e acessíveis via APIs seguras permitem integrar agentes internos de IA sem comprometer confidencialidade.
 
@@ -648,7 +686,6 @@ C. Indicadores e evidências de melhoria (métricas sugeridas)
 - Esforço manual: redução de horas/homem na elaboração/atualização de mapas de benefícios — meta: -60% (medir horas/mês pré e pós implantação).
 - Tempo de preparação de relatórios: redução média por ciclo semestral/anual — meta: -50 a -70% (medir tempo médio por relatório).
 - Disponibilidade de API: SLA objetivo 99.9% (monitoramento via uptime checks).
-- Integridade / divergências: redução de inconsistências detectadas entre fontes — meta: -80% (contagem de divergências/periodo).
 - Cobertura de auditoria: 100% das interações críticas registradas com [usuário, timestamp, ação]; testes de imutabilidade (tentativa de UPDATE/DELETE negada).
 - MTTR de incidentes de dados: redução de tempo médio para detecção/resolução — meta: -50% (medir via SIEM/ITSM).
 - Preparação para IA: percentagem de dados essenciais estruturados e acessíveis por API — meta: >90%.
@@ -656,15 +693,9 @@ C. Indicadores e evidências de melhoria (métricas sugeridas)
 D. Validação e testes
 - Testes de penetração e revisão de fornecedores para RNF01.
 - Execução de casos de auditoria e tentativas controladas de alteração para validar RNF02.
-- Conexão do Power BI a endpoints de teste, execução de consultas e validação de autenticação/latência para RNF04.
 - Medições antes/depois documentadas (baseline e follow‑up) para todas as métricas listadas.
 
-Síntese: a priorização de RNF01, RNF02 e RNF04 responde diretamente aos business drivers (governança de dados, eficiência operacional, interoperabilidade e preparação para IA), controla os riscos identificados no AS‑IS e gera indicadores mensuráveis que comprovam ganhos em usabilidade, confiabilidade e velocidade de entrega de informação.
-
----
-
-## 4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetura
-_(Sintetize os requisitos funcionais e não funcionais que nortearão o projeto da nova arquitetura.)_
+A priorização de RNF01 e RNF02 responde diretamente aos business drivers, controla os riscos identificados no AS‑IS e gera indicadores mensuráveis que comprovam ganhos em usabilidade, confiabilidade e velocidade de entrega de informação.
 
 ---
 
@@ -1281,22 +1312,104 @@ P99 de resposta                 : 14,2 s
 ---
 
 ## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-_(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planejados.)_
+
+A nova arquitetura foi desenhada para responder diretamente às vulnerabilidades identificadas no diagnóstico do sistema atual. Abaixo, consolidamos os RNFs aprimorados, detalhando como o fluxo de dados é controlado para garantir segurança, auditabilidade e eficiência.
+
+### RNF01 – Segurança (Confidencialidade e Integridade)
+*   **Entrada:** Dados sensíveis de projetos (orçamentos, cronogramas) e prompts de usuários para a IA.
+*   **Saída:** Respostas processadas dentro do perímetro seguro; bloqueio de tentativas de exfiltração.
+*   **Mecanismo de Controle:**
+    *   **Tenant Isolation:** Processamento de IA restrito ao ambiente Azure do Metrô.
+    *   **Egress Filtering:** Bloqueio de chamadas para APIs não homologadas.
+    *   **Criptografia:** Dados encriptados em repouso e em trânsito (TLS 1.3).
+
+### RNF02 – Rastreabilidade e Não Repúdio
+*   **Entrada:** Transações críticas (aprovações, alterações de escopo, consultas estratégicas).
+*   **Saída:** Registros de auditoria estruturados (JSON) contendo `[timestamp, actor, action, resource, hash]`.
+*   **Mecanismo de Controle:**
+    *   **WORM Storage:** Armazenamento *Write Once, Read Many* para garantir imutabilidade.
+    *   **Assinatura Digital:** Hashing dos logs para verificação de integridade.
+
+### RNF03 – Portabilidade e Flexibilidade
+*   **Entrada:** Dados provenientes de fontes heterogêneas (SharePoint, Project Online, Excel).
+*   **Saída:** Entidades de domínio normalizadas consumíveis pelo Core da aplicação.
+*   **Mecanismo de Controle:**
+    *   **Anti-Corruption Layer (ACL):** Camada de tradução que isola o modelo de domínio das especificidades das fontes externas.
+
+### RNF04 – Interoperabilidade e Desempenho
+*   **Entrada:** Requisições de ferramentas de BI (Power BI) e clientes web.
+*   **Saída:** Dados estruturados via API REST em tempo inferior a 2 segundos (para 90% das requisições).
+*   **Mecanismo de Controle:**
+    *   **API Gateway:** Gerenciamento de tráfego, *rate limiting* e autenticação centralizada.
+    *   **Cache Distribuído:** Armazenamento temporário de consultas frequentes para redução de latência.
 
 ---
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
-_(Apresente as táticas e os componentes técnicos que garantem o atendimento dos RNFs.)_
+
+Para atender aos RNFs mapeados, a arquitetura TO-BE adota um conjunto de táticas e componentes técnicos específicos, organizados por disciplina.
+
+### Segurança e Confidencialidade
+*   **Tática:** *Limit Exposure* (Limitar Exposição) e *Encrypt Data* (Criptografar Dados).
+*   **Componentes:**
+    *   **Azure OpenAI Service (Private Endpoint):** Garante que o tráfego da IA não trafegue pela internet pública.
+    *   **Azure Key Vault:** Gestão centralizada de chaves e segredos, evitando credenciais *hardcoded*.
+    *   **Network Security Groups (NSG):** Regras de firewall para *egress filtering*.
+
+### Auditabilidade e Monitoramento
+*   **Tática:** *Audit Trail* (Trilha de Auditoria) e *Non-Repudiation* (Não Repúdio).
+*   **Componentes:**
+    *   **Audit Service:** Microserviço dedicado à recepção e persistência de logs de auditoria.
+    *   **Immutable Database (ex: Azure SQL Ledger ou Blob Storage com Immutability Policy):** Garante que os registros não possam ser alterados ou deletados.
+    *   **SIEM (Microsoft Sentinel):** Correlação de eventos e detecção de anomalias em tempo real.
+
+### Interoperabilidade e Desempenho
+*   **Tática:** *Introduce Intermediary* (Introduzir Intermediário) e *Resource Pooling* (Agrupamento de Recursos).
+*   **Componentes:**
+    *   **API Gateway (Azure API Management):** Ponto único de entrada, aplicando políticas de *throttling* e validação de tokens JWT.
+    *   **Redis Cache:** Cache de segundo nível para aliviar a carga no banco de dados principal e acelerar respostas de leitura.
+    *   **Message Broker (RabbitMQ/Service Bus):** Desacoplamento de operações de escrita pesada (processamento assíncrono).
+
+### Portabilidade
+*   **Tática:** *Abstraction* (Abstração) e *Wrapper* (Empacotador).
+*   **Componentes:**
+    *   **Anti-Corruption Layer (ACL):** Módulos adaptadores que convertem dados do SharePoint/Project para o modelo canônico do sistema.
 
 ---
 
 ## 6.3 Justificativas Arquiteturais e Racional das Decisões
-_(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
+
+As decisões arquiteturais foram tomadas visando equilibrar a necessidade de modernização com a segurança exigida por uma empresa pública.
+
+1.  **Adoção de API Gateway e ACL:**
+    *   *Vulnerabilidade Anterior:* Conexões diretas e despadronizadas (Excel/Miro) geravam silos de dados e dificuldade de integração.
+    *   *Racional:* O API Gateway centraliza a governança, permitindo que o Power BI e outras ferramentas consumam dados de forma segura e controlada. A ACL permite que o Metrô substitua o SharePoint pelo Project Online no futuro sem reescrever o núcleo do sistema, protegendo o investimento (RNF03).
+
+2.  **Logs Imutáveis e Centralizados:**
+    *   *Vulnerabilidade Anterior:* Logs dispersos e mutáveis impediam auditorias confiáveis.
+    *   *Racional:* A implementação de armazenamento WORM é a única forma de garantir tecnicamente o não repúdio (RNF02), essencial para a transparência pública.
+
+3.  **Processamento de IA em Tenant Isolado:**
+    *   *Vulnerabilidade Anterior:* Risco de uso de ferramentas de IA públicas (Shadow IT) com dados sensíveis.
+    *   *Racional:* Trazer a IA para dentro do perímetro de segurança (Azure OpenAI) habilita a inovação sem expor segredos industriais ou dados estratégicos (RNF01).
+
+4.  **Arquitetura Orientada a Serviços (Microservices/SOA):**
+    *   *Vulnerabilidade Anterior:* Monólito lógico no SharePoint dificultava a escalabilidade.
+    *   *Racional:* Separar serviços de leitura (Consulta) e escrita (Atualização) permite escalar recursos de forma independente, atendendo aos requisitos de desempenho (RNF04) sob alta carga.
 
 ---
 
 ## 6.4 Consolidação Técnica da Solução
-_(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
+
+A arquitetura TO-BE representa uma evolução significativa em relação ao estado atual. Ao substituir processos manuais e ferramentas isoladas por uma plataforma integrada e governada, o sistema novo eleva o nível de maturidade do PMO do Metrô-SP.
+
+**Impactos na Qualidade do Sistema:**
+*   **Segurança:** Transição de um modelo de "segurança por obscuridade" para "segurança por design", com controles ativos de perímetro e dados.
+*   **Confiabilidade:** A rastreabilidade total (100% das ações críticas) fornece a base para conformidade regulatória e confiança nos dados.
+*   **Eficiência:** A automação via APIs e IA reduz o tempo de ciclo de relatórios e libera a equipe para atividades analíticas.
+*   **Evolubilidade:** O desacoplamento via ACL e API Gateway prepara o terreno para futuras integrações e substituições tecnológicas sem trauma.
+
+Em suma, a solução técnica não apenas resolve os problemas operacionais imediatos, mas estabelece uma fundação robusta para a transformação digital contínua da gestão de portfólio.
 
 ---
 
@@ -1343,7 +1456,7 @@ Utilização de simulação de eventos discretos com JMT (Java Modeling Tools) p
 **Observação:** Os componentes do modelo representam abstrações dos elementos arquiteturais do sistema atual, onde Access_Point0 corresponde ao ponto de entrada/roteamento, Server_Peer1 representa serviços intermediários de processamento, e Host_Peer0 modela um recurso crítico que atua como gargalo operacional.
 
 <div align="center">
-<sub>Figura 7.1 - Diagrama do modelo JMT utilizado: </sub><br>
+<sub>Figura 2 - Diagrama do modelo JMT utilizado: </sub><br>
 <img src="img/section7/diagram_jmt_as_is.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
@@ -1372,7 +1485,7 @@ A tabela abaixo apresenta os resultados do tempo de resposta do sistema (System 
 | 10| 57.5674 | 58.5624 | 56.5723 |
 
 <div align="center">
-<sub>Figura 7.2 - Gráfico What‑If: System Response Time vs Service Time: </sub><br>
+<sub>Figura 3 - Gráfico What‑If: System Response Time vs Service Time: </sub><br>
 <img src="img/section7/graph-as-is-what-if-system-response-time.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
@@ -1395,7 +1508,7 @@ A tabela abaixo apresenta os resultados do número de clientes no sistema (Syste
 | 10| 95.3307 | 96.7165 | 93.9450 |
 
 <div align="center">
-<sub>Figura 7.3 - Gráfico What‑If: System Number of Customers vs Service Time: </sub><br>
+<sub>Figura 4 - Gráfico What‑If: System Number of Customers vs Service Time: </sub><br>
 <img src="img/section7/graph-as-is-what-if-system-number-of-customers.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
@@ -1407,13 +1520,13 @@ A tabela abaixo apresenta os resultados do número de clientes no sistema (Syste
 Para fins de comparação e validação do modelo, foram executadas simulações com configuração estática (What‑If desabilitado), mantendo todos os parâmetros fixos. Os gráficos abaixo apresentam os resultados do baseline estático:
 
 <div align="center">
-<sub>Figura 7.4 - Baseline estático: System Response Time vs Service Time  </sub><br>
+<sub>Figura 5 - Baseline estático: System Response Time vs Service Time  </sub><br>
 <img src="img/section7/graph-base-line-static-response-time.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
 
 <div align="center">
-<sub>Figura 7.5 - Baseline estático: System Number of Customers vs Service Time: </sub><br>
+<sub>Figura 6 - Baseline estático: System Number of Customers vs Service Time: </sub><br>
 <img src="img/section7/graph-base-line-static-number-of-customers.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
@@ -1487,7 +1600,7 @@ Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; 
 
 #### Diagrama (TO-BE)
 <div align="center">
-<sub>Figura 7.6 - Diagrama do modelo JMT (TO‑BE) com Distributor, cluster idle e serviços especializados.</sub><br>
+<sub>Figura 7 - Diagrama do modelo JMT (TO‑BE) com Distributor, cluster idle e serviços especializados.</sub><br>
 <img src="img/section7/diagrama_jmt_tobe.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -1511,7 +1624,7 @@ Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; 
 | 150.00% | 0.9231 | 0.9479 | 0.8983 |
 
 <div align="center">
-<sub>Figura 7.7 - Gráfico System Response Time (TO‑BE).</sub><br>
+<sub>Figura 8 - Gráfico System Response Time (TO‑BE).</sub><br>
 <img src="img/section7/response_time_tobe.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -1531,7 +1644,7 @@ Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; 
 | 150.00% | 8.3522 | 8.5395 | 8.1649 |
 
 <div align="center">
-<sub>Figura 7.8 - Gráfico System Number of Customers (TO‑BE).</sub><br>
+<sub>Figura 9 - Gráfico System Number of Customers (TO‑BE).</sub><br>
 <img src="img/section7/number_costumers_tobe.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2049,25 +2162,25 @@ saidas_esperadas_rnf04 = {
 Para exemplificar ainda melhor como os casos de teste se concretizarão em forma de fluxos, desenvolvemos um **diagrama de sequência** para cada requisito. Esses diagramas ilustram as interações entre os componentes do sistema, destacando os passos necessários para atender aos critérios de aceitação definidos. Cada diagrama detalha o fluxo de mensagens e ações entre os atores (usuários ou sistemas externos) e os componentes internos, como serviços de auditoria, APIs e camadas de abstração, permitindo uma visualização clara de como os testes automatizados validam os RNFs.
 
 <div align="center">
-<p><sup>Figura X - Diagrama de Sequência - RNF01</sup></p>
+<p><sup>Figura 10 - Diagrama de Sequência - RNF01</sup></p>
 <img src="../documentos/img/DS01.png" >
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
 
 <div align="center">
-<p><sup>Figura X - Diagrama de Sequência - RNF02</sup></p>
+<p><sup>Figura 11 - Diagrama de Sequência - RNF02</sup></p>
 <img src="../documentos/img/DS02.png" >
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
 
 <div align="center">
-<p><sup>Figura X - Diagrama de Sequência - RNF03</sup></p>
+<p><sup>Figura 12 - Diagrama de Sequência - RNF03</sup></p>
 <img src="../documentos/img/DS03.png" >
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
 
 <div align="center">
-<p><sup>Figura X - Diagrama de Sequência - RNF04</sup></p>
+<p><sup>Figura 13 - Diagrama de Sequência - RNF04</sup></p>
 <img src="../documentos/img/DS04.png" >
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
@@ -2101,7 +2214,7 @@ O modelo simula três classes distintas de requisições, cada uma com sua taxa 
 - **System Response Time:** Tempo total de resposta do sistema
 
 <div align="center">
-<sub>Figura 9.1 - Parâmetros do modelo What-If configurado no JMT</sub><br>
+<sub>Figura 14 - Parâmetros do modelo What-If configurado no JMT</sub><br>
 <img src="img/section7/revisao/Parametros_do_what-if.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2142,7 +2255,7 @@ Após uma requisição de consulta ser processada pelo `consulta_service`, ela p
   - Representa um cliente que entra em estado de espera após consultar
 
 <div align="center">
-<sub>Figura 9.2 - Configuração do Consulta Switch com probabilidades de transição</sub><br>
+<sub>Figura 15 - Configuração do Consulta Switch com probabilidades de transição</sub><br>
 <img src="img/section7/revisao/Consulta_switch.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2154,7 +2267,7 @@ Após uma requisição de atualização ser processada pelo `atualiza_service`, 
 - **Transita para Idle ou Consulta Switch:** Pode ir para o componente `idle` ou retornar ao `consulta_switch`, reiniciando o ciclo
 
 <div align="center">
-<sub>Figura 9.3 - Configuração do Atualiza Switch</sub><br>
+<sub>Figura 16 - Configuração do Atualiza Switch</sub><br>
 <img src="img/section7/revisao/Atualiza_switch.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2173,7 +2286,7 @@ Após uma requisição de atualização ser processada pelo `atualiza_service`, 
 ### 9.1.3 Diagrama de Componentes do Modelo
 
 <div align="center">
-<sub>Figura 9.4 - Diagrama completo de componentes do modelo JMT </sub><br>
+<sub>Figura 17 - Diagrama completo de componentes do modelo JMT </sub><br>
 <img src="img/section7/revisao/Diagrama_de_componentes.jpeg" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2206,7 +2319,7 @@ Nesta etapa, foi realizada uma revisão completa do modelo de simulação para g
 **Resultados Observados — Utilização do Sistema:**
 
 <div align="center">
-<sub>Figura 9.5 - Utilização do sistema em operação normal (y = % de utilização, ex: 0.38 = 38%)</sub><br>
+<sub>Figura 18 - Utilização do sistema em operação normal (y = % de utilização, ex: 0.38 = 38%)</sub><br>
 <img src="img/section7/revisao/utilizacao_sistema.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2226,13 +2339,13 @@ Nesta etapa, foi realizada uma revisão completa do modelo de simulação para g
 **Resultados Observados — Tempos de Resposta:**
 
 <div align="center">
-<sub>Figura 9.6 - Tempo de resposta do sistema em operação normal</sub><br>
+<sub>Figura 19 - Tempo de resposta do sistema em operação normal</sub><br>
 <img src="img/section7/revisao/tempo_resposta.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 
 <div align="center">
-<sub>Figura 9.7 - Tempo de resposta do serviço de consulta</sub><br>
+<sub>Figura 20 - Tempo de resposta do serviço de consulta</sub><br>
 <img src="img/section7/revisao/time_consulta.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2333,7 +2446,7 @@ A análise What-If foi realizada variando as taxas de chegada de 100% a 150% da 
 #### Resultados — Utilização do Sistema (What-If)
 
 <div align="center">
-<sub>Figura 9.8 - Utilização do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
+<sub>Figura 21 - Utilização do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
 <img src="img/section7/revisao/Utilization_whatif.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2341,7 +2454,7 @@ A análise What-If foi realizada variando as taxas de chegada de 100% a 150% da 
 #### Resultados — Tempo de Fila (What-If)
 
 <div align="center">
-<sub>Figura 9.9 - Tempo de fila em diferentes níveis de carga (What-If Analysis)</sub><br>
+<sub>Figura 22 - Tempo de fila em diferentes níveis de carga (What-If Analysis)</sub><br>
 <img src="img/section7/revisao/QueueTime_whatif.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2349,7 +2462,7 @@ A análise What-If foi realizada variando as taxas de chegada de 100% a 150% da 
 #### Resultados — Tempo de Resposta do Sistema (What-If)
 
 <div align="center">
-<sub>Figura 9.10 - Tempo de resposta do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
+<sub>Figura 23 - Tempo de resposta do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
 <img src="img/section7/revisao/System_response_time_what_if.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -3467,6 +3580,8 @@ Com base nos ajustes implementados, recomenda-se:
 
 ---
 
+# 11 Evidência dos Ajustes Implementados
+
 ## 11.1 Testes de Carga e Estresse (Pós-Ajustes)
 
 ### 11.1.1 Cenário: Carga Normal com Rate Limiting Adaptativo
@@ -4277,6 +4392,52 @@ Além das métricas de desempenho, o sistema novo atende integralmente ao RNF02 
 
 ---
 
+## 12.5 Benefícios Entregues
+
+A implementação da arquitetura TO-BE resultou em benefícios diretos e mensuráveis para o negócio, validados através das simulações e métricas coletadas:
+
+### Benefícios de Performance
+- **Redução drástica de latência:** O tempo médio de resposta caiu de **57s (AS-IS)** para **0.68s (TO-BE)**, representando uma melhoria de **98.8%**.
+- **Eliminação de gargalos:** O backlog de clientes foi reduzido em **95.7%**, garantindo fluidez operacional constante.
+
+### Benefícios de Segurança e Conformidade
+- **Proteção de Dados:** 100% das tentativas de envio de dados para serviços externos não homologados foram bloqueadas.
+- **Auditabilidade Total:** Implementação de logs imutáveis garantiu **100% de rastreabilidade** das operações críticas.
+
+### Benefícios Operacionais
+- **Escalabilidade:** O sistema demonstrou capacidade de absorver picos de carga de até **40%** sem degradação perceptível.
+- **Estabilidade:** A eliminação de pontos únicos de falha aumentou a resiliência geral da solução.
+
+---
+
+#### Tradeoff 2: Rastreabilidade versus Custo de Armazenamento
+
+**Conflito Identificado:**
+A implementação de logs imutáveis com retenção de 12 meses (RNF02) gera grande volume de dados armazenados, resultando em custos significativos de armazenamento. Este é um tradeoff deliberado: a rastreabilidade completa é essencial para conformidade e auditoria, mesmo com o custo associado.
+
+**Decisão Arquitetural:**
+- Tabela de auditoria com política append-only (WORM)
+- Retenção de ≥ 12 meses com exportação periódica para armazenamento de baixo custo
+- Hashing de eventos (payload_hash) para verificação de integridade
+- Integração com SIEM (Microsoft Sentinel) para correlação
+- Cobertura de ≥ 99% das interações críticas
+
+**Custos:**
+- **Custo de armazenamento:** Volume estimado de ~50-100 GB/ano de logs (dependendo do volume de transações)
+- **Custo de SIEM:** Licenciamento e processamento de eventos no Microsoft Sentinel
+- **Overhead de escrita:** Cada transação crítica gera registro de auditoria adicional
+
+**Benefícios:**
+- **Não-repúdio:** 100% das interações críticas rastreáveis com imutabilidade garantida
+- **Conformidade regulatória:** Atendimento a requisitos de auditoria para órgãos públicos
+- **Investigação forense:** Capacidade de reconstruir eventos passados com confiança
+- **Impacto mínimo no desempenho:** Overhead de logging < 3% no tempo de resposta médio
+
+**Evidência Quantitativa:**
+Conforme simulação TO-BE (Seção 9.2), o overhead de logging é **< 3% no tempo de resposta médio**, validando que a implementação de rastreabilidade não compromete o desempenho. O tradeoff é favorável: embora o custo de armazenamento seja significativo, o ganho em conformidade, capacidade de investigação e não-repúdio justifica o investimento.
+
+---
+
 # 13. Tradeoffs Arquiteturais
 
 Esta seção apresenta a análise dos tradeoffs (relação custo/benefício) resultantes das decisões arquiteturais tomadas para o sistema TO-BE, identificando os conflitos entre requisitos não funcionais e seus impactos sobre o desempenho, segurança, custos e operação do negócio. A análise é fundamentada em evidências quantitativas obtidas através de simulações e medições realizadas durante o projeto.
@@ -4314,34 +4475,6 @@ A implementação de mecanismos robustos de segurança (RNF01) e a otimização 
 
 **Evidência Quantitativa:**
 Conforme simulação TO-BE (Seção 7.5), o sistema mantém tempo de resposta médio de **0,6766 s** mesmo com overhead de segurança, atendendo amplamente a meta de < 2 s do RNF04. A decisão de priorizar desempenho e segurança sobre disponibilidade é justificada pelo contexto de uso (horário comercial) e pelos ganhos quantitativos obtidos.
-
----
-
-#### Tradeoff 2: Rastreabilidade versus Custo de Armazenamento
-
-**Conflito Identificado:**
-A implementação de logs imutáveis com retenção de 12 meses (RNF02) gera grande volume de dados armazenados, resultando em custos significativos de armazenamento. Este é um tradeoff deliberado: a rastreabilidade completa é essencial para conformidade e auditoria, mesmo com o custo associado.
-
-**Decisão Arquitetural:**
-- Tabela de auditoria com política append-only (WORM)
-- Retenção de ≥ 12 meses com exportação periódica para armazenamento de baixo custo
-- Hashing de eventos (payload_hash) para verificação de integridade
-- Integração com SIEM (Microsoft Sentinel) para correlação
-- Cobertura de ≥ 99% das interações críticas
-
-**Custos:**
-- **Custo de armazenamento:** Volume estimado de ~50-100 GB/ano de logs (dependendo do volume de transações)
-- **Custo de SIEM:** Licenciamento e processamento de eventos no Microsoft Sentinel
-- **Overhead de escrita:** Cada transação crítica gera registro de auditoria adicional
-
-**Benefícios:**
-- **Não-repúdio:** 100% das interações críticas rastreáveis com imutabilidade garantida
-- **Conformidade regulatória:** Atendimento a requisitos de auditoria para órgãos públicos
-- **Investigação forense:** Capacidade de reconstruir eventos passados com confiança
-- **Impacto mínimo no desempenho:** Overhead de logging < 3% no tempo de resposta médio
-
-**Evidência Quantitativa:**
-Conforme simulação TO-BE (Seção 9.2), o overhead de logging é **< 3% no tempo de resposta médio**, validando que a implementação de rastreabilidade não compromete o desempenho. O tradeoff é favorável: embora o custo de armazenamento seja significativo, o ganho em conformidade, capacidade de investigação e não-repúdio justifica o investimento.
 
 ---
 
@@ -4912,6 +5045,22 @@ if ($LASTEXITCODE -ne 0) {
 # Gerar relatório e salvar em arquivo
 .\Show-RNF02Report.ps1 > rnf02-report.txt
 ```
+
+# 15. Aperfeiçoamentos Futuros
+
+Para garantir a evolução contínua e a sustentabilidade da arquitetura proposta, recomenda-se a implementação dos seguintes melhoramentos nas próximas fases do projeto:
+
+## 15.1 Integração Contínua e Deploy (CI/CD)
+Implementação de pipelines automatizados (GitHub Actions ou Azure DevOps) para execução de testes unitários, testes de integração e verificação de RNFs a cada commit. Isso garantirá que novos incrementos não degradem a performance ou a segurança do sistema.
+
+## 15.2 Auto-Scaling Dinâmico
+Configuração de regras de escalonamento automático (HPA - Horizontal Pod Autoscaler) baseadas em métricas de CPU e memória. Embora a arquitetura atual soporte a carga prevista, o auto-scaling permitirá otimização de custos em horários de baixo tráfego e resiliência em picos inesperados.
+
+## 15.3 Governança de IA Avançada
+Implementação de guardrails semânticos para o Copilot, filtrando inputs e outputs para garantir alinhamento com as políticas de conduta do Metrô-SP e prevenir alucinações ou vazamento de informações contextuais sensíveis.
+
+## 15.4 Refinamento da Interface de Usuário
+Evolução do frontend Next.js para incluir dashboards interativos em tempo real, permitindo que gestores visualizem os KPIs de auditoria e performance diretamente na aplicação, sem depender de ferramentas externas.
 
 # Referências
 
