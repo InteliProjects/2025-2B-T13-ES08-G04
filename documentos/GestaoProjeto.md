@@ -198,13 +198,37 @@ A Sprint 5 consolidou o amadurecimento da equipe, operando com estabilidade tota
 &emsp;A equipe mantém revisões quinzenais do mapa de riscos, com ajustes nas estratégias de mitigação conforme a evolução do projeto.
 
 # 4. Análise Post Mortem
-_conteúdo_
+
+Esta reflexão final avalia o projeto arquitetural para o PMO do Metrô-SP, destacando os resultados positivos da equipe e identificando os pontos em que o processo pode ser melhorado em trabalhos futuros.
 
 ## 4.1 Sucessos do Projeto
-_conteúdo_
+
+A equipe demonstrou forte coesão técnica e operacional ao longo de todas as fases do projeto, em especial por lidar com entregas de natureza altamente abstrata, como arquitetura e requisitos não funcionais, sem a disposição de cenários reais metrificados para basear as implementações.
+
+* **Robustez Técnica:** O projeto foi conduzido com forte base em simulações reais (Markov, JMT) e aplicação da ISO 25010. Isso reforça a maturidade técnica da equipe e a capacidade de construir soluções com embasamento.
+* **Conexão com o Negócio:** A proposta arquitetural se alinhou claramente com os direcionadores estratégicos do Metrô, indo além da modelagem técnica e demonstrando impacto direto em eficiência, governança e interoperabilidade.
+* **Simulações assertivas:** As análises com Cadeias de Markov e JMT trouxeram evidência concreta da viabilidade técnica dos RNFs propostos, o que elevou o nível da entrega.
+* **Documentação Executiva Clara:** Os documentos gerados, como o orçamento e o storytelling arquitetural, foram construídos com uma linguagem acessível para tomadores de decisão, facilitando o entendimento técnico para stakeholders não desenvolvedores.
+* **Melhoria na Prática de TDD Arquitetural:** A equipe utilizou testes Gherkin e scripts automatizados para validar RNFs com precisão. Essa prática inovadora deve ser replicada em futuros projetos.
+* **Planejamento Financeiro Intencional:** O orçamento do MVP foi projetado com consciência dos trade-offs entre equipe enxuta e profundidade técnica, demonstrando visão estratégica.
+* **Evolução Sprint a Sprint:** As métricas qualitativas revelam melhoria significativa no aprendizado coletivo (de nota 4 para 8 entre Sprints 1 e 2), além da consistência na entrega, fragmentação adequada de escopo e ausência de retrabalho ao longo do projeto.
 
 ## 4.2 Oportunidades de Melhoria
-_conteúdo_
+
+Apesar dos acertos, alguns pontos limitaram o desempenho máximo da equipe:
+
+* **Integração com ferramentas de tracking:** O time ainda não conseguiu manter uma rotina consistente de movimentação de cards no Trello durante as sprints. Isso impactou a visibilidade externa da execução e foi identificado desde a Sprint 1.
+* **Distribuição de responsabilidades no início:** As primeiras sprints foram marcadas por uma concentração de entregas em poucos membros. Só após ajustes em reuniões de alinhamento o time conseguiu dividir tarefas de forma mais horizontal.
+* **Consolidação tardia de evidências:** As evidências de simulação e testes, apesar de muito completas, foram organizadas e documentadas mais tardiamente, o que poderia ter comprometido sua rastreabilidade se não houvesse esforço extra no fechamento.
+* **Tempo para testes e automação:** A automação dos testes não-funcionais foi feita na última sprint. Idealmente, deveria ter sido implantada desde o meio do projeto para melhor iteratividade.
+* **PRs sobrecarregados em picos de entrega:** Ainda que o processo de revisão tenha tido bons indicadores (notas entre 7 e 8), a sobrecarga de tarefas causou gargalos pontuais na Sprint 2, conforme relatado no mapeamento de riscos.
 
 ## 4.3 Lições Aprendidas
-_conteúdo_
+
+1. **Arquitetura precisa de rituais de validação contínuos:** Propostas arquiteturais exigem checkpoints frequentes com o time técnico e não técnico para evitar desalinhamentos entre profundidade técnica e expectativa de produto.
+2. **Evidência técnica deve ser acumulada sprint a sprint:** Esperar até o final para gerar gráficos ou outputs de simulação pode gerar risco de acúmulo de débito documental. Devemos registrar os outputs conforme eles são validados.
+3. **Simulação de RNFs agrega valor técnico e estratégico:** Modelar requisitos como confidencialidade, interoperabilidade e performance via Cadeias de Markov mostrou-se uma excelente prática a ser levada para outros contextos.
+4. **Documentar é liderar:** A clareza dos documentos finais foi elogiada em revisões internas, mostrando que uma documentação bem escrita aumenta a confiança do stakeholder e reforça a credibilidade do time.
+5. **TDD aplicado à arquitetura funciona:** Adotar Gherkin para descrever comportamentos esperados de RNFs e validá-los com simulações automatizadas trouxe robustez e pode se tornar um padrão interno de qualidade.
+6. **Riscos devem ser mapeados com continuidade:** O uso da matriz de riscos por sprint foi essencial para mitigar problemas recorrentes, como a baixa gestão de cards ou a sobrecarga de revisões.
+7. **Engajamento e aprendizado crescem com desafios bem distribuídos:** A melhoria nos indicadores de aprendizado e engajamento revela que diversificar as tarefas e provocar a equipe com desafios técnicos produz mais maturidade e entrega.
