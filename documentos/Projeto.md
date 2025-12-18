@@ -224,7 +224,7 @@ a falha humana na inserção de dados, a inconsistência entre cronogramas e rel
 ### Matriz de Riscos
 
 <div align="center">
-<p><sup>Figura X - Matriz de Riscos: Probabilidade x Impacto</sup></p>
+<p><sup>Figura 1 - Matriz de Riscos: Probabilidade x Impacto</sup></p>
 <img src="../documentos/img/matriz_risco.png" alt="Matriz de Riscos - Probabilidade x Impacto">
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
@@ -1310,27 +1310,6 @@ P99 de resposta                 : 14,2 s
 - Indisponibilidade **baixa (0,8%)** sugere boa saúde; focos de melhoria estão em reduzir o volume `API_Lenta`.
 - Acompanhar **P95/P99** ajuda a atacar outliers de latência (tuning de timeouts, cache e backpressure).
 
----
-
-## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-_(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planejados.)_
-
----
-
-## 6.2 Táticas Arquiteturais e Componentes Adotados
-_(Apresente as táticas e os componentes técnicos que garantem o atendimento dos RNFs.)_
-
----
-
-## 6.3 Justificativas Arquiteturais e Racional das Decisões
-_(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
-
----
-
-## 6.4 Consolidação Técnica da Solução
-_(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
-
----
 
 # 7. Simulação do Sistema Atual (AS-IS)
 
@@ -1375,7 +1354,7 @@ Utilização de simulação de eventos discretos com JMT (Java Modeling Tools) p
 **Observação:** Os componentes do modelo representam abstrações dos elementos arquiteturais do sistema atual, onde Access_Point0 corresponde ao ponto de entrada/roteamento, Server_Peer1 representa serviços intermediários de processamento, e Host_Peer0 modela um recurso crítico que atua como gargalo operacional.
 
 <div align="center">
-<sub>Figura 7.1 - Diagrama do modelo JMT utilizado: </sub><br>
+<sub>Figura 2 - Diagrama do modelo JMT utilizado: </sub><br>
 <img src="img/section7/diagram_jmt_as_is.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
@@ -1404,7 +1383,7 @@ A tabela abaixo apresenta os resultados do tempo de resposta do sistema (System 
 | 10| 57.5674 | 58.5624 | 56.5723 |
 
 <div align="center">
-<sub>Figura 7.2 - Gráfico What‑If: System Response Time vs Service Time: </sub><br>
+<sub>Figura 3 - Gráfico What‑If: System Response Time vs Service Time: </sub><br>
 <img src="img/section7/graph-as-is-what-if-system-response-time.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
@@ -1427,7 +1406,7 @@ A tabela abaixo apresenta os resultados do número de clientes no sistema (Syste
 | 10| 95.3307 | 96.7165 | 93.9450 |
 
 <div align="center">
-<sub>Figura 7.3 - Gráfico What‑If: System Number of Customers vs Service Time: </sub><br>
+<sub>Figura 4 - Gráfico What‑If: System Number of Customers vs Service Time: </sub><br>
 <img src="img/section7/graph-as-is-what-if-system-number-of-customers.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
@@ -1439,13 +1418,13 @@ A tabela abaixo apresenta os resultados do número de clientes no sistema (Syste
 Para fins de comparação e validação do modelo, foram executadas simulações com configuração estática (What‑If desabilitado), mantendo todos os parâmetros fixos. Os gráficos abaixo apresentam os resultados do baseline estático:
 
 <div align="center">
-<sub>Figura 7.4 - Baseline estático: System Response Time vs Service Time  </sub><br>
+<sub>Figura 5 - Baseline estático: System Response Time vs Service Time  </sub><br>
 <img src="img/section7/graph-base-line-static-response-time.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
 
 <div align="center">
-<sub>Figura 7.5 - Baseline estático: System Number of Customers vs Service Time: </sub><br>
+<sub>Figura 6 - Baseline estático: System Number of Customers vs Service Time: </sub><br>
 <img src="img/section7/graph-base-line-static-number-of-customers.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025) </sup>
 </div>
@@ -1519,7 +1498,7 @@ Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; 
 
 #### Diagrama (TO-BE)
 <div align="center">
-<sub>Figura 7.6 - Diagrama do modelo JMT (TO‑BE) com Distributor, cluster idle e serviços especializados.</sub><br>
+<sub>Figura 7 - Diagrama do modelo JMT (TO‑BE) com Distributor, cluster idle e serviços especializados.</sub><br>
 <img src="img/section7/diagrama_jmt_tobe.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -1543,7 +1522,7 @@ Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; 
 | 150.00% | 0.9231 | 0.9479 | 0.8983 |
 
 <div align="center">
-<sub>Figura 7.7 - Gráfico System Response Time (TO‑BE).</sub><br>
+<sub>Figura 8 - Gráfico System Response Time (TO‑BE).</sub><br>
 <img src="img/section7/response_time_tobe.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -1563,7 +1542,7 @@ Principais diferenças vs AS‑IS: (i) divisão funcional do antigo Host_Peer0; 
 | 150.00% | 8.3522 | 8.5395 | 8.1649 |
 
 <div align="center">
-<sub>Figura 7.8 - Gráfico System Number of Customers (TO‑BE).</sub><br>
+<sub>Figura 9 - Gráfico System Number of Customers (TO‑BE).</sub><br>
 <img src="img/section7/number_costumers_tobe.png" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2081,25 +2060,25 @@ saidas_esperadas_rnf04 = {
 Para exemplificar ainda melhor como os casos de teste se concretizarão em forma de fluxos, desenvolvemos um **diagrama de sequência** para cada requisito. Esses diagramas ilustram as interações entre os componentes do sistema, destacando os passos necessários para atender aos critérios de aceitação definidos. Cada diagrama detalha o fluxo de mensagens e ações entre os atores (usuários ou sistemas externos) e os componentes internos, como serviços de auditoria, APIs e camadas de abstração, permitindo uma visualização clara de como os testes automatizados validam os RNFs.
 
 <div align="center">
-<p><sup>Figura X - Diagrama de Sequência - RNF01</sup></p>
+<p><sup>Figura 10 - Diagrama de Sequência - RNF01</sup></p>
 <img src="../documentos/img/DS01.png" >
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
 
 <div align="center">
-<p><sup>Figura X - Diagrama de Sequência - RNF02</sup></p>
+<p><sup>Figura 11 - Diagrama de Sequência - RNF02</sup></p>
 <img src="../documentos/img/DS02.png" >
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
 
 <div align="center">
-<p><sup>Figura X - Diagrama de Sequência - RNF03</sup></p>
+<p><sup>Figura 12 - Diagrama de Sequência - RNF03</sup></p>
 <img src="../documentos/img/DS03.png" >
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
 
 <div align="center">
-<p><sup>Figura X - Diagrama de Sequência - RNF04</sup></p>
+<p><sup>Figura 13 - Diagrama de Sequência - RNF04</sup></p>
 <img src="../documentos/img/DS04.png" >
 <p><sup>Material produzido pelos autores 2025</sup></p>
 </div>
@@ -2133,7 +2112,7 @@ O modelo simula três classes distintas de requisições, cada uma com sua taxa 
 - **System Response Time:** Tempo total de resposta do sistema
 
 <div align="center">
-<sub>Figura 9.1 - Parâmetros do modelo What-If configurado no JMT</sub><br>
+<sub>Figura 14 - Parâmetros do modelo What-If configurado no JMT</sub><br>
 <img src="img/section7/revisao/Parametros_do_what-if.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2174,7 +2153,7 @@ Após uma requisição de consulta ser processada pelo `consulta_service`, ela p
   - Representa um cliente que entra em estado de espera após consultar
 
 <div align="center">
-<sub>Figura 9.2 - Configuração do Consulta Switch com probabilidades de transição</sub><br>
+<sub>Figura 15 - Configuração do Consulta Switch com probabilidades de transição</sub><br>
 <img src="img/section7/revisao/Consulta_switch.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2186,7 +2165,7 @@ Após uma requisição de atualização ser processada pelo `atualiza_service`, 
 - **Transita para Idle ou Consulta Switch:** Pode ir para o componente `idle` ou retornar ao `consulta_switch`, reiniciando o ciclo
 
 <div align="center">
-<sub>Figura 9.3 - Configuração do Atualiza Switch</sub><br>
+<sub>Figura 16 - Configuração do Atualiza Switch</sub><br>
 <img src="img/section7/revisao/Atualiza_switch.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2205,7 +2184,7 @@ Após uma requisição de atualização ser processada pelo `atualiza_service`, 
 ### 9.1.3 Diagrama de Componentes do Modelo
 
 <div align="center">
-<sub>Figura 9.4 - Diagrama completo de componentes do modelo JMT </sub><br>
+<sub>Figura 17 - Diagrama completo de componentes do modelo JMT </sub><br>
 <img src="img/section7/revisao/Diagrama_de_componentes.jpeg" width="100%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2238,7 +2217,7 @@ Nesta etapa, foi realizada uma revisão completa do modelo de simulação para g
 **Resultados Observados — Utilização do Sistema:**
 
 <div align="center">
-<sub>Figura 9.5 - Utilização do sistema em operação normal (y = % de utilização, ex: 0.38 = 38%)</sub><br>
+<sub>Figura 18 - Utilização do sistema em operação normal (y = % de utilização, ex: 0.38 = 38%)</sub><br>
 <img src="img/section7/revisao/utilizacao_sistema.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2258,13 +2237,13 @@ Nesta etapa, foi realizada uma revisão completa do modelo de simulação para g
 **Resultados Observados — Tempos de Resposta:**
 
 <div align="center">
-<sub>Figura 9.6 - Tempo de resposta do sistema em operação normal</sub><br>
+<sub>Figura 19 - Tempo de resposta do sistema em operação normal</sub><br>
 <img src="img/section7/revisao/tempo_resposta.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 
 <div align="center">
-<sub>Figura 9.7 - Tempo de resposta do serviço de consulta</sub><br>
+<sub>Figura 20 - Tempo de resposta do serviço de consulta</sub><br>
 <img src="img/section7/revisao/time_consulta.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2365,7 +2344,7 @@ A análise What-If foi realizada variando as taxas de chegada de 100% a 150% da 
 #### Resultados — Utilização do Sistema (What-If)
 
 <div align="center">
-<sub>Figura 9.8 - Utilização do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
+<sub>Figura 21 - Utilização do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
 <img src="img/section7/revisao/Utilization_whatif.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2373,7 +2352,7 @@ A análise What-If foi realizada variando as taxas de chegada de 100% a 150% da 
 #### Resultados — Tempo de Fila (What-If)
 
 <div align="center">
-<sub>Figura 9.9 - Tempo de fila em diferentes níveis de carga (What-If Analysis)</sub><br>
+<sub>Figura 22 - Tempo de fila em diferentes níveis de carga (What-If Analysis)</sub><br>
 <img src="img/section7/revisao/QueueTime_whatif.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
@@ -2381,7 +2360,7 @@ A análise What-If foi realizada variando as taxas de chegada de 100% a 150% da 
 #### Resultados — Tempo de Resposta do Sistema (What-If)
 
 <div align="center">
-<sub>Figura 9.10 - Tempo de resposta do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
+<sub>Figura 23 - Tempo de resposta do sistema em diferentes níveis de carga (What-If Analysis)</sub><br>
 <img src="img/section7/revisao/System_response_time_what_if.jpeg" width="80%"><br>
 <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
