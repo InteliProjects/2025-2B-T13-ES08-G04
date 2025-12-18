@@ -30,6 +30,7 @@
   - [2.3 Sprint 3](#21-sprint-3)
   - [2.4 Sprint 4](#21-sprint-4)
   - [2.5 Sprint 5](#21-sprint-5)
+  - [2.6 Análise de Métricas](#26-análise-de-métricas)
 - [3. Análise de Riscos](#3-análise-de-riscos)
   - [3.1 Riscos identificados](#31-riscos-identificados)
   - [3.2 Mitigação de Riscos](#32-mitigação-de-riscos)
@@ -126,6 +127,66 @@
 &emsp;A gestão de cards (nota 7) e a correção de PRs (nota 8) permaneceram consistentes e eficazes, demonstrando que os fluxos de trabalho e os rituais de revisão de código estão bem internalizados e funcionam sem maiores intercorrências.
 
 &emsp;De modo geral, a Sprint 5 funcionou como um espelho da maturidade alcançada pela equipe ao longo do módulo. O time operou com eficiência e autonomia, entregando um produto de qualidade superior enquanto mantinha um ambiente colaborativo e de aprendizado contínuo. 
+
+## 2.6 Análise de Métricas
+
+&emsp;A análise das métricas coletadas ao longo das cinco sprints permite identificar padrões de evolução, pontos críticos e os principais ganhos de eficiência e maturidade da equipe. A tabela consolidada de métricas apresenta uma visão quantitativa do desempenho, enquanto esta seção oferece uma leitura qualitativa dos comportamentos observados.
+
+### 2.6.1 Comunicação
+
+&emsp;A comunicação iniciou em um patamar elevado (nota 8), alcançou seu pico na Sprint 2 (nota 9) e apresentou uma leve oscilação nas Sprints 3 e 4 (nota 7), antes de se recuperar na Sprint 5 (nota 8). Essa flutuação reflete períodos de maior foco individual nas tarefas, especialmente durante as Sprints 3 e 4, quando a equipe priorizou execução em detrimento de discussões coletivas. A recuperação na Sprint 5 indica que o time reconheceu a importância da comunicação constante e ajustou seus hábitos, promovendo maior transparência e frequência nas interações.
+
+**Tendência:** Estabilidade com leve melhoria contínua. A equipe demonstrou capacidade de autocorreção quando identificou quedas na comunicação.
+
+### 2.6.2 Gestão de Cards
+
+&emsp;A gestão de cards apresentou a evolução mais significativa entre todas as métricas. Partiu de uma nota baixa (6) na Sprint 1, devido à demora na disponibilização do Trello, e rapidamente se estabilizou em um patamar sólido (nota 7-8) a partir da Sprint 2. A melhoria imediata na Sprint 2 (nota 8) demonstra a eficácia da implementação completa da ferramenta e a rápida adaptação da equipe aos processos de gestão de tarefas.
+
+**Tendência:** Melhoria rápida e estabilização. A métrica evidencia que, uma vez superada a barreira inicial de ferramental, o time incorporou boas práticas de gestão de fluxo.
+
+### 2.6.3 Correção de PR
+
+&emsp;A correção de Pull Requests manteve-se consistentemente elevada ao longo de todo o projeto (notas entre 7 e 8), com apenas uma leve variação na Sprint 2 (nota 7). Essa consistência demonstra que o time estabeleceu desde o início um padrão sólido de revisão de código, mesmo durante períodos de maior carga de trabalho. A manutenção desse indicador é particularmente relevante, pois a qualidade das revisões impacta diretamente a qualidade final das entregas.
+
+**Tendência:** Estabilidade consistente. A equipe manteve um processo de revisão robusto durante todo o módulo, indicando maturidade técnica.
+
+### 2.6.4 Engajamento
+
+&emsp;O engajamento oscilou entre 7 e 8, com picos nas Sprints 2 e 4. Essas variações refletem a dinâmica natural de projetos longos, onde períodos de maior entusiasmo alternam com momentos de consolidação. O importante é que a métrica nunca caiu abaixo de 7, indicando que a equipe manteve um nível mínimo saudável de comprometimento mesmo nos períodos de maior pressão.
+
+**Tendência:** Estabilidade com oscilações controladas. O time demonstrou resiliência e capacidade de manter motivação ao longo das cinco sprints.
+
+### 2.6.5 Qualidade das Entregas
+
+&emsp;A qualidade das entregas foi o indicador mais consistente, mantendo-se em patamares elevados (notas 8-9) durante todo o projeto. A única variação ocorreu na Sprint 2 (nota 8), período em que o time enfrentou gargalos em revisões devido à sobrecarga de tarefas. A recuperação imediata na Sprint 3 (nota 9) e a manutenção desse nível nas sprints seguintes demonstram que a equipe não comprometeu a excelência técnica, mesmo diante de desafios operacionais.
+
+**Tendência:** Excelência sustentada. A equipe estabeleceu e manteve um padrão alto de qualidade técnica, reforçando o compromisso com entregas superiores.
+
+### 2.6.6 Aprendizado
+
+&emsp;O aprendizado foi a métrica com maior amplitude de variação, partindo de um patamar baixo na Sprint 1 (nota 4) e evoluindo significativamente para notas entre 7 e 8 nas sprints subsequentes. Esse crescimento reflete a mudança estratégica da equipe, que na primeira sprint optou por alocar tarefas em áreas de familiaridade para garantir eficiência, e a partir da Sprint 2 passou a buscar ativamente novos desafios técnicos.
+
+**Tendência:** Crescimento acentuado seguido de estabilização. A curva de aprendizado demonstra que o time rapidamente evoluiu de uma postura conservadora para uma busca ativa por conhecimento.
+
+### 2.6.7 Métricas de Gestão do Projeto
+
+&emsp;As métricas objetivas de gestão (atrasos, retrabalhos, fragmentação de escopo e entregas no prazo) permaneceram 100% positivas durante todo o módulo. Não houve atrasos, não houve retrabalhos, o escopo foi sempre bem fragmentado e todas as entregas ocorreram nas datas corretas. Essa consistência é notável e evidencia um nível de maturidade organizacional e técnica superior.
+
+**Tendência:** Excelência operacional absoluta. A equipe demonstrou controle total sobre o planejamento, execução e entrega do projeto.
+
+### 2.6.8 Conclusões Gerais
+
+&emsp;A análise integrada das métricas revela quatro conclusões principais:
+
+1. **Maturidade Técnica e Operacional:** A equipe demonstrou capacidade de manter padrões elevados de qualidade e gestão durante todo o ciclo do projeto, sem comprometer entregas mesmo diante de desafios pontuais.
+
+2. **Capacidade de Autocorreção:** As oscilações observadas em comunicação e engajamento foram rapidamente identificadas e corrigidas, evidenciando um time consciente de seus processos e capaz de ajustar comportamentos de forma proativa.
+
+3. **Evolução Contínua:** A curva de aprendizado e a melhoria na gestão de cards demonstram que a equipe não apenas executou bem, mas também evoluiu ao longo do tempo, incorporando novas práticas e conhecimentos.
+
+4. **Consistência como Valor:** A manutenção de métricas críticas (qualidade, correção de PRs e métricas de gestão) em patamares elevados reflete um compromisso coletivo com a excelência sustentada, não apenas com entregas pontuais de alta qualidade.
+
+&emsp;Essas conclusões posicionam a equipe como um grupo de alta performance, capaz de entregar resultados superiores de forma consistente, com processos maduros e orientação para melhoria contínua.
 
 
 # 3. Análise de Riscos
