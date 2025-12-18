@@ -1310,6 +1310,27 @@ P99 de resposta                 : 14,2 s
 - Indisponibilidade **baixa (0,8%)** sugere boa saúde; focos de melhoria estão em reduzir o volume `API_Lenta`.
 - Acompanhar **P95/P99** ajuda a atacar outliers de latência (tuning de timeouts, cache e backpressure).
 
+---
+
+## 6.1 Revisão do Mapa de RNFs do Sistema Novo
+_(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planejados.)_
+
+---
+
+## 6.2 Táticas Arquiteturais e Componentes Adotados
+_(Apresente as táticas e os componentes técnicos que garantem o atendimento dos RNFs.)_
+
+---
+
+## 6.3 Justificativas Arquiteturais e Racional das Decisões
+_(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
+
+---
+
+## 6.4 Consolidação Técnica da Solução
+_(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
+
+---
 
 # 7. Simulação do Sistema Atual (AS-IS)
 
